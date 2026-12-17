@@ -4007,6 +4007,7 @@
       <!-- Admin Navigation Tabs -->
       <div class="admin-tabs" id="adminTabs">
         <button type="button" class="tab-btn active" data-tab="orders">Antrean Pesanan</button>
+        <button type="button" class="tab-btn" data-tab="qris">QRIS &amp; Pembayaran</button>
         <button type="button" class="tab-btn" data-tab="menus">Kelola Menu</button>
         <button type="button" class="tab-btn" data-tab="promos">Link &amp; Promo</button>
         <button type="button" class="tab-btn" data-tab="reports">Laporan &amp; Export</button>
@@ -4052,6 +4053,67 @@
 
         <div class="load-more-wrap">
           <button type="button" class="btn btn-outline btn-sm hidden" id="btnLoadMoreOrders">Muat Pesanan Lainnya</button>
+        </div>
+      </div>
+
+      <!-- TAB 1B: QRIS & GENERATOR KODE QRIS KASIR -->
+      <div class="tab-panel hidden" id="tabQris">
+        <div class="engagement-grid">
+          <div class="admin-card">
+            <h3>Konfigurasi Kode QRIS Merchant Toko</h3>
+            <p class="muted-note" style="margin-bottom:12px;">Masukkan <strong>String Payload QRIS</strong> (hasil scan/baca kode QRIS toko Anda yang dimulai dari <code>000201...</code>) agar sistem otomatis menyisipkan nominal pesanan pelanggan, <strong>atau</strong> unggah foto gambar QRIS Merchant toko Anda.</p>
+            <div class="stack-form">
+              <label class="field-group">
+                <span>String Payload QRIS EMVCo (<code>000201...</code>)</span>
+                <textarea id="setQrisPayload" class="form-input" rows="3" placeholder="Tempel string QRIS merchant toko Anda di sini (contoh: 00020101021126...)"></textarea>
+              </label>
+
+              <div class="wl-media-box">
+                <div class="wl-logo-preview-wrap">
+                  <img id="setQrisImgPreview" class="wl-logo-preview hidden" alt="Preview QRIS Toko">
+                  <div id="setQrisImgEmpty" class="wl-logo-empty">QRIS Foto</div>
+                </div>
+                <div class="wl-media-controls">
+                  <input type="hidden" id="setQrisImageUrl">
+                  <span class="muted-note" id="setQrisImgStatus">Atau unggah gambar/foto QRIS Merchant toko Anda (.jpg / .png)</span>
+                  <div class="wl-upload-actions">
+                    <label class="btn btn-outline btn-sm wl-file-label">
+                      <input type="file" id="setQrisImageFile" accept="image/png,image/jpeg,image/webp" hidden>
+                      <span>Unggah Foto QRIS</span>
+                    </label>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btnClearQrisImg">Hapus Foto</button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-gold" id="btnSaveQrisSettings">Simpan Konfigurasi QRIS Toko</button>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Generator Kode QRIS Tagihan Kasir</h3>
+            <p class="muted-note" style="margin-bottom:12px;">Buat kode QRIS siap scan untuk diberikan langsung kepada pelanggan di meja atau dikirim ke WhatsApp.</p>
+            <div class="stack-form">
+              <div class="two-col-row">
+                <label class="field-group">
+                  <span>Nominal Tagihan (Rp)</span>
+                  <input type="number" id="qrisGenAmount" class="form-input" min="1000" step="1000" value="35000">
+                </label>
+                <label class="field-group">
+                  <span>Catatan / Meja (Opsional)</span>
+                  <input type="text" id="qrisGenNote" class="form-input" placeholder="Meja 04 / Order WA">
+                </label>
+              </div>
+              <button type="button" class="btn btn-terracotta btn-sm" id="btnGenerateAdminQris">Buat &amp; Pratinjau Kode QRIS</button>
+
+              <div class="share-qr-box" id="adminQrisPreviewSlot"></div>
+
+              <div class="two-col-row">
+                <button type="button" class="btn btn-outline btn-sm" id="btnCopyAdminQrisPayload">Salin String QRIS</button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" id="btnSendAdminQrisWa">Kirim Tagihan via WA</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -4257,29 +4319,10 @@
 
               <div class="wl-theme-panel">
                 <div class="wl-theme-head">
-                  <span>QRIS Merchant Asli Toko (Pembayaran Real)</span>
+                  <span>QRIS Merchant Asli &amp; Generator Tagihan</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnGotoQrisTab">Buka Tab QRIS &rarr;</button>
                 </div>
-                <label class="field-group">
-                  <span>String Payload QRIS EMVCo (<code>000201...</code> agar nominal tagihan otomatis masuk QR)</span>
-                  <textarea id="setQrisPayload" class="form-input" rows="2" placeholder="Tempel string QRIS merchant Anda (opsional, mulai dari 000201...)"></textarea>
-                </label>
-                <div class="wl-media-box">
-                  <div class="wl-logo-preview-wrap">
-                    <img id="setQrisImgPreview" class="wl-logo-preview hidden" alt="Preview QRIS Toko">
-                    <div id="setQrisImgEmpty" class="wl-logo-empty">QRIS Foto</div>
-                  </div>
-                  <div class="wl-media-controls">
-                    <input type="hidden" id="setQrisImageUrl">
-                    <span class="muted-note" id="setQrisImgStatus">Atau unggah gambar/foto QRIS Merchant toko Anda (.jpg / .png)</span>
-                    <div class="wl-upload-actions">
-                      <label class="btn btn-outline btn-sm wl-file-label">
-                        <input type="file" id="setQrisImageFile" accept="image/png,image/jpeg,image/webp" hidden>
-                        <span>Unggah Foto QRIS</span>
-                      </label>
-                      <button type="button" class="btn btn-ghost btn-sm" id="btnClearQrisImg">Hapus</button>
-                    </div>
-                  </div>
-                </div>
+                <p class="muted-note">Kelola String Payload QRIS EMVCo (nominal otomatis), upload foto QRIS merchant, dan buat kode QRIS tagihan pelanggan di tab <strong>QRIS &amp; Pembayaran</strong>.</p>
               </div>
 
               <div class="two-col-row">
@@ -4942,6 +4985,29 @@
     </div>
   </div>
 
+  <!-- MODAL KODE QRIS TAGIHAN PESANAN (ADMIN / KASIR) -->
+  <div class="modal-overlay hidden" id="qrisOrderModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="qrisOrderModalTitle">Kode QRIS Tagihan Pesanan</h3>
+        <button type="button" class="icon-btn" id="btnCloseQrisOrderModal" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body stack-form">
+        <div class="share-qr-box" id="qrisOrderQrSlot"></div>
+        <div id="qrisOrderMetaText" class="muted-note" style="text-align:center;"></div>
+        <div class="two-col-row">
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyQrisOrderPayload">Salin String QRIS</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" id="btnSendQrisOrderWa">Kirim ke WA Pembeli</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL BAGIKAN LINK PROMOSI & QR (PUBLIK / CEPAT) -->
   <div class="modal-overlay hidden" id="sharePromoModal">
     <div class="modal-card modal-sm">
@@ -5013,7 +5079,7 @@
 (function () {
   'use strict';
 
-  var PAGE_LIMIT_MENU = 6;
+  var PAGE_LIMIT_MENU = 12;
   var PAGE_LIMIT_ORDER = 10;
 
   var state = {
@@ -5776,7 +5842,7 @@
 
   function renderMenuCardHtml(item) {
     var imgHtml = '';
-    if (item.urlGambar && item.urlGambar.indexOf('http') === 0) {
+    if (isValidMediaSource(item.urlGambar)) {
       imgHtml = '<img src="' + escapeHtml(item.urlGambar) + '" alt="' + escapeHtml(item.nama) + '" loading="lazy" referrerpolicy="no-referrer" data-fallback-cat="' + escapeHtml(item.kategori) + '">';
     } else {
       imgHtml = buildCupFallbackSvg(item.kategori);
@@ -5993,6 +6059,7 @@
         applyActiveTopPromoBanner(res.activePromo);
       }
 
+      syncCartWithLiveMenus();
       renderPopularMenus();
       renderShowcaseSection();
       renderCatalogMenus();
@@ -6060,6 +6127,42 @@
   /* =========================================================
    * CART & CHECKOUT SIMULATION
    * ========================================================= */
+
+  function syncCartWithLiveMenus() {
+    if (!state.cart || !state.cart.length) return;
+    var allLive = (state.popularMenus || []).concat(state.catalogMenus || []).concat(state.adminMenus || []);
+    if (!allLive.length) return;
+    var map = {};
+    for (var i = 0; i < allLive.length; i++) {
+      map[allLive[i].id] = allLive[i];
+    }
+    var sizeFees = { Small: 0, Regular: 0, Medium: 3000, Large: 6000 };
+    var addonFees = { Standar: 0, 'Extra Shot': 6000, 'Oat Milk': 7000 };
+    var changed = false;
+    var nextCart = [];
+    for (var j = 0; j < state.cart.length; j++) {
+      var c = state.cart[j];
+      var m = map[c.id];
+      if (!m || m.status === 'Habis') {
+        changed = true;
+        continue;
+      }
+      var isDrink = m.kategori !== 'Pastry & Snack';
+      var sFee = isDrink ? (sizeFees[c.size] || 0) : 0;
+      var aFee = isDrink ? (addonFees[c.addon] || 0) : 0;
+      var latestPrice = (Number(m.harga) || 0) + sFee + aFee;
+      if (c.harga !== latestPrice || c.nama !== m.nama) {
+        c.harga = latestPrice;
+        c.nama = m.nama;
+        changed = true;
+      }
+      nextCart.push(c);
+    }
+    if (changed) {
+      state.cart = nextCart;
+      renderCart();
+    }
+  }
 
   function findMenuById(menuId) {
     var all = state.popularMenus.concat(state.catalogMenus).concat(state.adminMenus);
@@ -6163,7 +6266,7 @@
     updateMenuDetailFavBtn(menu.id);
 
     var mediaSlot = $('detailMediaSlot');
-    if (menu.urlGambar && menu.urlGambar.indexOf('http') === 0) {
+    if (isValidMediaSource(menu.urlGambar)) {
       mediaSlot.innerHTML = '<img src="' + escapeHtml(menu.urlGambar) + '" alt="' + escapeHtml(menu.nama) + '" referrerpolicy="no-referrer" data-fallback-cat="' + escapeHtml(menu.kategori) + '">';
     } else {
       mediaSlot.innerHTML = buildCupFallbackSvg(menu.kategori);
@@ -6579,7 +6682,7 @@
     bar.classList.remove('hidden');
   }
 
-  function renderReceiptLiveTracker(order) {
+  function renderReceiptLiveTracker(order, isAdminView) {
     var slot = $('receiptLiveTracker');
     if (!slot || !order) return;
 
@@ -6590,15 +6693,16 @@
     if (st === 'Diproses') stepLevel = 3;
     if (st === 'Siap' || st === 'Selesai') stepLevel = 4;
 
-    var badgeText = 'Transaksi Berjalan • ' + st;
-    if (st === 'Verifikasi Bayar') badgeText = 'Konfirmasi Bayar Terkirim • Menunggu Kasir';
-    if (st === 'Diproses') badgeText = 'Pembayaran Lunas • Barista Sedang Meracik';
+    var badgeText = 'Transaksi Berjalan \u2022 ' + st;
+    if (st === 'Verifikasi Bayar') badgeText = 'Konfirmasi Bayar Terkirim \u2022 Menunggu Kasir';
+    if (st === 'Diproses') badgeText = 'Pembayaran Lunas \u2022 Barista Sedang Meracik';
     if (st === 'Siap') badgeText = 'Pesanan Siap Diambil / Diantar';
     if (st === 'Selesai') badgeText = 'Transaksi Selesai';
     if (st === 'Batal') badgeText = 'Pesanan Dibatalkan';
 
-    var needPayConfirmBtn = (order.metodeBayar === 'QRIS' || order.metodeBayar === 'Transfer') &&
+    var needPayConfirmBtn = !isAdminView && (order.metodeBayar === 'QRIS' || order.metodeBayar === 'Transfer') &&
       paySt === 'Menunggu Bayar' && st !== 'Batal' && st !== 'Selesai';
+    var adminQuickAccept = isAdminView && (st === 'Menunggu' || st === 'Verifikasi Bayar');
 
     slot.innerHTML =
       '<div class="live-tracker-head">' +
@@ -6612,10 +6716,12 @@
       '<div class="tracker-step ' + (stepLevel >= 4 ? 'active' : '') + '">4. Siap</div>' +
       '</div>' +
       '<div class="live-tracker-actions">' +
-      '<span class="muted-note">Status otomatis diperbarui setiap 10 detik.</span>' +
+      '<span class="muted-note">' + (isAdminView ? 'Sinkron real-time dengan Google Sheets.' : 'Status otomatis diperbarui setiap 10 detik.') + '</span>' +
       '<div class="table-actions">' +
+      (adminQuickAccept ? '<button type="button" class="btn btn-gold btn-sm" id="btnAdminAcceptFromReceipt">Terima &amp; Racik</button>' : '') +
+      (isAdminView ? '<button type="button" class="btn btn-outline btn-sm" id="btnAdminShowQrisFromReceipt">Kode QRIS</button>' : '') +
       (needPayConfirmBtn ? '<button type="button" class="btn btn-terracotta btn-sm" id="btnConfirmPayReceipt">Saya Sudah Bayar</button>' : '') +
-      '<button type="button" class="btn btn-outline btn-sm" id="btnRefreshOrderTracker">Cek Status</button>' +
+      (!isAdminView ? '<button type="button" class="btn btn-outline btn-sm" id="btnRefreshOrderTracker">Cek Status</button>' : '') +
       '</div>' +
       '</div>';
 
@@ -6627,6 +6733,19 @@
     if ($('btnConfirmPayReceipt')) {
       $('btnConfirmPayReceipt').addEventListener('click', function () {
         confirmCustomerOrderPayment(order.id);
+      });
+    }
+    if ($('btnAdminAcceptFromReceipt')) {
+      $('btnAdminAcceptFromReceipt').addEventListener('click', function () {
+        handleOrderStatusChange(order.id, 'Diproses', 'Lunas');
+        order.statusPesanan = 'Diproses';
+        order.statusBayar = 'Lunas';
+        renderReceiptModal(order, true);
+      });
+    }
+    if ($('btnAdminShowQrisFromReceipt')) {
+      $('btnAdminShowQrisFromReceipt').addEventListener('click', function () {
+        openAdminOrderQrisModal(order);
       });
     }
   }
@@ -6692,12 +6811,12 @@
     });
   }
 
-  function renderReceiptModal(order) {
-    $('checkoutModalTitle').textContent = 'Struk & Pelacakan Pesanan Live';
+  function renderReceiptModal(order, isAdminView) {
+    $('checkoutModalTitle').textContent = isAdminView ? 'Struk Transaksi (Kasir / Admin)' : 'Struk & Pelacakan Pesanan Live';
     $('checkoutForm').classList.add('hidden');
     $('receiptStep').classList.remove('hidden');
 
-    renderReceiptLiveTracker(order);
+    renderReceiptLiveTracker(order, Boolean(isAdminView));
 
     $('rcptMeta').innerHTML =
       '<div class="receipt-row"><span>No. Order</span><strong>' + escapeHtml(order.id) + '</strong></div>' +
@@ -6705,14 +6824,19 @@
       '<div class="receipt-row"><span>Pelanggan</span><span>' + escapeHtml(order.namaPelanggan) + '</span></div>' +
       '<div class="receipt-row"><span>Layanan</span><span>' + escapeHtml(order.jenisLayanan) + ' (' + escapeHtml(order.detailLokasi) + ')</span></div>' +
       '<div class="receipt-row"><span>Metode</span><span>' + escapeHtml(order.metodeBayar) + '</span></div>' +
-      '<div class="receipt-row"><span>Status</span><span id="rcptMetaStatusVal">' + escapeHtml(order.statusPesanan) + ' (' + escapeHtml(order.statusBayar || '-') + ')</span></div>';
+      '<div class="receipt-row"><span>Status</span><span id="rcptMetaStatusVal">' + escapeHtml(order.statusPesanan) + ' (' + escapeHtml(order.statusBayar || '-') + ')</span></div>' +
+      (order.refPembayaran ? '<div class="receipt-row"><span>Ref Bayar</span><span>' + escapeHtml(order.refPembayaran) + '</span></div>' : '');
 
     var itemsHtml = '';
-    var items = order.items || [];
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      var sub = it.subtotal || (it.harga * it.qty);
-      itemsHtml += '<div class="receipt-row"><span>' + escapeHtml(it.nama) + ' x' + it.qty + '</span><span>' + formatRupiah(sub) + '</span></div>';
+    var items = Array.isArray(order.items) ? order.items : [];
+    if (items.length > 0) {
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var sub = it.subtotal || (it.harga * it.qty);
+        itemsHtml += '<div class="receipt-row"><span>' + escapeHtml(it.nama) + ' x' + (it.qty || 1) + '</span><span>' + formatRupiah(sub) + '</span></div>';
+      }
+    } else if (order.ringkasanItem) {
+      itemsHtml += '<div class="receipt-row"><span>' + escapeHtml(order.ringkasanItem) + '</span><span>' + formatRupiah(order.totalHarga) + '</span></div>';
     }
     if (order.catatan) {
       itemsHtml += '<div class="receipt-row" style="margin-top:6px; font-style:italic;"><span>Catatan: ' + escapeHtml(order.catatan) + '</span></div>';
@@ -7004,6 +7128,7 @@
         '<td>' +
         '<div class="table-actions">' +
         (canQuickAccept ? '<button type="button" class="btn btn-gold btn-sm" data-action="accept-and-brew" data-id="' + escapeHtml(o.id) + '">Terima &amp; Racik</button>' : '') +
+        '<button type="button" class="btn btn-outline btn-sm" data-action="show-order-qris" data-id="' + escapeHtml(o.id) + '">Kode QRIS</button>' +
         '<select class="form-select" style="width:auto; padding:6px 8px; font-size:0.78rem;" data-action="change-order-status" data-id="' + escapeHtml(o.id) + '">' + selectOptions + '</select>' +
         '<button type="button" class="btn btn-outline btn-sm" data-action="view-receipt" data-id="' + escapeHtml(o.id) + '">Struk</button>' +
         '</div>' +
@@ -7318,6 +7443,14 @@
           state.adminMenus.push(res.menu);
           if (res.nextMenuId) state.nextMenuId = res.nextMenuId;
         }
+        state.popularMenus = state.adminMenus.filter(function (x) {
+          return x.status === 'Tersedia' && x.populer === 'Ya';
+        });
+        state.catalogMenus = state.adminMenus.filter(function (x) {
+          return x.status === 'Tersedia';
+        });
+        state.showcaseMenus = state.popularMenus.length ? state.popularMenus.slice(0, 4) : state.catalogMenus.slice(0, 4);
+        syncCartWithLiveMenus();
         // Invalidasi cache Storefront agar pelanggan melihat menu terbaru
         state.cache.storefrontLoaded = false;
         state.cache.menuQueries = {};
@@ -7337,6 +7470,14 @@
         state.adminMenus = state.adminMenus.filter(function (m) {
           return m.id !== menuId;
         });
+        state.popularMenus = state.adminMenus.filter(function (x) {
+          return x.status === 'Tersedia' && x.populer === 'Ya';
+        });
+        state.catalogMenus = state.adminMenus.filter(function (x) {
+          return x.status === 'Tersedia';
+        });
+        state.showcaseMenus = state.popularMenus.length ? state.popularMenus.slice(0, 4) : state.catalogMenus.slice(0, 4);
+        syncCartWithLiveMenus();
         state.cache.storefrontLoaded = false;
         state.cache.menuQueries = {};
         renderAdminMenus();
@@ -7540,6 +7681,110 @@
     });
   }
 
+  function renderAdminQrisPreview() {
+    var slot = $('adminQrisPreviewSlot');
+    if (!slot) return;
+    var amt = Math.max(0, Math.round(Number($('qrisGenAmount') ? $('qrisGenAmount').value : 0) || 0));
+    var note = $('qrisGenNote') ? $('qrisGenNote').value.trim() : '';
+    var payloadStr = $('setQrisPayload') ? $('setQrisPayload').value.trim() : (state.settings.QRIS_PAYLOAD || '');
+    var qrisImg = $('setQrisImageUrl') ? $('setQrisImageUrl').value.trim() : (state.settings.QRIS_IMAGE_URL || '');
+    var brand = state.settings.NAMA_TOKO || 'Roast & Brew Coffee';
+
+    var dynPayload = buildDynamicQrisPayload(payloadStr, amt);
+    var copyBtn = $('btnCopyAdminQrisPayload');
+    var waBtn = $('btnSendAdminQrisWa');
+
+    if (dynPayload) {
+      var qrImgSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(dynPayload);
+      slot.innerHTML = '<div style="text-align:center;">' +
+        '<img src="' + escapeHtml(qrImgSrc) + '" alt="Kode QRIS Tagihan" width="180" height="180" style="border-radius:8px;" referrerpolicy="no-referrer">' +
+        '<div style="color:#1A1411; font-size:0.8rem; font-weight:700; margin-top:6px;">' + escapeHtml(brand) + ' &bull; ' + formatRupiah(amt) + '</div>' +
+        (note ? '<div style="color:#5C4E44; font-size:0.72rem;">' + escapeHtml(note) + '</div>' : '') +
+        '</div>';
+      if (copyBtn) {
+        copyBtn.disabled = false;
+        copyBtn.setAttribute('data-qris', dynPayload);
+      }
+    } else if (isValidMediaSource(qrisImg)) {
+      slot.innerHTML = '<div style="text-align:center;">' +
+        '<img src="' + escapeHtml(qrisImg) + '" alt="Foto QRIS Merchant" style="max-width:180px; max-height:180px; border-radius:8px;" referrerpolicy="no-referrer">' +
+        '<div style="color:#1A1411; font-size:0.8rem; font-weight:700; margin-top:6px;">QRIS Merchant &bull; Tagihan ' + formatRupiah(amt) + '</div>' +
+        (note ? '<div style="color:#5C4E44; font-size:0.72rem;">' + escapeHtml(note) + '</div>' : '') +
+        '</div>';
+      if (copyBtn) {
+        copyBtn.disabled = true;
+        copyBtn.setAttribute('data-qris', '');
+      }
+    } else {
+      slot.innerHTML = '<div style="text-align:center; padding:12px; color:#5C4E44; font-size:0.8rem;">Belum ada <strong>String Payload QRIS</strong> maupun <strong>Foto QRIS Merchant</strong>.<br>Isi di panel sebelah kiri lalu klik Simpan Konfigurasi QRIS Toko.</div>';
+      if (copyBtn) {
+        copyBtn.disabled = true;
+        copyBtn.setAttribute('data-qris', '');
+      }
+    }
+
+    if (waBtn) {
+      var appUrl = getBaseAppUrl();
+      var waMsg = 'Halo! Berikut tagihan pesanan Anda di ' + brand + (note ? (' (' + note + ')') : '') + ' sebesar ' + formatRupiah(amt) + '. Silakan bayar via QRIS di kasir atau buka katalog: ' + appUrl;
+      waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(waMsg);
+    }
+  }
+
+  function openAdminOrderQrisModal(order) {
+    if (!order) return;
+    $('qrisOrderModalTitle').textContent = 'QRIS Tagihan • ' + order.id;
+    var payloadStr = $('setQrisPayload') && $('setQrisPayload').value.trim() ? $('setQrisPayload').value.trim() : (state.settings.QRIS_PAYLOAD || '');
+    var qrisImg = $('setQrisImageUrl') && $('setQrisImageUrl').value.trim() ? $('setQrisImageUrl').value.trim() : (state.settings.QRIS_IMAGE_URL || '');
+    var dynPayload = buildDynamicQrisPayload(payloadStr, order.totalHarga);
+    var slot = $('qrisOrderQrSlot');
+    var copyBtn = $('btnCopyQrisOrderPayload');
+
+    if (dynPayload) {
+      var qrImgSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(dynPayload);
+      slot.innerHTML = '<img src="' + escapeHtml(qrImgSrc) + '" alt="QRIS Tagihan Order" width="190" height="190" referrerpolicy="no-referrer">';
+      copyBtn.disabled = false;
+      copyBtn.setAttribute('data-qris', dynPayload);
+    } else if (isValidMediaSource(qrisImg)) {
+      slot.innerHTML = '<img src="' + escapeHtml(qrisImg) + '" alt="Foto QRIS Merchant" style="max-width:190px; max-height:190px;" referrerpolicy="no-referrer">';
+      copyBtn.disabled = true;
+      copyBtn.setAttribute('data-qris', '');
+    } else {
+      slot.innerHTML = '<div style="text-align:center; padding:12px; color:#5C4E44; font-size:0.82rem;">QRIS Merchant belum diatur. Buka tab <strong>QRIS &amp; Pembayaran</strong> di Dashboard Admin untuk mengisi Payload atau mengunggah foto QRIS toko Anda.</div>';
+      copyBtn.disabled = true;
+      copyBtn.setAttribute('data-qris', '');
+    }
+
+    $('qrisOrderMetaText').innerHTML = '<strong>' + escapeHtml(order.namaPelanggan) + '</strong> &bull; Total Tagihan <strong class="text-gold">' + formatRupiah(order.totalHarga) + '</strong>';
+    var waPhone = String(order.noHp || '').replace(/[^0-9]/g, '');
+    if (waPhone.indexOf('0') === 0) waPhone = '62' + waPhone.substring(1);
+    var waText = 'Halo ' + order.namaPelanggan + ', berikut rincian tagihan pesanan ' + order.id + ' di ' + (state.settings.NAMA_TOKO || 'Roast & Brew Coffee') + ' sebesar ' + formatRupiah(order.totalHarga) + '.';
+    $('btnSendQrisOrderWa').href = waPhone ? ('https://wa.me/' + waPhone + '?text=' + encodeURIComponent(waText)) : ('https://wa.me/?text=' + encodeURIComponent(waText));
+    $('qrisOrderModal').classList.remove('hidden');
+    syncModalBodyLock();
+  }
+
+  function saveAdminQrisSettings() {
+    var payload = {
+      QRIS_PAYLOAD: $('setQrisPayload') ? $('setQrisPayload').value.trim() : '',
+      QRIS_IMAGE_URL: $('setQrisImageUrl') ? $('setQrisImageUrl').value.trim() : ''
+    };
+    var btn = $('btnSaveQrisSettings');
+    setBtnLoading(btn, true, 'Menyimpan QRIS...');
+    runGas('saveStoreSettings', [state.adminPin, payload, ''], function (res) {
+      setBtnLoading(btn, false);
+      if (res && res.settings) {
+        applySettingsToDom(res.settings);
+        populateSettingsForm(res.settings);
+      }
+      renderAdminQrisPreview();
+      state.cache.storefrontLoaded = false;
+      showToast('Konfigurasi QRIS Toko berhasil disimpan!', 'success');
+    }, function (err) {
+      setBtnLoading(btn, false);
+      showToast(err.message, 'error');
+    });
+  }
+
   function switchAdminTab(tabName) {
     state.activeAdminTab = tabName;
     var tabBtns = $('adminTabs').querySelectorAll('.tab-btn');
@@ -7547,11 +7792,15 @@
       tabBtns[i].classList.toggle('active', tabBtns[i].getAttribute('data-tab') === tabName);
     }
     $('tabOrders').classList.toggle('hidden', tabName !== 'orders');
+    if ($('tabQris')) $('tabQris').classList.toggle('hidden', tabName !== 'qris');
     $('tabMenus').classList.toggle('hidden', tabName !== 'menus');
     $('tabPromos').classList.toggle('hidden', tabName !== 'promos');
     $('tabReports').classList.toggle('hidden', tabName !== 'reports');
     $('tabEngagement').classList.toggle('hidden', tabName !== 'engagement');
 
+    if (tabName === 'qris') {
+      renderAdminQrisPreview();
+    }
     if (tabName === 'promos') {
       loadAdminPromos(false);
       populateMenuDeepLinkTools();
@@ -8193,6 +8442,7 @@
       state.adminAuthenticated = false;
       state.adminPin = '';
       showStorefrontView();
+      if (document.readyState === 'complete') { setTimeout(function () { loadInitialStorefront(false); }, 40); } else { window.addEventListener('load', function () { setTimeout(function () { loadInitialStorefront(false); }, 40); }); }
       showToast('Anda keluar dari Dashboard Admin.', 'info');
     });
     $('btnAdminRefresh').addEventListener('click', function () {
@@ -8256,12 +8506,24 @@
         return;
       }
 
+      var showOrderQrisBtn = e.target.closest('[data-action="show-order-qris"]');
+      if (showOrderQrisBtn) {
+        var qOid = showOrderQrisBtn.getAttribute('data-id');
+        for (var qi = 0; qi < state.adminOrders.length; qi++) {
+          if (state.adminOrders[qi].id === qOid) {
+            openAdminOrderQrisModal(state.adminOrders[qi]);
+            break;
+          }
+        }
+        return;
+      }
+
       var receiptBtn = e.target.closest('[data-action="view-receipt"]');
       if (receiptBtn) {
         var oid = receiptBtn.getAttribute('data-id');
         for (var i = 0; i < state.adminOrders.length; i++) {
           if (state.adminOrders[i].id === oid) {
-            renderReceiptModal(state.adminOrders[i]);
+            renderReceiptModal(state.adminOrders[i], true);
             break;
           }
         }
@@ -8276,6 +8538,14 @@
           if (state.adminMenus[tm].id === tId) {
             var updatedMenu = Object.assign({}, state.adminMenus[tm], { isEdit: true, status: nextStMenu });
             state.adminMenus[tm].status = nextStMenu;
+            state.popularMenus = state.adminMenus.filter(function (x) {
+              return x.status === 'Tersedia' && x.populer === 'Ya';
+            });
+            state.catalogMenus = state.adminMenus.filter(function (x) {
+              return x.status === 'Tersedia';
+            });
+            state.showcaseMenus = state.popularMenus.length ? state.popularMenus.slice(0, 4) : state.catalogMenus.slice(0, 4);
+            syncCartWithLiveMenus();
             renderAdminMenus();
             runGas('saveMenu', [state.adminPin, updatedMenu], function () {
               state.cache.storefrontLoaded = false;
@@ -8512,6 +8782,45 @@
       syncMediaPreview($('mnuGambarPreview'), $('mnuGambarEmpty'), '');
     });
 
+    if ($('btnGotoQrisTab')) {
+      $('btnGotoQrisTab').addEventListener('click', function () {
+        switchAdminTab('qris');
+      });
+    }
+    if ($('btnSaveQrisSettings')) {
+      $('btnSaveQrisSettings').addEventListener('click', saveAdminQrisSettings);
+    }
+    if ($('btnGenerateAdminQris')) {
+      $('btnGenerateAdminQris').addEventListener('click', renderAdminQrisPreview);
+    }
+    if ($('setQrisPayload')) {
+      $('setQrisPayload').addEventListener('input', renderAdminQrisPreview);
+    }
+    if ($('qrisGenAmount')) {
+      $('qrisGenAmount').addEventListener('input', renderAdminQrisPreview);
+    }
+    if ($('qrisGenNote')) {
+      $('qrisGenNote').addEventListener('input', renderAdminQrisPreview);
+    }
+    if ($('btnCopyAdminQrisPayload')) {
+      $('btnCopyAdminQrisPayload').addEventListener('click', function () {
+        var str = $('btnCopyAdminQrisPayload').getAttribute('data-qris') || '';
+        if (str) copyTextToClipboard(str, 'String QRIS tagihan disalin!');
+      });
+    }
+    if ($('btnCloseQrisOrderModal')) {
+      $('btnCloseQrisOrderModal').addEventListener('click', function () {
+        $('qrisOrderModal').classList.add('hidden');
+        syncModalBodyLock();
+      });
+    }
+    if ($('btnCopyQrisOrderPayload')) {
+      $('btnCopyQrisOrderPayload').addEventListener('click', function () {
+        var str = $('btnCopyQrisOrderPayload').getAttribute('data-qris') || '';
+        if (str) copyTextToClipboard(str, 'String QRIS pesanan disalin!');
+      });
+    }
+
     if ($('setQrisImageFile')) {
       $('setQrisImageFile').addEventListener('change', function (e) {
         var file = e.target.files && e.target.files[0];
@@ -8522,6 +8831,7 @@
             $('setQrisImgStatus').textContent = 'Foto QRIS siap simpan (' + Math.round(dataUrl.length / 1024) + ' KB)';
           }
           syncMediaPreview($('setQrisImgPreview'), $('setQrisImgEmpty'), dataUrl);
+          renderAdminQrisPreview();
           showToast('Foto QRIS Merchant siap disimpan!', 'success');
         }, function (errMsg) {
           showToast(errMsg, 'error');
@@ -8534,6 +8844,7 @@
         $('setQrisImageUrl').value = '';
         if ($('setQrisImgStatus')) $('setQrisImgStatus').textContent = 'Atau unggah gambar/foto QRIS Merchant toko Anda (.jpg / .png)';
         syncMediaPreview($('setQrisImgPreview'), $('setQrisImgEmpty'), '');
+        renderAdminQrisPreview();
       });
     }
     var photoUploaders = document.querySelectorAll('.wl-photo-uploader');

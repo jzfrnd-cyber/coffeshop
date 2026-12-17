@@ -439,8 +439,8 @@ function getSettingsMap_() {
 function getInitialStorefrontData(initialPromoCode) {
   ensureInitializedLight_();
   var settings = getSettingsMap_();
-  var popularResult = getMenus({ category: 'Semua', popularOnly: true, page: 1, limit: 8, includeUnavailable: false });
-  var menuResult = getMenus({ category: 'Semua', query: '', page: 1, limit: 8, includeUnavailable: false });
+  var popularResult = getMenus({ category: 'Semua', popularOnly: true, page: 1, limit: 12, includeUnavailable: false });
+  var menuResult = getMenus({ category: 'Semua', query: '', page: 1, limit: 12, includeUnavailable: false });
   var reviewResult = getReviews({ page: 1, limit: 6, includeHidden: false });
   var activePromo = null;
 

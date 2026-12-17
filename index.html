@@ -743,6 +743,7 @@
       <!-- Admin Navigation Tabs -->
       <div class="admin-tabs" id="adminTabs">
         <button type="button" class="tab-btn active" data-tab="orders">Antrean Pesanan</button>
+        <button type="button" class="tab-btn" data-tab="qris">QRIS &amp; Pembayaran</button>
         <button type="button" class="tab-btn" data-tab="menus">Kelola Menu</button>
         <button type="button" class="tab-btn" data-tab="promos">Link &amp; Promo</button>
         <button type="button" class="tab-btn" data-tab="reports">Laporan &amp; Export</button>
@@ -788,6 +789,67 @@
 
         <div class="load-more-wrap">
           <button type="button" class="btn btn-outline btn-sm hidden" id="btnLoadMoreOrders">Muat Pesanan Lainnya</button>
+        </div>
+      </div>
+
+      <!-- TAB 1B: QRIS & GENERATOR KODE QRIS KASIR -->
+      <div class="tab-panel hidden" id="tabQris">
+        <div class="engagement-grid">
+          <div class="admin-card">
+            <h3>Konfigurasi Kode QRIS Merchant Toko</h3>
+            <p class="muted-note" style="margin-bottom:12px;">Masukkan <strong>String Payload QRIS</strong> (hasil scan/baca kode QRIS toko Anda yang dimulai dari <code>000201...</code>) agar sistem otomatis menyisipkan nominal pesanan pelanggan, <strong>atau</strong> unggah foto gambar QRIS Merchant toko Anda.</p>
+            <div class="stack-form">
+              <label class="field-group">
+                <span>String Payload QRIS EMVCo (<code>000201...</code>)</span>
+                <textarea id="setQrisPayload" class="form-input" rows="3" placeholder="Tempel string QRIS merchant toko Anda di sini (contoh: 00020101021126...)"></textarea>
+              </label>
+
+              <div class="wl-media-box">
+                <div class="wl-logo-preview-wrap">
+                  <img id="setQrisImgPreview" class="wl-logo-preview hidden" alt="Preview QRIS Toko">
+                  <div id="setQrisImgEmpty" class="wl-logo-empty">QRIS Foto</div>
+                </div>
+                <div class="wl-media-controls">
+                  <input type="hidden" id="setQrisImageUrl">
+                  <span class="muted-note" id="setQrisImgStatus">Atau unggah gambar/foto QRIS Merchant toko Anda (.jpg / .png)</span>
+                  <div class="wl-upload-actions">
+                    <label class="btn btn-outline btn-sm wl-file-label">
+                      <input type="file" id="setQrisImageFile" accept="image/png,image/jpeg,image/webp" hidden>
+                      <span>Unggah Foto QRIS</span>
+                    </label>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btnClearQrisImg">Hapus Foto</button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-gold" id="btnSaveQrisSettings">Simpan Konfigurasi QRIS Toko</button>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Generator Kode QRIS Tagihan Kasir</h3>
+            <p class="muted-note" style="margin-bottom:12px;">Buat kode QRIS siap scan untuk diberikan langsung kepada pelanggan di meja atau dikirim ke WhatsApp.</p>
+            <div class="stack-form">
+              <div class="two-col-row">
+                <label class="field-group">
+                  <span>Nominal Tagihan (Rp)</span>
+                  <input type="number" id="qrisGenAmount" class="form-input" min="1000" step="1000" value="35000">
+                </label>
+                <label class="field-group">
+                  <span>Catatan / Meja (Opsional)</span>
+                  <input type="text" id="qrisGenNote" class="form-input" placeholder="Meja 04 / Order WA">
+                </label>
+              </div>
+              <button type="button" class="btn btn-terracotta btn-sm" id="btnGenerateAdminQris">Buat &amp; Pratinjau Kode QRIS</button>
+
+              <div class="share-qr-box" id="adminQrisPreviewSlot"></div>
+
+              <div class="two-col-row">
+                <button type="button" class="btn btn-outline btn-sm" id="btnCopyAdminQrisPayload">Salin String QRIS</button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" id="btnSendAdminQrisWa">Kirim Tagihan via WA</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -993,29 +1055,10 @@
 
               <div class="wl-theme-panel">
                 <div class="wl-theme-head">
-                  <span>QRIS Merchant Asli Toko (Pembayaran Real)</span>
+                  <span>QRIS Merchant Asli &amp; Generator Tagihan</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnGotoQrisTab">Buka Tab QRIS &rarr;</button>
                 </div>
-                <label class="field-group">
-                  <span>String Payload QRIS EMVCo (<code>000201...</code> agar nominal tagihan otomatis masuk QR)</span>
-                  <textarea id="setQrisPayload" class="form-input" rows="2" placeholder="Tempel string QRIS merchant Anda (opsional, mulai dari 000201...)"></textarea>
-                </label>
-                <div class="wl-media-box">
-                  <div class="wl-logo-preview-wrap">
-                    <img id="setQrisImgPreview" class="wl-logo-preview hidden" alt="Preview QRIS Toko">
-                    <div id="setQrisImgEmpty" class="wl-logo-empty">QRIS Foto</div>
-                  </div>
-                  <div class="wl-media-controls">
-                    <input type="hidden" id="setQrisImageUrl">
-                    <span class="muted-note" id="setQrisImgStatus">Atau unggah gambar/foto QRIS Merchant toko Anda (.jpg / .png)</span>
-                    <div class="wl-upload-actions">
-                      <label class="btn btn-outline btn-sm wl-file-label">
-                        <input type="file" id="setQrisImageFile" accept="image/png,image/jpeg,image/webp" hidden>
-                        <span>Unggah Foto QRIS</span>
-                      </label>
-                      <button type="button" class="btn btn-ghost btn-sm" id="btnClearQrisImg">Hapus</button>
-                    </div>
-                  </div>
-                </div>
+                <p class="muted-note">Kelola String Payload QRIS EMVCo (nominal otomatis), upload foto QRIS merchant, dan buat kode QRIS tagihan pelanggan di tab <strong>QRIS &amp; Pembayaran</strong>.</p>
               </div>
 
               <div class="two-col-row">
@@ -1675,6 +1718,29 @@
           <button type="submit" class="btn btn-gold btn-full" id="btnVerifyPin">Masuk Dashboard</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL KODE QRIS TAGIHAN PESANAN (ADMIN / KASIR) -->
+  <div class="modal-overlay hidden" id="qrisOrderModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="qrisOrderModalTitle">Kode QRIS Tagihan Pesanan</h3>
+        <button type="button" class="icon-btn" id="btnCloseQrisOrderModal" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body stack-form">
+        <div class="share-qr-box" id="qrisOrderQrSlot"></div>
+        <div id="qrisOrderMetaText" class="muted-note" style="text-align:center;"></div>
+        <div class="two-col-row">
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyQrisOrderPayload">Salin String QRIS</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" id="btnSendQrisOrderWa">Kirim ke WA Pembeli</a>
+        </div>
+      </div>
     </div>
   </div>
 
