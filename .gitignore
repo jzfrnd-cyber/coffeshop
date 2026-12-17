@@ -1,5 +1,6 @@
 .vercel/
 .vercel-auth/
+.env*
 node_modules/
 *.zip
 .DS_Store
