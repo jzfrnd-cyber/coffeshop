@@ -205,6 +205,9 @@ function sanitizeMediaValue_(val, maxLen) {
   if (!s) return '';
   var limit = maxLen || 48500;
   if (s.indexOf('data:image/') === 0) {
+    if (s.length <= 450) {
+      return '';
+    }
     if (/^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/i.test(s) && s.length <= limit) {
       return s;
     }

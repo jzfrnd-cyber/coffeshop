@@ -21,7 +21,7 @@
   <title>Roast &amp; Brew Coffee — Artisan Coffee &amp; Online Order</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
   :root {
     --bg-main: #0E0A08;
@@ -3276,6 +3276,27 @@
     margin-bottom: 4px;
   }
 
+  .admin-sync-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+
+  .admin-sync-tools .form-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  #setQrisImgPreview {
+    object-fit: contain;
+    background: #FFFFFF;
+    padding: 4px;
+  }
+
   /* Print Rules for Receipt */
   @media print {
     body * {
@@ -4006,7 +4027,13 @@
       <!-- Peringatan Otomatis Jika Backend GAS Belum Di-Deploy ke Versi Terbaru -->
       <div id="adminBackendMismatchBanner" class="admin-sync-alert hidden" role="alert">
         <strong>Backend Google Apps Script masih menjalankan versi lama!</strong>
-        <span>Fitur simpan foto JPG penuh &amp; QRIS baru bisa tersimpan ke Google Sheets setelah Anda menyalin ulang <code>code.gs</code> terbaru ke Apps Script lalu memilih <strong>Deploy &gt; Manage deployments &gt; Version: New version &gt; Deploy</strong>.</span>
+        <span>Foto JPG penuh, QRIS, &amp; Pelacakan Order belum bisa tersimpan karena endpoint <code id="adminGasEndpointEcho">/exec</code> belum menjalankan versi terbaru (<code>2026.12.18-v4</code>). Salin ulang <code>code.gs</code>, lalu di Apps Script klik <strong>Terapkan &gt; Kelola penerapan &gt; Edit (pensil) &gt; Versi: Versi baru &gt; Terapkan</strong>.</span>
+        <div class="admin-sync-tools">
+          <input type="url" id="adminCustomGasUrlInput" class="form-input" placeholder="Atau tempel URL /exec baru jika Anda membuat Deployment Baru">
+          <button type="button" class="btn btn-gold btn-sm" id="btnSaveCustomGasUrl">Simpan &amp; Uji URL</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnTestGasVersion">Tes Versi Server</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnResetCustomGasUrl">Reset Default</button>
+        </div>
       </div>
 
       <!-- Metric Grid 2-4 Kolom (Anti-Tumpuk Vertikal) -->
@@ -5212,17 +5239,17 @@
   var studioPreviewRaf = null;
 
   function getGasHttpEndpoint() {
+    try {
+      var saved = localStorage.getItem('rb_gas_api_url') || '';
+      if (saved.indexOf('https://script.google.com/') === 0) return saved.trim();
+    } catch (e) {
+      // Abaikan jika storage tidak tersedia
+    }
     if (typeof window.ROAST_BREW_GAS_API === 'string' && window.ROAST_BREW_GAS_API.indexOf('http') === 0) {
       return window.ROAST_BREW_GAS_API.trim();
     }
     var attr = document.body ? document.body.getAttribute('data-gas-api') : '';
     if (attr && attr.indexOf('http') === 0) return attr.trim();
-    try {
-      var saved = localStorage.getItem('rb_gas_api_url') || '';
-      if (saved.indexOf('http') === 0) return saved.trim();
-    } catch (e) {
-      // Abaikan jika storage tidak tersedia
-    }
     return '';
   }
 
@@ -5398,7 +5425,10 @@
   }
 
   function compressImageFileToDataUrl(file, maxDim, onDone, onFail, fillWhiteBg) {
-    if (!file || file.type.indexOf('image/') !== 0) {
+    var fType = String((file && file.type) || '').toLowerCase();
+    var fName = String((file && file.name) || '').toLowerCase();
+    var looksLikeImg = fType.indexOf('image/') === 0 || /\.(jpe?g|png|webp|gif|bmp|jfif)$/i.test(fName);
+    if (!file || !looksLikeImg) {
       if (onFail) onFail('Pilih file gambar PNG, JPG, atau WebP.');
       return;
     }
@@ -5664,8 +5694,9 @@
 
     if (state.activeShowcaseIdx >= list.length) state.activeShowcaseIdx = 0;
     var activeItem = list[state.activeShowcaseIdx];
-    if ($('showcaseMainImg') && activeItem.urlGambar) {
-      $('showcaseMainImg').src = activeItem.urlGambar;
+    var fallbackImg = 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80';
+    if ($('showcaseMainImg')) {
+      $('showcaseMainImg').src = isValidMediaSource(activeItem.urlGambar) ? activeItem.urlGambar : fallbackImg;
     }
     if ($('showcaseTitle')) $('showcaseTitle').textContent = activeItem.nama;
     if ($('showcaseDesc')) $('showcaseDesc').textContent = activeItem.komposisi;
@@ -5675,8 +5706,9 @@
     for (var i = 0; i < Math.min(4, list.length); i++) {
       var m = list[i];
       var isAct = i === state.activeShowcaseIdx;
+      var thumbSrc = isValidMediaSource(m.urlGambar) ? m.urlGambar : fallbackImg;
       thumbsHtml += '<button type="button" class="showcase-thumb-btn' + (isAct ? ' active' : '') + '" data-showcase-idx="' + i + '">' +
-        '<img src="' + escapeHtml(m.urlGambar || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80') + '" alt="' + escapeHtml(m.nama) + '" referrerpolicy="no-referrer">' +
+        '<img src="' + escapeHtml(thumbSrc) + '" alt="' + escapeHtml(m.nama) + '" referrerpolicy="no-referrer">' +
         '<span>' + escapeHtml(m.nama) + '</span>' +
         '</button>';
     }
@@ -6097,6 +6129,7 @@
     var initPromoCode = getInitialPromoParamFromDom();
     runGas('getInitialStorefrontData', [initPromoCode], function (res) {
       if (!res || !res.success) return;
+      state.backendApiVersion = res.apiVersion || '';
       applySettingsToDom(res.settings);
       state.popularMenus = res.popularMenus || [];
       state.showcaseMenus = (res.popularMenus && res.popularMenus.length)
@@ -7130,6 +7163,12 @@
   function showAdminView() {
     $('storefrontView').classList.add('hidden');
     $('adminView').classList.remove('hidden');
+    if (state.backendApiVersion !== undefined) {
+      checkAdminBackendVersionAlert({ apiVersion: state.backendApiVersion });
+    }
+    if ($('adminCustomGasUrlInput')) {
+      $('adminCustomGasUrlInput').value = getGasHttpEndpoint() || '';
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -7325,8 +7364,12 @@
   function checkAdminBackendVersionAlert(res) {
     var banner = $('adminBackendMismatchBanner');
     if (!banner || !hasGasBridge() || !res) return;
+    if (res.apiVersion !== undefined) state.backendApiVersion = res.apiVersion;
     var ok = res.apiVersion === '2026.12.18-v4';
     banner.classList.toggle('hidden', ok);
+    if ($('adminGasEndpointEcho') && getGasHttpEndpoint()) {
+      $('adminGasEndpointEcho').textContent = getGasHttpEndpoint();
+    }
   }
 
   function loadAdminOverview(forceRefresh) {
@@ -7788,6 +7831,12 @@
         copyBtn.disabled = true;
         copyBtn.setAttribute('data-qris', '');
       }
+    } else if (payloadStr) {
+      slot.innerHTML = '<div style="text-align:center; padding:12px; color:#A8382B; font-size:0.8rem;"><strong>Format String QRIS belum valid EMVCo.</strong><br>String QRIS standar Indonesia selalu diawali <code>000201...</code>. Jika hanya memiliki gambar barcode, klik <strong>Unggah Foto QRIS</strong> di sebelah kiri.</div>';
+      if (copyBtn) {
+        copyBtn.disabled = true;
+        copyBtn.setAttribute('data-qris', '');
+      }
     } else {
       slot.innerHTML = '<div style="text-align:center; padding:12px; color:#5C4E44; font-size:0.8rem;">Belum ada <strong>String Payload QRIS</strong> maupun <strong>Foto QRIS Merchant</strong>.<br>Isi di panel sebelah kiri lalu klik Simpan Konfigurasi QRIS Toko.</div>';
       if (copyBtn) {
@@ -7841,6 +7890,10 @@
       QRIS_PAYLOAD: $('setQrisPayload') ? $('setQrisPayload').value.trim() : '',
       QRIS_IMAGE_URL: $('setQrisImageUrl') ? $('setQrisImageUrl').value.trim() : ''
     };
+    if (payload.QRIS_PAYLOAD && payload.QRIS_PAYLOAD.indexOf('000201') !== 0) {
+      showToast('String Payload QRIS harus diawali 000201... (hasil scan teks QRIS Merchant). Atau kosongkan dan pakai Unggah Foto QRIS.', 'error');
+      return;
+    }
     var btn = $('btnSaveQrisSettings');
     setBtnLoading(btn, true, 'Menyimpan QRIS...');
     runGas('saveStoreSettings', [state.adminPin, payload, ''], function (res) {
@@ -7863,6 +7916,32 @@
       setBtnLoading(btn, false);
       showToast(err.message, 'error');
     });
+  }
+
+  function testCurrentGasEndpoint(btnEl) {
+    var ep = getGasHttpEndpoint();
+    if (!ep) {
+      showToast('Anda membuka langsung dari Google Apps Script (bukan URL eksternal PWA).', 'info');
+      return;
+    }
+    if (btnEl) setBtnLoading(btnEl, true, 'Menguji...');
+    fetch(ep + (ep.indexOf('?') === -1 ? '?' : '&') + 'api=ping&_t=' + Date.now(), { redirect: 'follow' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (btnEl) setBtnLoading(btnEl, false);
+        if (d && d.apiVersion === '2026.12.18-v4') {
+          state.backendApiVersion = d.apiVersion;
+          checkAdminBackendVersionAlert(d);
+          showToast('Koneksi GAS v2026.12.18-v4 AKTIF! Foto & QRIS siap disimpan.', 'success');
+          loadAdminOverview(true);
+        } else {
+          showToast('Server /exec masih versi lama (apiVersion: ' + ((d && d.apiVersion) || 'tidak ada') + '). Wajib Deploy New Version di Apps Script!', 'error');
+        }
+      })
+      .catch(function (err) {
+        if (btnEl) setBtnLoading(btnEl, false);
+        showToast('Gagal menguji endpoint GAS: ' + (err && err.message ? err.message : 'Timeout'), 'error');
+      });
   }
 
   function switchAdminTab(tabName) {
@@ -8617,6 +8696,9 @@
         for (var tm = 0; tm < state.adminMenus.length; tm++) {
           if (state.adminMenus[tm].id === tId) {
             var updatedMenu = Object.assign({}, state.adminMenus[tm], { isEdit: true, status: nextStMenu });
+            if (isTruncatedDataUrl(updatedMenu.urlGambar)) {
+              updatedMenu.urlGambar = '';
+            }
             state.adminMenus[tm].status = nextStMenu;
             state.popularMenus = state.adminMenus.filter(function (x) {
               return x.status === 'Tersedia' && x.populer === 'Ya';
@@ -8862,6 +8944,38 @@
       syncMediaPreview($('mnuGambarPreview'), $('mnuGambarEmpty'), '');
     });
 
+    if ($('btnTestGasVersion')) {
+      $('btnTestGasVersion').addEventListener('click', function () {
+        testCurrentGasEndpoint($('btnTestGasVersion'));
+      });
+    }
+    if ($('btnSaveCustomGasUrl')) {
+      $('btnSaveCustomGasUrl').addEventListener('click', function () {
+        var val = $('adminCustomGasUrlInput') ? $('adminCustomGasUrlInput').value.trim() : '';
+        if (!val || val.indexOf('https://script.google.com/') !== 0 || val.indexOf('/exec') === -1) {
+          showToast('Masukkan URL Web App Google Apps Script yang valid (https://script.google.com/.../exec).', 'error');
+          return;
+        }
+        try {
+          localStorage.setItem('rb_gas_api_url', val);
+        } catch (err) {
+          showToast('Browser memblokir penyimpanan lokal.', 'error');
+          return;
+        }
+        testCurrentGasEndpoint($('btnSaveCustomGasUrl'));
+      });
+    }
+    if ($('btnResetCustomGasUrl')) {
+      $('btnResetCustomGasUrl').addEventListener('click', function () {
+        try {
+          localStorage.removeItem('rb_gas_api_url');
+        } catch (err) {
+          // Abaikan
+        }
+        if ($('adminCustomGasUrlInput')) $('adminCustomGasUrlInput').value = getGasHttpEndpoint() || '';
+        testCurrentGasEndpoint($('btnResetCustomGasUrl'));
+      });
+    }
     if ($('btnGotoQrisTab')) {
       $('btnGotoQrisTab').addEventListener('click', function () {
         switchAdminTab('qris');

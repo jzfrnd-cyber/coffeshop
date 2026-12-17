@@ -719,7 +719,13 @@
       <!-- Peringatan Otomatis Jika Backend GAS Belum Di-Deploy ke Versi Terbaru -->
       <div id="adminBackendMismatchBanner" class="admin-sync-alert hidden" role="alert">
         <strong>Backend Google Apps Script masih menjalankan versi lama!</strong>
-        <span>Fitur simpan foto JPG penuh &amp; QRIS baru bisa tersimpan ke Google Sheets setelah Anda menyalin ulang <code>code.gs</code> terbaru ke Apps Script lalu memilih <strong>Deploy &gt; Manage deployments &gt; Version: New version &gt; Deploy</strong>.</span>
+        <span>Foto JPG penuh, QRIS, &amp; Pelacakan Order belum bisa tersimpan karena endpoint <code id="adminGasEndpointEcho">/exec</code> belum menjalankan versi terbaru (<code>2026.12.18-v4</code>). Salin ulang <code>code.gs</code>, lalu di Apps Script klik <strong>Terapkan &gt; Kelola penerapan &gt; Edit (pensil) &gt; Versi: Versi baru &gt; Terapkan</strong>.</span>
+        <div class="admin-sync-tools">
+          <input type="url" id="adminCustomGasUrlInput" class="form-input" placeholder="Atau tempel URL /exec baru jika Anda membuat Deployment Baru">
+          <button type="button" class="btn btn-gold btn-sm" id="btnSaveCustomGasUrl">Simpan &amp; Uji URL</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnTestGasVersion">Tes Versi Server</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnResetCustomGasUrl">Reset Default</button>
+        </div>
       </div>
 
       <!-- Metric Grid 2-4 Kolom (Anti-Tumpuk Vertikal) -->

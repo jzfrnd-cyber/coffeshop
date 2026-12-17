@@ -1,5 +1,5 @@
-/* Roast & Brew Coffee - Service Worker v1.1 (Fast PWABuilder Detection) */
-const CACHE_NAME = 'roast-brew-pwa-v2';
+/* Roast & Brew Coffee - Service Worker v1.2 (Network-first HTML, Clean Cache) */
+const CACHE_NAME = 'roast-brew-pwa-v3';
 const CORE_ASSETS = [
   '/',
   '/manifest.json',
@@ -50,7 +50,7 @@ self.addEventListener('fetch', function (event) {
 
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(new Request(req.url, { cache: 'no-store' }))
         .then(function (networkRes) {
           var copy = networkRes.clone();
           caches.open(CACHE_NAME).then(function (cache) {
