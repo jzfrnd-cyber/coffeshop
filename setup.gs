@@ -39,7 +39,9 @@ var SHEET_SCHEMAS = {
     'Status Pesanan',
     'Catatan',
     'Kode Promo',
-    'Diskon'
+    'Diskon',
+    'Status Bayar',
+    'Ref Pembayaran'
   ],
   PromoKopi: [
     'ID Promo',
@@ -184,6 +186,8 @@ function setupDatabase() {
     ['ALAMAT_TOKO', 'Jl. Senopati Artisan No. 88, Jakarta Selatan', 'Alamat kedai untuk struk dan footer'],
     ['NO_WHATSAPP', '0812-8800-9911', 'Nomor kontak resmi kedai kopi'],
     ['INFO_TRANSFER', 'BCA 8820-1145-99 a/n Roast & Brew Coffee', 'Rekening simulasi untuk metode bayar Transfer Bank'],
+    ['QRIS_PAYLOAD', '', 'String QRIS Merchant resmi (000201...) untuk QRIS dinamis sesuai total belanja'],
+    ['QRIS_IMAGE_URL', '', 'Upload foto QRIS Merchant toko jika tidak memakai string payload EMVCo'],
     ['TAHUN_BERDIRI', '2016', 'Tahun berdiri untuk statistik pengalaman'],
     ['STAT_PENGALAMAN', '10+', 'Angka statistik pengalaman kedai'],
     ['STAT_VARIETAS', '25+', 'Angka statistik varietas biji kopi'],
@@ -192,7 +196,9 @@ function setupDatabase() {
     ['FOTO_BG_HERO', 'https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=1600&q=80', 'URL foto latar belakang atmosferik di Hero section'],
     ['FOTO_HERO', 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85', 'URL foto utama penyajian kopi di Hero section'],
     ['FOTO_ABOUT', 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85', 'URL foto barista/latte art di bagian Tentang Kami'],
-    ['FOTO_INTERIOR', 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80', 'URL foto suasana interior kafe modern'],
+    ['FOTO_INTERIOR', 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80', 'URL/Upload foto suasana utama Cozy Lounge'],
+    ['FOTO_LOUNGE_2', 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80', 'URL/Upload foto sudut Espresso Bar Cozy Lounge'],
+    ['FOTO_LOUNGE_3', 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80', 'URL/Upload foto sudut Quiet Corner Cozy Lounge'],
     ['FOTO_CTA', 'https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=900&q=85', 'URL foto kopi di Banner CTA bawah'],
     ['URL_VIDEO_PROMO', '', 'URL video MP4 atau YouTube untuk bagian Video Reel Kedai (opsional)'],
     ['URL_WEBAPP', '', 'URL publik Web App Google Apps Script (/exec) untuk generator link promosi'],
@@ -236,7 +242,9 @@ function setupDatabase() {
       'Selesai',
       'Kurangi gula sedikit',
       '',
-      0
+      0,
+      'Lunas',
+      'QRIS-SEED'
     ]);
   }
 

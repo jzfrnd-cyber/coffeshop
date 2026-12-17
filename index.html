@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <?!= include('css'); ?>
 </head>
-<body data-initial-promo="<?!= (typeof INITIAL_PROMO !== 'undefined' ? INITIAL_PROMO : '') ?>" data-initial-ref="<?!= (typeof INITIAL_REF !== 'undefined' ? INITIAL_REF : '') ?>">
+<body data-initial-promo="<?!= (typeof INITIAL_PROMO !== 'undefined' ? INITIAL_PROMO : '') ?>" data-initial-ref="<?!= (typeof INITIAL_REF !== 'undefined' ? INITIAL_REF : '') ?>" data-initial-menu="<?!= (typeof INITIAL_MENU !== 'undefined' ? INITIAL_MENU : '') ?>">
   <!-- Active Promo Campaign Banner (Muncul otomatis jika dibuka via Link Promosi) -->
   <div id="promoTopBanner" class="promo-top-banner hidden" role="region" aria-label="Promo Spesial">
     <div class="container promo-banner-inner">
@@ -39,8 +39,17 @@
   <header class="navbar" id="topNavbar">
     <div class="container navbar-inner">
       <a href="#heroSection" class="brand-logo" data-action="go-storefront">
-        <span class="brand-crest" aria-hidden="true">
-          <img id="brandLogoNav" class="brand-emblem-img" src="data:image/jpeg;base64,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" alt="Logo Kedai Kopi">
+        <span class="brand-crest brand-crest-exclusive" aria-hidden="true">
+          <svg id="brandCrestSvgNav" class="brand-crest-svg" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="var(--gold)" stroke-opacity="0.72" stroke-width="1.3"></circle>
+            <polygon points="32,5 56,18 56,46 32,59 8,46 8,18" stroke="var(--gold)" stroke-opacity="0.35" stroke-width="1" fill="rgba(214,168,124,0.06)"></polygon>
+            <path d="M24 14 C26 11, 29 11, 30 14 M34 13 C36 10, 39 10, 40 13" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.85"></path>
+            <path d="M20 45 C14 40, 14 29, 20 22 C20 30, 21 38, 20 45 Z" stroke="var(--gold)" stroke-opacity="0.5" stroke-width="1.1"></path>
+            <path d="M44 45 C50 40, 50 29, 44 22 C44 30, 43 38, 44 45 Z" stroke="var(--gold)" stroke-opacity="0.5" stroke-width="1.1"></path>
+            <text id="brandMonogramNav" x="32" y="37" text-anchor="middle" fill="#FAF3EA" font-family="Cormorant Garamond, Georgia, serif" font-size="20" font-weight="700" letter-spacing="1">RB</text>
+            <path d="M22 47 H42" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round"></path>
+          </svg>
+          <img id="brandLogoNav" class="brand-emblem-img hidden" alt="Logo Kedai Kopi">
         </span>
         <span class="brand-stack">
           <span class="brand-text" id="brandTitleNav">Roast &amp; Brew</span>
@@ -52,7 +61,7 @@
         <a href="#heroSection" class="nav-link" data-nav="heroSection">Beranda</a>
         <a href="#popularSection" class="nav-link" data-nav="popularSection">Populer</a>
         <a href="#menuSection" class="nav-link" data-nav="menuSection">Menu</a>
-        <a href="#servicesSection" class="nav-link" data-nav="servicesSection">Layanan</a>
+        <a href="#ambienceSection" class="nav-link" data-nav="ambienceSection">Lounge</a>
         <a href="#aboutSection" class="nav-link" data-nav="aboutSection">Tentang</a>
         <a href="#reviewsSection" class="nav-link" data-nav="reviewsSection">Ulasan</a>
       </nav>
@@ -98,6 +107,7 @@
       <a href="#heroSection" class="mobile-drawer-link">Beranda</a>
       <a href="#popularSection" class="mobile-drawer-link">Minuman Populer</a>
       <a href="#menuSection" class="mobile-drawer-link">Katalog Menu</a>
+      <a href="#ambienceSection" class="mobile-drawer-link">Cozy Lounge &amp; Story Reel</a>
       <a href="#servicesSection" class="mobile-drawer-link">Keunggulan</a>
       <a href="#aboutSection" class="mobile-drawer-link">Tentang Kami</a>
       <a href="#reviewsSection" class="mobile-drawer-link">Ulasan Pelanggan</a>
@@ -494,13 +504,13 @@
       </div>
     </section>
 
-    <!-- CAFE AMBIENCE & PROMO VIDEO REEL SECTION (ALA REFERENSI 2 & 3) -->
+    <!-- CAFE COZY LOUNGE & INTERACTIVE STORY REEL SECTION -->
     <section class="section-pad section-alt" id="ambienceSection">
       <div class="container">
         <div class="menu-toolbar">
           <div>
-            <span class="section-kicker">SUASANA &amp; VIDEO PROMOSI</span>
-            <h2 class="section-title">A Modern Caf&eacute; for Coffee Lovers</h2>
+            <span class="section-kicker">COZY LOUNGE &amp; STORY REEL</span>
+            <h2 class="section-title">A Cozy Dark-Luxury Lounge for Coffee Lovers</h2>
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="btnOpenSharePromo">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -516,28 +526,49 @@
 
         <div class="ambience-grid">
           <div class="ambience-card">
-            <img
-              id="interiorPhotoImg"
-              class="ambience-photo"
-              src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80"
-              alt="Suasana Interior Modern Roast &amp; Brew Coffee"
-              loading="lazy"
-              referrerpolicy="no-referrer"
-            >
+            <div class="lounge-stage-wrap">
+              <img
+                id="interiorPhotoImg"
+                class="ambience-photo"
+                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80"
+                alt="Suasana Cozy Lounge Roast &amp; Brew Coffee"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              >
+              <div class="lounge-badge-row">
+                <span class="lounge-chip">High-Speed Wi-Fi</span>
+                <span class="lounge-chip">Power Outlet</span>
+                <span class="lounge-chip">Acoustic Ambience</span>
+              </div>
+            </div>
             <div class="ambience-caption">
-              <strong>Warm &amp; Cozy Lounge</strong>
-              <span>Nyaman untuk bekerja, meeting santai, dan menikmati racikan artisan.</span>
+              <strong id="loungeZoneTitle">Warm &amp; Cozy Velvet Lounge</strong>
+              <span id="loungeZoneDesc">Sudut santai bernuansa amber hangat untuk bekerja, meeting privat, dan menikmati seduhan artisan.</span>
+              <div class="lounge-switcher" id="loungeSwitcher">
+                <button type="button" class="lounge-pill active" data-lounge-idx="0">01 Velvet Lounge</button>
+                <button type="button" class="lounge-pill" data-lounge-idx="1">02 Espresso Bar</button>
+                <button type="button" class="lounge-pill" data-lounge-idx="2">03 Quiet Corner</button>
+              </div>
             </div>
           </div>
 
           <div class="video-reel-card" id="videoReelCard">
+            <div id="videoReelProgress" class="story-progress-bars"></div>
             <div id="videoReelContainer" class="video-reel-stage"></div>
             <div class="video-reel-bar">
               <div>
                 <strong>Brew &amp; Story Reel</strong>
-                <span class="muted-note" id="videoReelSub">Cinematic Coffee Experience</span>
+                <span class="muted-note" id="videoReelSub">5-Chapter Interactive Coffee Story</span>
               </div>
-              <button type="button" class="btn btn-gold btn-sm" id="btnToggleMotionReel">Jeda Reel</button>
+              <div class="reel-ctrl-group">
+                <button type="button" class="icon-btn" id="btnPrevStorySlide" title="Story Sebelumnya" aria-label="Story Sebelumnya">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button type="button" class="btn btn-gold btn-sm" id="btnToggleMotionReel">Jeda</button>
+                <button type="button" class="icon-btn" id="btnNextStorySlide" title="Story Berikutnya" aria-label="Story Berikutnya">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -603,8 +634,15 @@
       <div class="container footer-grid">
         <div class="footer-brand">
           <div class="brand-logo">
-            <span class="brand-crest" aria-hidden="true">
-              <img id="footerLogoImg" class="brand-emblem-img" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCABgAGADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5GpKKKzLCnBSe1OVKmVKBkQT1pwT2qwI6d5Y9Km47FbZ7fpTTGPSrewUjR0XDlKJUim1baOoWSqJIqUdaOlA60AJUiLmmKMmrKLQMciVYVKI1rb0PQ7nWr1oIGWGKJQ89xICUhTOASByxJICqOWJAFZylYuMTJWPkDqScAepreg8IeJZ4fOTRLmOPG7dOBCMevzleK2jremaAv2fwzbkTYw17IR57fVx9z/ciIx0Luaq2MfifWrxHsFeS4nZlURqqmTAG/JPVQCNxY45AJ5xWLk9zZRRny+EPEkUe86PPKvPMBWbp14Qk1hyQsjsjqUdThlYYIPoR2rptTOv6ffKNSBjlYb0VlR0AzyFxkDB6gcg9ealGuQ6ki22vQC5XGFmZjvT/AHZDll+h3L7DrQpS33BxWxxrJUDpXQarpLWBjljkM9nPzFNt2noDtYfwsAQcdCCCCQQax3XFaxlfVGUo23M9170wdasutQMMNWhnsKg71ajFV06VaTpSY0WY146EnsB1rtNYddD0WHw3b7fNz5l046tNjDn/AIDzGvptkI5esPwxFHL4o01ZdvlpMJW3dMIC/Pt8tLqLyy6rM0x3OMKT1zwMn3ycn8a55aysdEdFcrIld3YXr2ejadPZRmTy44C6KMkiO4kaZfxLxMfbae1clp9hd6hOYLK3aaQKWbGAFUdSxPCj3JArp7Xw7rNrYS3Md9aJECGPlTM5VxwGDIpUMM/3umRWVR30NYIfrenO0uotLA8cEk0t9GrDlVMfzN9DIY1HqeO1cQ6V6Rdzvc+HTBZlTkhfOupWDybRgOzEHeQMhVyEjycAt81cJeWVxabfPi2q4yjAhlb6MMg0qUujHUj1RLpM0M0c2lXhC29wOWx90jo/1UnP+7vHesC6t5beeW3nTZNE5R19GBwRV+ElL2FlUsd4GAM5BOCPyqfxLHs1dZCyu00EUjMpyC23axz9VNbLSXqZS1jc5uQVWYc1bk71WbrXQjmkIh4FWU6VUQ9qtRmhgjofDMip4msN/wB15DH1x99SvX/gVF88j6jI0uQTggHsMAgfh0rJhdkKsjFWU5DDqD2NdJqqi+gi1mBRtmBMij+F85dfwY5/3XX0Nc70lc6I6xsa/g90cajYSLbslyLff9oj3oqidQWwCDxvzkEHiti+1yz0+8uNB1jw6LltNlktVD3Afy9rnO0uhYDOTjcetcZo81zbXsd1HZTXUHzRyxojESIw2uuQODgn6HBrovFNlq99qaa19hvLsX6BjcrbPi4ZQFLkAfK5AG5T0bPUEGsJRXNqbRb5dCtcanpUzeXa6NJFvYfKLgDJ7fdQH9atWl3D9itbRtKjuJbm+cQ28SAkgBVZyzhsnJ7jt1AFZml6fqf2/wA3+z50aBTIGmhZUQ9mYkdB19SQAOtWrjXJrCBYdJ06YQW8YiW4uoMEjqSy4wcsScMSOelJxTdkUpNK7KniKyt9P8WwwaY6qrrFJ+74VC3cA5wCuGx2DY6VmeJ5A+rRoF2GO1iVlyTgld5HP+9V/SLdr26utc1eV5LeMNNPK5yzjOGOfVidi/7Tf7JxzeoXkt9fXF7PjzZ5GkYDoCTnA9h0/Ct4rX0MJPT1KEneqrVYc8VVc10o55ESnBFWUaqtSI3rVE3NBGrW0zUjZO6Sx+day48yLIzx0ZSeAwycHpyQcgmsJHqdXxWMo30ZrGVtUdvbPqNlaPP4d1R3smIMkWcpn/bQ5CH68ejGp7fxLe28gebRJJZpMAtHdTojnp8qglR+HFcXb3U1tOs9tPJBMvR42KsPxFbVv4r1OHcXjs7lmUqXmtl3EHg/MuD+tYOD9TZTRrXWtXt1cPH/AGHOJEOSv2iZgp9+en6VbgtdZvtLM2u6qLLRAwLqX8uByOx2f6xv9lNzf7vUYkvjPVZAnl2+nQMmdrpZo7DJzwX3dyaxL/U77Urn7TqN7NdzYwHmcsQPQZ6D2HFNU/IHM1Nc1uC6gTS9KieDS4WDjzAFkuXAwJJAOBgZCqMhQTyWLMecds0M+agd62jGxjKVxrtVdjlqe7YqIda1RkJR0pSKTFMRKj1Mr1UwRTwxFIaZdD04P71TD0/eamxXMWS/vTS9QbzTS9OwcxKz8VC70wsx7U3Bp2JbEJyaUdaMGlAOaYj/2Q==" alt="Logo Kedai Kopi">
+            <span class="brand-crest brand-crest-exclusive" aria-hidden="true">
+              <svg id="footerCrestSvg" class="brand-crest-svg" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="29" stroke="var(--gold)" stroke-opacity="0.72" stroke-width="1.3"></circle>
+                <polygon points="32,5 56,18 56,46 32,59 8,46 8,18" stroke="var(--gold)" stroke-opacity="0.35" stroke-width="1" fill="rgba(214,168,124,0.06)"></polygon>
+                <path d="M24 14 C26 11, 29 11, 30 14 M34 13 C36 10, 39 10, 40 13" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.85"></path>
+                <text id="footerMonogram" x="32" y="37" text-anchor="middle" fill="#FAF3EA" font-family="Cormorant Garamond, Georgia, serif" font-size="20" font-weight="700" letter-spacing="1">RB</text>
+                <path d="M22 47 H42" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round"></path>
+              </svg>
+              <img id="footerLogoImg" class="brand-emblem-img hidden" alt="Logo Kedai Kopi">
             </span>
             <span class="brand-stack">
               <span class="brand-text" id="footerBrandName">Roast &amp; Brew Coffee</span>
@@ -723,6 +761,7 @@
           </div>
           <select id="orderStatusFilter" class="form-select">
             <option value="Semua">Semua Status</option>
+            <option value="Verifikasi Bayar">Verifikasi Bayar</option>
             <option value="Menunggu">Menunggu</option>
             <option value="Diproses">Diproses</option>
             <option value="Siap">Siap</option>
@@ -755,7 +794,22 @@
       <!-- TAB 2: MANAGE MENUS -->
       <div class="tab-panel hidden" id="tabMenus">
         <div class="panel-toolbar">
-          <h3>Daftar Menu Kopi &amp; Pendamping</h3>
+          <div class="admin-menu-filters">
+            <div class="search-box">
+              <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="adminMenuSearchInput" placeholder="Cari nama/kode menu..." autocomplete="off">
+            </div>
+            <select id="adminMenuCatFilter" class="form-select">
+              <option value="Semua">Semua Kategori</option>
+              <option value="Hot Coffee">Hot Coffee</option>
+              <option value="Iced Coffee">Iced Coffee</option>
+              <option value="Non-Coffee">Non-Coffee</option>
+              <option value="Pastry &amp; Snack">Pastry &amp; Snack</option>
+            </select>
+          </div>
           <button type="button" class="btn btn-gold btn-sm" id="btnAddNewMenu">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -769,11 +823,11 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>ID &amp; Nama Menu</th>
+                <th>Foto &amp; Menu</th>
                 <th>Kategori &amp; Komposisi</th>
                 <th>Harga (Rp)</th>
-                <th>Status &amp; Label</th>
-                <th>Aksi</th>
+                <th>Status Cepat</th>
+                <th>Aksi &amp; Tools</th>
               </tr>
             </thead>
             <tbody id="adminMenusBody"></tbody>
@@ -936,6 +990,34 @@
                 <span>Informasi Pembayaran / Rekening Bank</span>
                 <input type="text" id="setInfoTransfer" class="form-input">
               </label>
+
+              <div class="wl-theme-panel">
+                <div class="wl-theme-head">
+                  <span>QRIS Merchant Asli Toko (Pembayaran Real)</span>
+                </div>
+                <label class="field-group">
+                  <span>String Payload QRIS EMVCo (<code>000201...</code> agar nominal tagihan otomatis masuk QR)</span>
+                  <textarea id="setQrisPayload" class="form-input" rows="2" placeholder="Tempel string QRIS merchant Anda (opsional, mulai dari 000201...)"></textarea>
+                </label>
+                <div class="wl-media-box">
+                  <div class="wl-logo-preview-wrap">
+                    <img id="setQrisImgPreview" class="wl-logo-preview hidden" alt="Preview QRIS Toko">
+                    <div id="setQrisImgEmpty" class="wl-logo-empty">QRIS Foto</div>
+                  </div>
+                  <div class="wl-media-controls">
+                    <input type="hidden" id="setQrisImageUrl">
+                    <span class="muted-note" id="setQrisImgStatus">Atau unggah gambar/foto QRIS Merchant toko Anda (.jpg / .png)</span>
+                    <div class="wl-upload-actions">
+                      <label class="btn btn-outline btn-sm wl-file-label">
+                        <input type="file" id="setQrisImageFile" accept="image/png,image/jpeg,image/webp" hidden>
+                        <span>Unggah Foto QRIS</span>
+                      </label>
+                      <button type="button" class="btn btn-ghost btn-sm" id="btnClearQrisImg">Hapus</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div class="two-col-row">
                 <label class="field-group">
                   <span>Statistik Pengalaman</span>
@@ -957,24 +1039,55 @@
                 </label>
               </div>
               <label class="field-group">
-                <span>URL Foto Background Hero (Opsional)</span>
-                <input type="url" id="setFotoBgHero" class="form-input" placeholder="https://...">
+                <span>Foto Background Hero (Tempel URL atau Upload JPG)</span>
+                <div class="wl-inline-upload">
+                  <input type="text" id="setFotoBgHero" class="form-input" placeholder="https://...">
+                  <label class="btn btn-outline btn-sm wl-file-label"><input type="file" class="wl-photo-uploader" data-target="setFotoBgHero" accept="image/png,image/jpeg,image/webp" hidden><span>Upload JPG</span></label>
+                </div>
               </label>
               <label class="field-group">
-                <span>URL Foto Hero (Opsional)</span>
-                <input type="url" id="setFotoHero" class="form-input" placeholder="https://...">
+                <span>Foto Sajian Utama Hero (Tempel URL atau Upload JPG)</span>
+                <div class="wl-inline-upload">
+                  <input type="text" id="setFotoHero" class="form-input" placeholder="https://...">
+                  <label class="btn btn-outline btn-sm wl-file-label"><input type="file" class="wl-photo-uploader" data-target="setFotoHero" accept="image/png,image/jpeg,image/webp" hidden><span>Upload JPG</span></label>
+                </div>
               </label>
               <label class="field-group">
-                <span>URL Foto Tentang Kami (Opsional)</span>
-                <input type="url" id="setFotoAbout" class="form-input" placeholder="https://...">
+                <span>Foto Tentang Kami (Tempel URL atau Upload JPG)</span>
+                <div class="wl-inline-upload">
+                  <input type="text" id="setFotoAbout" class="form-input" placeholder="https://...">
+                  <label class="btn btn-outline btn-sm wl-file-label"><input type="file" class="wl-photo-uploader" data-target="setFotoAbout" accept="image/png,image/jpeg,image/webp" hidden><span>Upload JPG</span></label>
+                </div>
               </label>
               <label class="field-group">
-                <span>URL Foto Interior Kafe (Opsional)</span>
-                <input type="url" id="setFotoInterior" class="form-input" placeholder="https://...">
+                <span>Foto Cozy Lounge 1 — Velvet Lounge (URL atau Upload JPG)</span>
+                <div class="wl-inline-upload">
+                  <input type="text" id="setFotoInterior" class="form-input" placeholder="https://...">
+                  <label class="btn btn-outline btn-sm wl-file-label"><input type="file" class="wl-photo-uploader" data-target="setFotoInterior" accept="image/png,image/jpeg,image/webp" hidden><span>Upload JPG</span></label>
+                </div>
               </label>
+              <div class="two-col-row">
+                <label class="field-group">
+                  <span>Foto Cozy Lounge 2 — Espresso Bar</span>
+                  <div class="wl-inline-upload">
+                    <input type="text" id="setFotoLounge2" class="form-input" placeholder="https://...">
+                    <label class="btn btn-outline btn-sm wl-file-label"><input type="file" class="wl-photo-uploader" data-target="setFotoLounge2" accept="image/png,image/jpeg,image/webp" hidden><span>JPG</span></label>
+                  </div>
+                </label>
+                <label class="field-group">
+                  <span>Foto Cozy Lounge 3 — Quiet Corner</span>
+                  <div class="wl-inline-upload">
+                    <input type="text" id="setFotoLounge3" class="form-input" placeholder="https://...">
+                    <label class="btn btn-outline btn-sm wl-file-label"><input type="file" class="wl-photo-uploader" data-target="setFotoLounge3" accept="image/png,image/jpeg,image/webp" hidden><span>JPG</span></label>
+                  </div>
+                </label>
+              </div>
               <label class="field-group">
-                <span>URL Foto Banner CTA (Opsional)</span>
-                <input type="url" id="setFotoCta" class="form-input" placeholder="https://...">
+                <span>Foto Banner CTA Bawah (Tempel URL atau Upload JPG)</span>
+                <div class="wl-inline-upload">
+                  <input type="text" id="setFotoCta" class="form-input" placeholder="https://...">
+                  <label class="btn btn-outline btn-sm wl-file-label"><input type="file" class="wl-photo-uploader" data-target="setFotoCta" accept="image/png,image/jpeg,image/webp" hidden><span>Upload JPG</span></label>
+                </div>
               </label>
               <label class="field-group">
                 <span>URL Video Promo MP4 / YouTube (Opsional)</span>
@@ -1074,6 +1187,16 @@
 
             <h3 class="mt-lg">Daftar Link Promosi Aktif</h3>
             <div id="adminPromosList" class="admin-list-stack"></div>
+
+            <h3 class="mt-lg">Generator Deep-Link Menu Spesifik</h3>
+            <p class="muted-note" style="margin-bottom:8px;">Buat link yang langsung membuka pop-up detail menu tertentu saat diklik pelanggan di IG/TikTok/WA.</p>
+            <div class="stack-form">
+              <select id="promoMenuSelect" class="form-select"></select>
+              <div class="wl-inline-upload">
+                <input type="text" id="promoMenuDeepLinkInput" class="form-input" readonly>
+                <button type="button" class="btn btn-outline btn-sm" id="btnCopyMenuDeepLink">Salin Link Menu</button>
+              </div>
+            </div>
           </div>
 
           <!-- Promo Video Studio (Export .webm untuk IG Reels / TikTok / Shorts) -->
@@ -1232,11 +1355,13 @@
         </div>
       </form>
 
-      <!-- STEP 2: STRUK DIGITAL -->
+      <!-- STEP 2: STRUK DIGITAL & LIVE ORDER TRACKER -->
       <div id="receiptStep" class="modal-body hidden">
+        <div id="receiptLiveTracker" class="live-tracker-box no-print"></div>
         <div class="receipt-paper" id="receiptPrintable">
           <div class="receipt-head">
-            <img id="rcptLogoImg" class="receipt-emblem-img" src="data:image/jpeg;base64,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" alt="Logo Struk">
+            <div id="rcptLogoCrest" class="receipt-crest-badge">RB</div>
+            <img id="rcptLogoImg" class="receipt-emblem-img hidden" alt="Logo Struk">
             <h4 id="rcptBrandName">Roast &amp; Brew Coffee</h4>
             <p id="rcptAddress">Jl. Senopati Artisan No. 88, Jakarta Selatan</p>
             <p id="rcptHours" class="muted-note" style="font-size:0.75rem;"></p>
@@ -1325,23 +1450,33 @@
             </select>
           </label>
         </div>
-        <div class="wl-media-box">
-          <div class="wl-logo-preview-wrap">
-            <img id="mnuGambarPreview" class="wl-logo-preview hidden" alt="Preview Foto Menu">
-            <div id="mnuGambarEmpty" class="wl-logo-empty">Ilustrasi</div>
+        <input type="hidden" id="mnuGambar">
+        <div class="wl-menu-upload-panel">
+          <div class="wl-source-tabs" id="mnuImgSourceTabs">
+            <button type="button" class="wl-tab-pill active" data-img-mode="upload">Unggah File JPG / PNG</button>
+            <button type="button" class="wl-tab-pill" data-img-mode="url">Tempel Link URL</button>
           </div>
-          <div class="wl-media-controls">
-            <label class="field-group">
-              <span>Foto Produk (Unggah Foto atau Tempel URL)</span>
-              <input type="text" id="mnuGambar" class="form-input" placeholder="https://... atau klik Unggah Foto">
-            </label>
-            <div class="wl-upload-actions">
-              <label class="btn btn-outline btn-sm wl-file-label">
-                <input type="file" id="mnuGambarFile" accept="image/png,image/jpeg,image/webp" hidden>
-                <span>Unggah Foto</span>
-              </label>
-              <button type="button" class="btn btn-ghost btn-sm" id="btnClearMenuPhoto">Hapus Foto</button>
+          <div class="wl-media-box" id="mnuImgUploadPane">
+            <div class="wl-logo-preview-wrap">
+              <img id="mnuGambarPreview" class="wl-logo-preview hidden" alt="Preview Foto Menu">
+              <div id="mnuGambarEmpty" class="wl-logo-empty">Belum ada foto</div>
             </div>
+            <div class="wl-media-controls">
+              <label class="wl-dropzone-label" for="mnuGambarFile">
+                <input type="file" id="mnuGambarFile" accept="image/jpeg,image/jpg,image/png,image/webp" hidden>
+                <strong>Pilih atau Tarik File JPG ke Sini</strong>
+                <span id="mnuGambarFileStatus" class="muted-note">Otomatis dikompresi agar ringan &amp; tajam</span>
+              </label>
+              <div class="wl-upload-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="btnClearMenuPhoto">Hapus Foto</button>
+              </div>
+            </div>
+          </div>
+          <div id="mnuImgUrlPane" class="hidden">
+            <label class="field-group">
+              <span>Link Gambar Eksternal (https://...)</span>
+              <input type="url" id="mnuGambarUrlInput" class="form-input" placeholder="https://... (kosongkan untuk ilustrasi bawaan)">
+            </label>
           </div>
         </div>
         <div class="modal-footer">
@@ -1584,6 +1719,27 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- FLOATING LIVE ORDER TRACKER BAR (TERLIHAT JIKA ADA PESANAN AKTIF) -->
+  <div id="activeOrderTrackerBar" class="active-order-bar hidden" role="status">
+    <div class="active-order-bar-info">
+      <span class="pulse-dot"></span>
+      <div>
+        <strong id="activeOrderBarTitle">Pesanan Aktif</strong>
+        <span id="activeOrderBarSub">Memuat status...</span>
+      </div>
+    </div>
+    <button type="button" class="btn btn-gold btn-sm" id="btnOpenActiveOrderReceipt">Lihat Status</button>
+  </div>
+
+  <!-- FLOATING MOBILE CART BAR -->
+  <div id="mobileCartBar" class="mobile-cart-bar hidden">
+    <div class="mobile-cart-info">
+      <span id="mobileCartCount">0 Item</span>
+      <strong id="mobileCartTotal">Rp 0</strong>
+    </div>
+    <button type="button" class="btn btn-gold btn-sm" id="btnMobileCartCheckout">Checkout</button>
   </div>
 
   <!-- CUSTOM TOAST CONTAINER -->

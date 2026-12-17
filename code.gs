@@ -35,7 +35,9 @@ var COL_ORDER = {
   STATUS_PESANAN: 10,
   CATATAN: 11,
   KODE_PROMO: 12,
-  DISKON: 13
+  DISKON: 13,
+  STATUS_BAYAR: 14,
+  REF_PEMBAYARAN: 15
 };
 
 var COL_PROMO = {
@@ -90,6 +92,7 @@ function doGet(e) {
   var template = HtmlService.createTemplateFromFile('index');
   template.INITIAL_PROMO = sanitizeText_(params.promo || '', 40).toUpperCase();
   template.INITIAL_REF = sanitizeText_(params.ref || '', 40);
+  template.INITIAL_MENU = sanitizeText_(params.menu || '', 40);
   return template
     .evaluate()
     .setTitle('Roast & Brew Coffee — Artisan Coffee & Online Order')
@@ -114,6 +117,8 @@ function doPost(e) {
       getReviews: getReviews,
       validatePromoCode: validatePromoCode,
       createOrder: createOrder,
+      confirmOrderPayment: confirmOrderPayment,
+      getOrderStatusPublic: getOrderStatusPublic,
       submitReview: submitReview,
       subscribeNewsletter: subscribeNewsletter,
       getAdminSecurityStatus: getAdminSecurityStatus,
@@ -318,8 +323,27 @@ function mapOrderRow_(row) {
     statusPesanan: row[COL_ORDER.STATUS_PESANAN],
     catatan: row[COL_ORDER.CATATAN],
     kodePromo: row[COL_ORDER.KODE_PROMO] || '',
-    diskon: parseNumberSafe_(row[COL_ORDER.DISKON] || 0)
+    diskon: parseNumberSafe_(row[COL_ORDER.DISKON] || 0),
+    statusBayar: row[COL_ORDER.STATUS_BAYAR] || (row[COL_ORDER.METODE_BAYAR] === 'Tunai' ? 'Bayar di Kasir' : 'Menunggu Bayar'),
+    refPembayaran: row[COL_ORDER.REF_PEMBAYARAN] || ''
   };
+}
+
+/**
+ * Memastikan kolom Status Bayar & Ref Pembayaran tersedia di DataPesanan (Safe Migration)
+ */
+function ensureOrderPaymentColumns_(sheet) {
+  if (!sheet) return;
+  var lastCol = sheet.getLastColumn();
+  if (lastCol < 16) {
+    var headers = ['Kode Promo', 'Diskon', 'Status Bayar', 'Ref Pembayaran'];
+    for (var col = Math.max(12, lastCol) + 1; col <= 16; col++) {
+      var idx = col - 13;
+      if (idx >= 0 && idx < headers.length) {
+        sheet.getRange(1, col).setValue(headers[idx]).setFontWeight('bold').setBackground('#1A1411').setFontColor('#D6A87C');
+      }
+    }
+  }
 }
 
 function mapReviewRow_(row) {
@@ -366,6 +390,8 @@ function getSettingsMap_() {
     ALAMAT_TOKO: 'Jl. Senopati Artisan No. 88, Jakarta Selatan',
     NO_WHATSAPP: '0812-8800-9911',
     INFO_TRANSFER: 'BCA 8820-1145-99 a/n Roast & Brew Coffee',
+    QRIS_PAYLOAD: '',
+    QRIS_IMAGE_URL: '',
     TAHUN_BERDIRI: '2016',
     STAT_PENGALAMAN: '10+',
     STAT_VARIETAS: '25+',
@@ -375,6 +401,8 @@ function getSettingsMap_() {
     FOTO_HERO: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85',
     FOTO_ABOUT: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85',
     FOTO_INTERIOR: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80',
+    FOTO_LOUNGE_2: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80',
+    FOTO_LOUNGE_3: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80',
     FOTO_CTA: 'https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=900&q=85',
     URL_VIDEO_PROMO: '',
     URL_WEBAPP: '',
@@ -624,8 +652,23 @@ function createOrder(payload) {
     var finalTotal = Math.max(0, subtotalBelanja - diskon);
     var orderId = generateNextId_(orderSheet, COL_ORDER.ID, 'ORD', 'yyyyMMdd');
     var timestamp = nowWib_();
+    var paymentConfirmed = Boolean(payload && payload.paymentConfirmed);
+    var paymentRef = sanitizeText_(payload && payload.paymentRef, 80);
     var statusAwal = 'Menunggu';
+    var statusBayar = 'Bayar di Kasir';
 
+    if (metodeBayar === 'QRIS' || metodeBayar === 'Transfer') {
+      if (paymentConfirmed) {
+        statusAwal = 'Verifikasi Bayar';
+        statusBayar = 'Konfirmasi Terkirim';
+        if (!paymentRef) paymentRef = metodeBayar + '-' + timestamp.replace(/[^0-9]/g, '').slice(-6);
+      } else {
+        statusAwal = 'Menunggu';
+        statusBayar = 'Menunggu Bayar';
+      }
+    }
+
+    ensureOrderPaymentColumns_(orderSheet);
     orderSheet.appendRow([
       orderId,
       timestamp,
@@ -640,7 +683,9 @@ function createOrder(payload) {
       statusAwal,
       catatan,
       appliedKode,
-      diskon
+      diskon,
+      statusBayar,
+      paymentRef
     ]);
 
     if (promoRowNum > 0) {
@@ -668,12 +713,92 @@ function createOrder(payload) {
         totalHarga: finalTotal,
         metodeBayar: metodeBayar,
         statusPesanan: statusAwal,
-        catatan: catatan
+        catatan: catatan,
+        statusBayar: statusBayar,
+        refPembayaran: paymentRef
       }
     };
   } finally {
     lock.releaseLock();
   }
+}
+
+/**
+ * Konfirmasi Pembayaran oleh Pelanggan (QRIS / Transfer) agar langsung terlihat berjalan oleh Barista
+ */
+function confirmOrderPayment(orderId, refText) {
+  var idClean = sanitizeText_(orderId, 40);
+  if (!idClean) throw new Error('ID Order wajib diisi.');
+  var refClean = sanitizeText_(refText, 80) || ('PAY-' + nowWib_().replace(/[^0-9]/g, '').slice(-6));
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName('DataPesanan');
+    if (!sheet || sheet.getLastRow() <= 1) throw new Error('Pesanan tidak ditemukan.');
+    ensureOrderPaymentColumns_(sheet);
+
+    var ids = sheet.getRange(2, COL_ORDER.ID + 1, sheet.getLastRow() - 1, 1).getDisplayValues();
+    for (var i = 0; i < ids.length; i++) {
+      if (String(ids[i][0]).trim() === idClean) {
+        var rowNum = i + 2;
+        var curStatus = String(sheet.getRange(rowNum, COL_ORDER.STATUS_PESANAN + 1).getDisplayValue() || '').trim();
+        var nextOrderStatus = (curStatus === 'Menunggu' || !curStatus) ? 'Verifikasi Bayar' : curStatus;
+        sheet.getRange(rowNum, COL_ORDER.STATUS_PESANAN + 1).setValue(nextOrderStatus);
+        sheet.getRange(rowNum, COL_ORDER.STATUS_BAYAR + 1).setValue('Konfirmasi Terkirim');
+        sheet.getRange(rowNum, COL_ORDER.REF_PEMBAYARAN + 1).setValue(refClean);
+        SpreadsheetApp.flush();
+        return {
+          success: true,
+          id: idClean,
+          statusPesanan: nextOrderStatus,
+          statusBayar: 'Konfirmasi Terkirim',
+          refPembayaran: refClean
+        };
+      }
+    }
+    throw new Error('ID Pesanan tidak ditemukan.');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Cek Status Pesanan Publik untuk Live Order Tracker Pelanggan (tanpa membocorkan data pribadi)
+ */
+function getOrderStatusPublic(orderId) {
+  var idClean = sanitizeText_(orderId, 40);
+  if (!idClean) return { success: false, message: 'ID Order tidak valid.' };
+
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('DataPesanan');
+  if (!sheet || sheet.getLastRow() <= 1) return { success: false, message: 'Pesanan tidak ditemukan.' };
+
+  var colCount = Math.min(16, Math.max(12, sheet.getLastColumn()));
+  var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, colCount).getDisplayValues();
+  for (var i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i][COL_ORDER.ID] || '').trim() === idClean) {
+      var o = mapOrderRow_(rows[i]);
+      return {
+        success: true,
+        order: {
+          id: o.id,
+          tanggal: o.tanggal,
+          namaPelanggan: o.namaPelanggan,
+          jenisLayanan: o.jenisLayanan,
+          detailLokasi: o.detailLokasi,
+          ringkasanItem: o.ringkasanItem,
+          totalHarga: o.totalHarga,
+          metodeBayar: o.metodeBayar,
+          statusPesanan: o.statusPesanan,
+          statusBayar: o.statusBayar,
+          refPembayaran: o.refPembayaran
+        }
+      };
+    }
+  }
+  return { success: false, message: 'Pesanan tidak ditemukan.' };
 }
 
 /**
@@ -946,7 +1071,7 @@ function getAdminOverview(pinInput) {
   var itemCountMap = {};
 
   if (orderSheet && orderSheet.getLastRow() > 1) {
-    var ovColCount = Math.min(14, Math.max(12, orderSheet.getLastColumn()));
+    var ovColCount = Math.min(16, Math.max(12, orderSheet.getLastColumn()));
     var orderRows = orderSheet.getRange(2, 1, orderSheet.getLastRow() - 1, ovColCount).getDisplayValues();
     for (var i = 0; i < orderRows.length; i++) {
       var o = mapOrderRow_(orderRows[i]);
@@ -955,7 +1080,7 @@ function getAdminOverview(pinInput) {
         omzetHariIni += o.totalHarga;
         pesananHariIni++;
       }
-      if (['Menunggu', 'Diproses', 'Siap'].indexOf(o.statusPesanan) !== -1) {
+      if (['Menunggu', 'Verifikasi Bayar', 'Diproses', 'Siap'].indexOf(o.statusPesanan) !== -1) {
         pesananAktif++;
       }
       if (o.statusPesanan !== 'Batal' && o.items && o.items.length) {
@@ -978,8 +1103,8 @@ function getAdminOverview(pinInput) {
   var newsletterSheet = ss.getSheetByName('NewsletterPelanggan');
   var totalSubscriber = newsletterSheet && newsletterSheet.getLastRow() > 1 ? newsletterSheet.getLastRow() - 1 : 0;
 
-  var ordersPage = getOrders({ pin: pinInput, page: 1, limit: 10, status: 'Semua', query: '' });
-  var menusPage = getMenus({ page: 1, limit: 20, includeUnavailable: true, category: 'Semua' });
+  var ordersPage = getOrders({ pin: pinInput, page: 1, limit: 20, status: 'Semua', query: '' });
+  var menusPage = getMenus({ page: 1, limit: 100, includeUnavailable: true, category: 'Semua' });
   var nextMenuId = getNextMenuIdPreview();
   var settings = getSettingsMap_();
 
@@ -1018,7 +1143,7 @@ function getOrders(params) {
     return { items: [], total: 0, page: page, limit: limit, hasMore: false };
   }
 
-  var ordColCount = Math.min(14, Math.max(12, sheet.getLastColumn()));
+  var ordColCount = Math.min(16, Math.max(12, sheet.getLastColumn()));
   var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, ordColCount).getDisplayValues();
   var filtered = [];
 
@@ -1051,9 +1176,9 @@ function getOrders(params) {
 /**
  * Memperbarui Status Pesanan di Admin/Kasir
  */
-function updateOrderStatus(pinInput, orderId, newStatus) {
+function updateOrderStatus(pinInput, orderId, newStatus, nextPaymentStatus) {
   assertAdminPin_(pinInput);
-  var allowed = ['Menunggu', 'Diproses', 'Siap', 'Selesai', 'Batal'];
+  var allowed = ['Menunggu', 'Verifikasi Bayar', 'Diproses', 'Siap', 'Selesai', 'Batal'];
   if (allowed.indexOf(newStatus) === -1) {
     throw new Error('Status pesanan tidak valid.');
   }
@@ -1065,13 +1190,22 @@ function updateOrderStatus(pinInput, orderId, newStatus) {
     var sheet = ss.getSheetByName('DataPesanan');
     var lastRow = sheet.getLastRow();
     if (lastRow <= 1) throw new Error('Data pesanan tidak ditemukan.');
+    ensureOrderPaymentColumns_(sheet);
 
     var ids = sheet.getRange(2, COL_ORDER.ID + 1, lastRow - 1, 1).getDisplayValues();
     for (var i = 0; i < ids.length; i++) {
       if (String(ids[i][0]).trim() === String(orderId).trim()) {
-        sheet.getRange(i + 2, COL_ORDER.STATUS_PESANAN + 1).setValue(newStatus);
+        var rowNum = i + 2;
+        sheet.getRange(rowNum, COL_ORDER.STATUS_PESANAN + 1).setValue(newStatus);
+        var resolvedPay = sanitizeText_(nextPaymentStatus || '', 40);
+        if (!resolvedPay && (newStatus === 'Diproses' || newStatus === 'Siap' || newStatus === 'Selesai')) {
+          resolvedPay = 'Lunas';
+        }
+        if (resolvedPay) {
+          sheet.getRange(rowNum, COL_ORDER.STATUS_BAYAR + 1).setValue(resolvedPay);
+        }
         SpreadsheetApp.flush();
-        return { success: true, id: orderId, statusPesanan: newStatus };
+        return { success: true, id: orderId, statusPesanan: newStatus, statusBayar: resolvedPay };
       }
     }
     throw new Error('ID Pesanan ' + orderId + ' tidak ditemukan.');
@@ -1192,7 +1326,7 @@ function getReportData(pinInput, startDate, endDate) {
   var byService = { 'Dine-In': 0, Takeaway: 0, Delivery: 0 };
 
   if (sheet && sheet.getLastRow() > 1) {
-    var rptColCount = Math.min(14, Math.max(12, sheet.getLastColumn()));
+    var rptColCount = Math.min(16, Math.max(12, sheet.getLastColumn()));
     var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, rptColCount).getDisplayValues();
     for (var i = rows.length - 1; i >= 0; i--) {
       var o = mapOrderRow_(rows[i]);
@@ -1294,16 +1428,22 @@ function saveStoreSettings(pinInput, settingsPayload, newPin) {
     var allowedKeys = [
       'NAMA_TOKO', 'BRAND_SUBTITLE', 'LOGO_URL', 'WARNA_UTAMA', 'WARNA_AKSEN', 'WARNA_LATAR',
       'JAM_OPERASIONAL', 'TAGLINE_HERO', 'SUBJUDUL_HERO', 'ALAMAT_TOKO', 'NO_WHATSAPP',
-      'INFO_TRANSFER', 'TAHUN_BERDIRI', 'STAT_PENGALAMAN', 'STAT_VARIETAS', 'STAT_PELANGGAN',
-      'STAT_RATING', 'FOTO_BG_HERO', 'FOTO_HERO', 'FOTO_ABOUT', 'FOTO_INTERIOR',
-      'FOTO_CTA', 'URL_VIDEO_PROMO', 'URL_WEBAPP', 'SOSMED_IG', 'SOSMED_TIKTOK',
-      'SOSMED_FB', 'SOSMED_YT'
+      'INFO_TRANSFER', 'QRIS_PAYLOAD', 'QRIS_IMAGE_URL', 'TAHUN_BERDIRI', 'STAT_PENGALAMAN',
+      'STAT_VARIETAS', 'STAT_PELANGGAN', 'STAT_RATING', 'FOTO_BG_HERO', 'FOTO_HERO',
+      'FOTO_ABOUT', 'FOTO_INTERIOR', 'FOTO_LOUNGE_2', 'FOTO_LOUNGE_3', 'FOTO_CTA',
+      'URL_VIDEO_PROMO', 'URL_WEBAPP', 'SOSMED_IG', 'SOSMED_TIKTOK', 'SOSMED_FB', 'SOSMED_YT'
+    ];
+    var mediaKeys = [
+      'LOGO_URL', 'QRIS_IMAGE_URL', 'FOTO_BG_HERO', 'FOTO_HERO',
+      'FOTO_ABOUT', 'FOTO_INTERIOR', 'FOTO_LOUNGE_2', 'FOTO_LOUNGE_3', 'FOTO_CTA'
     ];
     allowedKeys.forEach(function (key) {
       if (settingsPayload && settingsPayload[key] !== undefined) {
         var cleanVal = '';
-        if (key === 'LOGO_URL') {
+        if (mediaKeys.indexOf(key) !== -1) {
           cleanVal = sanitizeMediaValue_(settingsPayload[key], 35000);
+        } else if (key === 'QRIS_PAYLOAD') {
+          cleanVal = sanitizeText_(settingsPayload[key], 1200);
         } else if (key === 'WARNA_UTAMA') {
           cleanVal = sanitizeHexColor_(settingsPayload[key], '#D6A87C');
         } else if (key === 'WARNA_AKSEN') {
