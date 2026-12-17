@@ -1,3 +1,3 @@
-# Rencana Revisi (revisi.md)
+# Revisi Pending — Roast & Brew Luxury Coffee Shop
 
-*(Belum ada draf revisi tertunda. Perbaikan render foto JPG di menu, tab & generator Kode QRIS di Admin, serta sinkronisasi Live Menu/Keranjang/Struk telah diterapkan dan disinkronkan ke [prd.md](file:///d:/Web%20App%20Project/Coffe%20Shop%20Project/prd.md).)*
+Tidak ada draf revisi tertunda. Seluruh perubahan terakhir telah diterapkan, disinkronkan ke `prd.md`, dibangun ke `pwa/index.html`, serta di-push ke GitHub dan di-deploy ke Vercel.

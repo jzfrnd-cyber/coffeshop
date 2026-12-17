@@ -82,7 +82,7 @@ function doGet(e) {
   var params = (e && e.parameter) ? e.parameter : {};
 
   if (params.api === 'ping') {
-    return jsonResponse_({ ok: true, service: 'Roast & Brew Coffee API', timestamp: nowWib_() });
+    return jsonResponse_({ ok: true, service: 'Roast & Brew Coffee API', apiVersion: '2026.12.18-v4', timestamp: nowWib_() });
   }
   if (params.api === 'storefront') {
     var initPromo = sanitizeText_(params.promo || '', 40).toUpperCase();
@@ -203,12 +203,12 @@ function sanitizeText_(val, maxLen) {
 function sanitizeMediaValue_(val, maxLen) {
   var s = String(val === null || val === undefined ? '' : val).trim();
   if (!s) return '';
-  var limit = maxLen || 35000;
+  var limit = maxLen || 48500;
   if (s.indexOf('data:image/') === 0) {
     if (/^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/i.test(s) && s.length <= limit) {
       return s;
     }
-    throw new Error('Format atau ukuran gambar upload tidak valid (maks 35 KB, PNG/JPG/WebP).');
+    throw new Error('Ukuran gambar upload melebihi batas sel Google Sheets (maks ~48 KB setelah kompresi).');
   }
   return sanitizeText_(s, 500);
 }
@@ -453,6 +453,7 @@ function getInitialStorefrontData(initialPromoCode) {
 
   return {
     success: true,
+    apiVersion: '2026.12.18-v4',
     settings: settings,
     popularMenus: popularResult.items,
     menus: menuResult,
@@ -1110,6 +1111,7 @@ function getAdminOverview(pinInput) {
 
   return {
     success: true,
+    apiVersion: '2026.12.18-v4',
     metrics: {
       omzetHariIni: omzetHariIni,
       pesananHariIni: pesananHariIni,
@@ -1227,7 +1229,7 @@ function saveMenu(pinInput, menuPayload) {
   var rating = parseNumberSafe_(menuPayload && menuPayload.rating);
   var populer = menuPayload && menuPayload.populer === 'Ya' ? 'Ya' : 'Tidak';
   var status = menuPayload && menuPayload.status === 'Habis' ? 'Habis' : 'Tersedia';
-  var urlGambar = sanitizeMediaValue_(menuPayload && menuPayload.urlGambar, 35000);
+  var urlGambar = sanitizeMediaValue_(menuPayload && menuPayload.urlGambar, 48500);
 
   if (!nama) throw new Error('Nama menu wajib diisi.');
   if (!kategori) throw new Error('Kategori menu wajib dipilih.');
@@ -1441,7 +1443,7 @@ function saveStoreSettings(pinInput, settingsPayload, newPin) {
       if (settingsPayload && settingsPayload[key] !== undefined) {
         var cleanVal = '';
         if (mediaKeys.indexOf(key) !== -1) {
-          cleanVal = sanitizeMediaValue_(settingsPayload[key], 35000);
+          cleanVal = sanitizeMediaValue_(settingsPayload[key], 48500);
         } else if (key === 'QRIS_PAYLOAD') {
           cleanVal = sanitizeText_(settingsPayload[key], 1200);
         } else if (key === 'WARNA_UTAMA') {
@@ -1475,6 +1477,7 @@ function saveStoreSettings(pinInput, settingsPayload, newPin) {
     SpreadsheetApp.flush();
     return {
       success: true,
+      apiVersion: '2026.12.18-v4',
       settings: getSettingsMap_()
     };
   } finally {

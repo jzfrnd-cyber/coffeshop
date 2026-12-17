@@ -291,7 +291,7 @@
     root.style.setProperty('--border-strong', hexToRgba(p, 0.36));
   }
 
-  function compressImageFileToDataUrl(file, maxDim, onDone, onFail) {
+  function compressImageFileToDataUrl(file, maxDim, onDone, onFail, fillWhiteBg) {
     if (!file || file.type.indexOf('image/') !== 0) {
       if (onFail) onFail('Pilih file gambar PNG, JPG, atau WebP.');
       return;
@@ -300,23 +300,43 @@
     reader.onload = function (ev) {
       var img = new Image();
       img.onload = function () {
-        var scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
-        var w = Math.max(1, Math.round(img.width * scale));
-        var h = Math.max(1, Math.round(img.height * scale));
-        var canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        var ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
-
-        var qualities = [0.8, 0.65, 0.5, 0.36];
-        var out = '';
-        for (var i = 0; i < qualities.length; i++) {
-          out = canvas.toDataURL('image/jpeg', qualities[i]);
-          if (out.length <= 32000) break;
+        var origMax = Math.max(img.width || 1, img.height || 1);
+        var dimCandidates = [];
+        var stepDims = [maxDim, 600, 480, 360, 260, 180];
+        for (var d = 0; d < stepDims.length; d++) {
+          var targetD = Math.min(origMax, stepDims[d]);
+          if (dimCandidates.indexOf(targetD) === -1) dimCandidates.push(targetD);
         }
-        if (out.length > 34500) {
-          if (onFail) onFail('Ukuran gambar terlalu kompleks. Gunakan gambar lebih sederhana atau tempel URL https://.');
+
+        var qualities = [0.84, 0.72, 0.58, 0.44, 0.32];
+        var out = '';
+        var fitted = false;
+
+        for (var di = 0; di < dimCandidates.length && !fitted; di++) {
+          var scale = Math.min(1, dimCandidates[di] / origMax);
+          var w = Math.max(1, Math.round((img.width || 1) * scale));
+          var h = Math.max(1, Math.round((img.height || 1) * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          if (fillWhiteBg) {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+          }
+          ctx.drawImage(img, 0, 0, w, h);
+
+          for (var qi = 0; qi < qualities.length; qi++) {
+            out = canvas.toDataURL('image/jpeg', qualities[qi]);
+            if (out.length <= 46500) {
+              fitted = true;
+              break;
+            }
+          }
+        }
+
+        if (!fitted || !out) {
+          if (onFail) onFail('File gambar tetap terlalu kompleks setelah kompresi otomatis. Gunakan file lain atau tempel URL https://.');
           return;
         }
         if (onDone) onDone(out);
@@ -332,10 +352,21 @@
     reader.readAsDataURL(file);
   }
 
+  function isTruncatedDataUrl(val) {
+    var clean = String(val || '').trim();
+    return clean.indexOf('data:image/') === 0 && clean.length <= 450;
+  }
+
+  function isValidMediaSource(val) {
+    var clean = String(val || '').trim();
+    if (clean.indexOf('http://') === 0 || clean.indexOf('https://') === 0) return true;
+    return clean.indexOf('data:image/') === 0 && clean.length > 450;
+  }
+
   function syncMediaPreview(imgEl, emptyEl, val) {
     if (!imgEl || !emptyEl) return;
     var clean = String(val || '').trim();
-    if (clean && (clean.indexOf('http') === 0 || clean.indexOf('data:image/') === 0)) {
+    if (isValidMediaSource(clean)) {
       imgEl.src = clean;
       imgEl.classList.remove('hidden');
       emptyEl.classList.add('hidden');
@@ -344,11 +375,6 @@
       imgEl.classList.add('hidden');
       emptyEl.classList.remove('hidden');
     }
-  }
-
-  function isValidMediaSource(val) {
-    var clean = String(val || '').trim();
-    return clean.indexOf('http') === 0 || clean.indexOf('data:image/') === 0;
   }
 
   function getBrandMonogram(name) {
@@ -2082,13 +2108,14 @@
     var html = '';
     for (var i = 0; i < filteredMenus.length; i++) {
       var m = filteredMenus[i];
+      var isBroken = isTruncatedDataUrl(m.urlGambar);
       var thumbHtml = isValidMediaSource(m.urlGambar)
         ? '<img class="admin-menu-thumb" src="' + escapeHtml(m.urlGambar) + '" alt="' + escapeHtml(m.nama) + '" referrerpolicy="no-referrer">'
-        : '<div class="admin-menu-thumb" style="display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--gold);">IMG</div>';
+        : ('<div class="admin-menu-thumb" style="display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:' + (isBroken ? '#F4938A' : 'var(--gold)') + ';">' + (isBroken ? 'ERR' : 'IMG') + '</div>');
       var nextAvail = m.status === 'Tersedia' ? 'Habis' : 'Tersedia';
 
       html += '<tr>' +
-        '<td><div class="admin-menu-cell">' + thumbHtml + '<div><strong>' + escapeHtml(m.nama) + '</strong><span class="cell-sub">' + escapeHtml(m.id) + '</span></div></div></td>' +
+        '<td><div class="admin-menu-cell">' + thumbHtml + '<div><strong>' + escapeHtml(m.nama) + '</strong><span class="cell-sub">' + escapeHtml(m.id) + (isBroken ? ' &bull; <span style="color:#F4938A;">Foto terpotong (unggah ulang)</span>' : '') + '</span></div></div></td>' +
         '<td><strong>' + escapeHtml(m.kategori) + '</strong><span class="cell-sub">' + escapeHtml(m.komposisi) + '</span></td>' +
         '<td><strong>' + formatRupiah(m.harga) + '</strong><span class="cell-sub">Rating ' + Number(m.rating).toFixed(1) + '</span></td>' +
         '<td><button type="button" class="status-pill status-' + escapeHtml(m.status) + '" style="border:0; cursor:pointer;" data-action="toggle-menu-status" data-id="' + escapeHtml(m.id) + '" data-next="' + nextAvail + '" title="Klik untuk ubah cepat Tersedia/Habis">' + escapeHtml(m.status) + ' &#8644;</button>' +
@@ -2189,6 +2216,13 @@
     $('setNewPin').value = '';
   }
 
+  function checkAdminBackendVersionAlert(res) {
+    var banner = $('adminBackendMismatchBanner');
+    if (!banner || !hasGasBridge() || !res) return;
+    var ok = res.apiVersion === '2026.12.18-v4';
+    banner.classList.toggle('hidden', ok);
+  }
+
   function loadAdminOverview(forceRefresh) {
     if (state.cache.adminOverviewLoaded && !forceRefresh) {
       renderAdminMetrics();
@@ -2199,6 +2233,7 @@
 
     runGas('getAdminOverview', [state.adminPin], function (res) {
       if (!res || !res.success) return;
+      checkAdminBackendVersionAlert(res);
       state.adminMetrics = res.metrics;
       state.adminOrders = (res.orders && res.orders.items) ? res.orders.items : [];
       state.adminOrdersHasMore = Boolean(res.orders && res.orders.hasMore);
@@ -2315,9 +2350,13 @@
         setMenuImgSourceMode('upload');
       }
       if ($('mnuGambarFileStatus')) {
-        $('mnuGambarFileStatus').textContent = imgVal.indexOf('data:image/') === 0
-          ? ('Foto JPG tersimpan (' + Math.round(imgVal.length / 1024) + ' KB)')
-          : 'Otomatis dikompresi agar ringan & tajam';
+        if (isTruncatedDataUrl(imgVal)) {
+          $('mnuGambarFileStatus').textContent = 'Foto lama rusak/terpotong (300 char). Silakan unggah ulang JPG!';
+        } else {
+          $('mnuGambarFileStatus').textContent = (imgVal.indexOf('data:image/') === 0)
+            ? ('Foto JPG tersimpan (' + Math.round(imgVal.length / 1024) + ' KB)')
+            : 'Otomatis dikompresi agar ringan & tajam (hingga ~48 KB)';
+        }
       }
       syncMediaPreview($('mnuGambarPreview'), $('mnuGambarEmpty'), imgVal);
     } else {
@@ -2379,7 +2418,12 @@
         state.cache.menuQueries = {};
         renderAdminMenus();
         $('menuFormModal').classList.add('hidden');
-        showToast('Menu "' + res.menu.nama + '" berhasil disimpan.', 'success');
+        if (payload.urlGambar && isTruncatedDataUrl(res.menu.urlGambar)) {
+          if ($('adminBackendMismatchBanner')) $('adminBackendMismatchBanner').classList.remove('hidden');
+          showToast('PERINGATAN: Foto terpotong oleh backend GAS lama! Update code.gs & Deploy New Version di Apps Script.', 'error');
+        } else {
+          showToast('Menu "' + res.menu.nama + '" berhasil disimpan.', 'success');
+        }
       }
     }, function (err) {
       setBtnLoading(btn, false);
@@ -2695,13 +2739,20 @@
     setBtnLoading(btn, true, 'Menyimpan QRIS...');
     runGas('saveStoreSettings', [state.adminPin, payload, ''], function (res) {
       setBtnLoading(btn, false);
+      checkAdminBackendVersionAlert(res);
       if (res && res.settings) {
         applySettingsToDom(res.settings);
         populateSettingsForm(res.settings);
       }
       renderAdminQrisPreview();
       state.cache.storefrontLoaded = false;
-      showToast('Konfigurasi QRIS Toko berhasil disimpan!', 'success');
+      var sentQris = Boolean(payload.QRIS_PAYLOAD || payload.QRIS_IMAGE_URL);
+      var savedQris = Boolean(res && res.settings && (res.settings.QRIS_PAYLOAD || res.settings.QRIS_IMAGE_URL));
+      if (sentQris && !savedQris) {
+        showToast('QRIS gagal tersimpan karena backend GAS belum di-deploy ke versi baru!', 'error');
+      } else {
+        showToast('Konfigurasi QRIS Toko berhasil disimpan!', 'success');
+      }
     }, function (err) {
       setBtnLoading(btn, false);
       showToast(err.message, 'error');
@@ -3685,14 +3736,14 @@
     $('mnuGambarFile').addEventListener('change', function (e) {
       var file = e.target.files && e.target.files[0];
       if (!file) return;
-      compressImageFileToDataUrl(file, 540, function (dataUrl) {
+      compressImageFileToDataUrl(file, 760, function (dataUrl) {
         $('mnuGambar').value = dataUrl;
         if ($('mnuGambarUrlInput')) $('mnuGambarUrlInput').value = '';
         if ($('mnuGambarFileStatus')) {
           $('mnuGambarFileStatus').textContent = 'Foto JPG siap simpan (' + Math.round(dataUrl.length / 1024) + ' KB)';
         }
         syncMediaPreview($('mnuGambarPreview'), $('mnuGambarEmpty'), dataUrl);
-        showToast('Foto JPG terkompresi & siap disimpan.', 'success');
+        showToast('Foto JPG terkompresi (' + Math.round(dataUrl.length / 1024) + ' KB) & siap disimpan.', 'success');
       }, function (errMsg) {
         showToast(errMsg, 'error');
       });
@@ -3748,17 +3799,17 @@
       $('setQrisImageFile').addEventListener('change', function (e) {
         var file = e.target.files && e.target.files[0];
         if (!file) return;
-        compressImageFileToDataUrl(file, 520, function (dataUrl) {
+        compressImageFileToDataUrl(file, 680, function (dataUrl) {
           $('setQrisImageUrl').value = dataUrl;
           if ($('setQrisImgStatus')) {
             $('setQrisImgStatus').textContent = 'Foto QRIS siap simpan (' + Math.round(dataUrl.length / 1024) + ' KB)';
           }
           syncMediaPreview($('setQrisImgPreview'), $('setQrisImgEmpty'), dataUrl);
           renderAdminQrisPreview();
-          showToast('Foto QRIS Merchant siap disimpan!', 'success');
+          showToast('Foto QRIS Merchant (' + Math.round(dataUrl.length / 1024) + ' KB) siap disimpan!', 'success');
         }, function (errMsg) {
           showToast(errMsg, 'error');
-        });
+        }, true);
         e.target.value = '';
       });
     }
