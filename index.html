@@ -378,26 +378,37 @@
           </div>
         </div>
 
-        <div class="signature-spotlight-grid">
-          <div class="signature-video-card" id="signatureVideoCard">
-            <div class="signature-video-head">
-              <span class="sig-reel-badge">SIGNATURE REEL</span>
-              <button type="button" class="btn btn-ghost btn-sm" id="btnToggleSigVideo">Jeda Video</button>
-            </div>
-            <div id="signatureVideoSlot" class="signature-video-stage"></div>
-            <div class="signature-video-foot">
-              <div>
-                <strong id="sigVideoItemName">Americano &bull; Signature Blend</strong>
-                <span id="sigVideoItemSub" class="muted-note">Ekstraksi segar harian &bull; Ketuk kartu untuk racik</span>
+        <div class="sig-glace-stage" id="signatureVideoCard">
+          <div class="sig-glace-watermark" id="sigGlaceWatermark" aria-hidden="true">SIGNATURE BREW</div>
+          <div class="sig-glace-ambient-glow" aria-hidden="true"></div>
+          <div class="sig-glace-grid">
+            <div class="sig-glace-left">
+              <span class="sig-glace-cat" id="sigGlaceCat">SIGNATURE BLEND</span>
+              <h3 class="sig-glace-name" id="sigVideoItemName">Americano</h3>
+              <p class="sig-glace-desc" id="sigVideoItemSub">Ekstraksi segar harian &bull; Ketuk untuk racik sesuai selera</p>
+              <div class="sig-glace-price-row">
+                <strong class="sig-glace-price" id="sigGlacePrice">Rp 20.000</strong>
+                <span class="sig-glace-rating" id="sigGlaceRating">&#9733; 4.9</span>
               </div>
-              <button type="button" class="btn btn-terracotta btn-sm" id="btnSigVideoOrder">Racik Menu Ini</button>
+              <div class="sig-glace-actions">
+                <button type="button" class="btn btn-terracotta" id="btnSigVideoOrder" data-i18n="sigOrderBtn">Racik &amp; Pesan</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnToggleSigVideo" data-i18n="pauseMotionBtn">Jeda Motion</button>
+              </div>
             </div>
-          </div>
 
-          <div class="signature-editorial-list" id="popularGrid">
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
+            <div class="sig-glace-center">
+              <div id="signatureVideoSlot" class="sig-glace-hero-slot"></div>
+            </div>
+
+            <div class="sig-glace-right">
+              <p class="sig-glace-tagline" id="sigGlaceTagline" data-i18n="sigTagline">Slow Brewed, Served Fresh</p>
+              <p class="sig-glace-craft" id="sigGlaceCraft" data-i18n="sigCraftDesc">Bahan pilihan diseduh presisi setiap hari. Pilih menu andalan di bawah untuk melihat detail racikan.</p>
+              <div class="sig-glace-thumbs" id="popularGrid" role="tablist" aria-label="Pilih Menu Signature">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1769,43 +1780,59 @@
             <h3 class="detail-title" id="detailNama">Dark Belgian Mocha</h3>
             <p class="muted-note" id="detailBrandSub">By Roast &amp; Brew Coffee</p>
           </div>
-          <span class="detail-score-pill" id="detailRatingBadge">&#9829; 4.9</span>
+          <div class="detail-head-right">
+            <strong class="detail-highlight-price" id="detailBasePrice">Rp 36.000</strong>
+            <div class="detail-head-badges">
+              <span class="detail-score-pill" id="detailRatingBadge">&#9829; 4.9</span>
+              <span class="detail-cup-std" id="detailCupInfo">Standar Cup</span>
+            </div>
+          </div>
         </div>
 
-        <div class="detail-stars-price-row">
-          <div class="detail-rate-wrap">
-            <div class="stars-row stars-lg" id="detailStarsRow" aria-label="Beri rating 1 sampai 5 bintang"></div>
-            <span class="detail-rate-hint" id="detailRateHint" data-i18n="rateMenuHint">Ketuk bintang untuk beri rating</span>
-          </div>
-          <strong class="detail-highlight-price" id="detailBasePrice">Rp 36.000</strong>
+        <div class="detail-subtabs" id="detailSubtabs" role="tablist" aria-label="Sub Menu Detail">
+          <button type="button" class="detail-subtab-btn active" id="btnDetailTabCraft" data-detail-tab="craft" role="tab" aria-selected="true" data-i18n="detailTabCraft">Racik Pesanan</button>
+          <button type="button" class="detail-subtab-btn" id="btnDetailTabInfo" data-detail-tab="info" role="tab" aria-selected="false">
+            <span data-i18n="detailTabInfo">Info, Rating &amp; Request</span>
+            <span class="detail-note-dot hidden" id="detailNoteDot" aria-hidden="true"></span>
+          </button>
         </div>
 
-        <div class="detail-flavor-box">
-          <div class="detail-flavor-head">
-            <span class="section-kicker" style="margin-bottom:0;" data-i18n="tasteProfileLbl">DESKRIPSI RASA</span>
-            <span class="detail-cup-std" id="detailCupInfo">Standar Cup</span>
+        <div class="detail-tab-pane" id="detailPaneCraft">
+          <div class="customizer-section" id="detailCustomizerBox">
+            <div class="field-group">
+              <span id="detailSizeLabel">Ukuran Cup</span>
+              <div class="option-grid-3" id="detailSizeGroup"></div>
+            </div>
+
+            <div class="field-group">
+              <span id="detailSugarLabel">Level Gula</span>
+              <div class="option-grid-3" id="detailSugarGroup"></div>
+            </div>
+
+            <div class="field-group">
+              <span id="detailAddonLabel">Tambahan</span>
+              <div class="option-grid-3" id="detailAddonGroup"></div>
+            </div>
           </div>
-          <p id="detailKomposisi" class="detail-desc-text"></p>
-          <details class="detail-comp-panel hidden" id="detailCompPanel">
-            <summary data-i18n="viewCompositionBtn">Lihat Komposisi &amp; Takaran Bahan</summary>
-            <p id="detailCompText" class="detail-comp-body"></p>
-          </details>
         </div>
 
-        <div class="customizer-section" id="detailCustomizerBox">
-          <div class="field-group">
-            <span id="detailSizeLabel">Ukuran Cup</span>
-            <div class="option-grid-3" id="detailSizeGroup"></div>
+        <div class="detail-tab-pane hidden" id="detailPaneInfo">
+          <div class="detail-stars-price-row">
+            <div class="detail-rate-wrap">
+              <div class="stars-row stars-lg" id="detailStarsRow" aria-label="Beri rating 1 sampai 5 bintang"></div>
+              <span class="detail-rate-hint" id="detailRateHint" data-i18n="rateMenuHint">Ketuk bintang untuk beri rating</span>
+            </div>
           </div>
 
-          <div class="field-group">
-            <span id="detailSugarLabel">Level Gula</span>
-            <div class="option-grid-3" id="detailSugarGroup"></div>
-          </div>
-
-          <div class="field-group">
-            <span id="detailAddonLabel">Tambahan</span>
-            <div class="option-grid-3" id="detailAddonGroup"></div>
+          <div class="detail-flavor-box">
+            <div class="detail-flavor-head">
+              <span class="section-kicker" style="margin-bottom:0;" data-i18n="tasteProfileLbl">DESKRIPSI RASA</span>
+            </div>
+            <p id="detailKomposisi" class="detail-desc-text"></p>
+            <details class="detail-comp-panel hidden" id="detailCompPanel" open>
+              <summary data-i18n="viewCompositionBtn">Lihat Komposisi &amp; Takaran Bahan</summary>
+              <p id="detailCompText" class="detail-comp-body"></p>
+            </details>
           </div>
 
           <label class="field-group">

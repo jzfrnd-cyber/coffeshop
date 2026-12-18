@@ -4722,6 +4722,614 @@
     line-height: 1.48;
   }
 
+  /* ============================================================================
+     5-PACKAGE UPGRADE: UNCROPPED STUDIO PHOTOS, POP-UP SUB-TABS,
+     GLACE EDITORIAL SIGNATURE STAGE, MOBILE ZERO-OVERFLOW & FLUID MOTION
+     ============================================================================ */
+
+  /* 1. Strict Zero Horizontal Overflow (Anti-Geser Kiri-Kanan di Mobile) */
+  html,
+  body {
+    overflow-x: clip !important;
+    max-width: 100% !important;
+    overscroll-behavior-x: none;
+  }
+
+  main,
+  section,
+  .storefront-view,
+  .admin-view,
+  .hero-section,
+  .parchment-band,
+  .menu-section-bg-wrap,
+  .site-footer {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  .storefront-view {
+    touch-action: pan-y;
+  }
+
+  .category-pills {
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .category-pills > * {
+    scroll-snap-align: start;
+  }
+
+  /* 2. 100% Uncropped Studio Framing for Menu Cards & Detail Modal */
+  .menu-card-media {
+    background: radial-gradient(circle at 50% 44%, #2B2018 0%, #150F0B 72%, #0D0906 100%) !important;
+    padding: 8px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menu-card-media img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    border-radius: 10px;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.48)) brightness(1.03) contrast(1.04) !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu-card:hover .menu-card-media img {
+    transform: scale(1.04) translateY(-2px);
+  }
+
+  .detail-top-stage {
+    height: 230px !important;
+    background: radial-gradient(circle at 50% 52%, #2F2219 0%, #16100C 66%, #0D0907 100%) !important;
+    border-bottom: 1px solid rgba(214, 168, 124, 0.16);
+  }
+
+  .detail-media-slot {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 20px 10px;
+  }
+
+  .detail-media-slot img {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 204px;
+    object-fit: contain !important;
+    object-position: center center !important;
+    border-radius: 12px;
+    filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.58)) brightness(1.04) !important;
+  }
+
+  /* 3. Pop-up Detail Menu: Header Compact & Segmented Sub-Menu Toggle */
+  .detail-head-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .detail-head-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .detail-subtabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(214, 168, 124, 0.2);
+    margin: 10px 0 12px;
+  }
+
+  .detail-subtab-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-sand);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.22s ease, color 0.22s ease, transform 0.16s ease;
+  }
+
+  .detail-subtab-btn:active {
+    transform: scale(0.97);
+  }
+
+  .detail-subtab-btn.active {
+    background: linear-gradient(135deg, var(--terracotta), #B56235);
+    color: #FFF8F0;
+    box-shadow: 0 4px 14px rgba(196, 113, 66, 0.35);
+  }
+
+  .detail-note-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    box-shadow: 0 0 8px rgba(240, 208, 168, 0.85);
+  }
+
+  .detail-tab-pane {
+    animation: detailTabIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes detailTabIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 4. Glace Editorial 3-Column Signature Video Showcase */
+  .sig-glace-stage {
+    position: relative;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid rgba(214, 168, 124, 0.24);
+    background: radial-gradient(circle at 50% 48%, rgba(44, 32, 22, 0.94) 0%, #140F0B 56%, #0A0705 100%);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+    padding: 36px 34px;
+    min-height: 410px;
+    display: flex;
+    align-items: center;
+  }
+
+  .sig-glace-watermark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(3.4rem, 11vw, 8.6rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: rgba(240, 208, 168, 0.065);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .sig-glace-ambient-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 360px;
+    height: 360px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(214, 168, 124, 0.22) 0%, rgba(196, 113, 66, 0.08) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sig-glace-grid {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr) minmax(0, 1.05fr);
+    gap: 28px;
+    align-items: center;
+  }
+
+  .sig-glace-left {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .sig-glace-cat {
+    font-family: 'Oswald', 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 168, 124, 0.34);
+    background: rgba(214, 168, 124, 0.08);
+  }
+
+  .sig-glace-name {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: clamp(1.75rem, 3vw, 2.55rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--text-ivory);
+    margin: 0;
+  }
+
+  .sig-glace-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-sand);
+    margin: 0;
+    max-width: 36ch;
+  }
+
+  .sig-glace-price-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 2px;
+  }
+
+  .sig-glace-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--gold-bright);
+  }
+
+  .sig-glace-rating {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--terracotta-bright);
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(196, 113, 66, 0.14);
+    border: 1px solid rgba(196, 113, 66, 0.3);
+  }
+
+  .sig-glace-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .sig-glace-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sig-glace-hero-slot {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    padding: 14px;
+    background: radial-gradient(circle at 50% 56%, rgba(214, 168, 124, 0.14) 0%, rgba(16, 11, 8, 0.38) 70%, transparent 100%);
+    overflow: hidden;
+  }
+
+  .sig-glace-hero-slot img,
+  .sig-glace-hero-slot video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    object-position: center center !important;
+    border-radius: 16px;
+    filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.65));
+    animation: sigGlaceFloat 7s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .sig-glace-hero-slot.is-paused img,
+  .sig-glace-hero-slot.is-paused .sig-motion-progress-bar {
+    animation-play-state: paused;
+  }
+
+  @keyframes sigGlaceFloat {
+    0% { transform: scale(1) translateY(0px); }
+    100% { transform: scale(1.045) translateY(-7px); }
+  }
+
+  .sig-glace-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sig-glace-tagline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+    color: var(--gold-bright);
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  .sig-glace-craft {
+    font-size: 0.84rem;
+    line-height: 1.58;
+    color: var(--text-sand);
+    margin: 0;
+  }
+
+  .sig-glace-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .sig-thumb-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(214, 168, 124, 0.22);
+    background: rgba(20, 14, 11, 0.72);
+    cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    overflow: hidden;
+  }
+
+  .sig-thumb-btn:hover {
+    transform: translateY(-3px);
+    border-color: rgba(240, 208, 168, 0.55);
+  }
+
+  .sig-thumb-btn:active {
+    transform: scale(0.95);
+  }
+
+  .sig-thumb-btn.active {
+    border-color: var(--gold-bright);
+    background: rgba(214, 168, 124, 0.14);
+    box-shadow: 0 0 0 1px rgba(240, 208, 168, 0.45), 0 10px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  .sig-thumb-btn img {
+    width: 100%;
+    height: 62px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #120C09;
+    padding: 3px;
+  }
+
+  .sig-thumb-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--text-ivory);
+    text-align: center;
+    line-height: 1.2;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 5. Fluid Micro-Interactions & Scroll Reveal (Tidak Kaku) */
+  .reveal-ready {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-ready.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .btn:active,
+  .pill-btn:active,
+  .size-chip:active,
+  .menu-card-add:active {
+    transform: scale(0.96) !important;
+  }
+
+  @keyframes cartBump {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+
+  .cart-bump {
+    animation: cartBump 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes sheetSlideUp {
+    from { opacity: 0; transform: translateY(28px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  #menuDetailModal:not(.hidden) .modal-detail-card {
+    animation: sheetSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 6. Responsive Tablet & Mobile Precision (Zero Horizontal Drift + 2-Col Purr'Coffee Card Grid) */
+  @media (max-width: 980px) {
+    .sig-glace-stage {
+      padding: 26px 20px;
+      min-height: 0;
+    }
+
+    .sig-glace-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .sig-glace-left,
+    .sig-glace-right {
+      align-items: center;
+    }
+
+    .sig-glace-actions,
+    .sig-glace-price-row {
+      justify-content: center;
+    }
+
+    .sig-glace-center {
+      order: -1;
+    }
+
+    .sig-glace-hero-slot {
+      height: 240px;
+      max-width: 280px;
+    }
+
+    .sig-glace-thumbs {
+      width: 100%;
+      max-width: 420px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-visual .floating-badge,
+    .hero-visual .circular-stamp {
+      max-width: calc(100% - 16px);
+    }
+
+    .hero-visual .badge-top-left {
+      left: 6px !important;
+    }
+
+    .hero-visual .badge-top-right {
+      right: 6px !important;
+    }
+
+    .hero-visual .circular-stamp {
+      right: 6px !important;
+      width: 82px !important;
+      height: 82px !important;
+    }
+
+    .botanical-leaf-svg {
+      display: none !important;
+    }
+
+    .menu-cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+
+    .menu-card {
+      padding: 10px !important;
+      border-radius: 16px !important;
+    }
+
+    .menu-card-media {
+      aspect-ratio: 4 / 3 !important;
+      padding: 6px !important;
+      border-radius: 12px !important;
+    }
+
+    .menu-card-head {
+      flex-direction: column;
+      align-items: flex-start !important;
+      gap: 2px !important;
+    }
+
+    .menu-card-title {
+      font-size: 0.88rem !important;
+      line-height: 1.25 !important;
+    }
+
+    .menu-card-price {
+      font-size: 0.86rem !important;
+    }
+
+    .menu-card-desc {
+      font-size: 0.72rem !important;
+      line-height: 1.38 !important;
+      -webkit-line-clamp: 2 !important;
+    }
+
+    .menu-card-size-row {
+      gap: 4px !important;
+    }
+
+    .menu-card-size-lbl {
+      display: none !important;
+    }
+
+    .menu-card-size-pills {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .menu-card-size-pill {
+      padding: 4px 4px !important;
+      font-size: 0.68rem !important;
+      text-align: center;
+    }
+
+    .menu-card-foot {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 6px !important;
+    }
+
+    .menu-card-qty {
+      width: 100%;
+      justify-content: space-between !important;
+    }
+
+    .menu-card-add {
+      width: 100% !important;
+      padding: 8px 6px !important;
+      font-size: 0.74rem !important;
+    }
+
+    .detail-top-stage {
+      height: 195px !important;
+    }
+
+    .detail-media-slot img {
+      max-height: 175px;
+    }
+
+    .sig-glace-stage {
+      padding: 20px 14px;
+      border-radius: 20px;
+    }
+
+    .sig-glace-thumbs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .sig-thumb-btn img {
+      height: 48px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .menu-cards-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
   /* Print Rules for Receipt */
   @media print {
     body * {
@@ -5111,26 +5719,37 @@
           </div>
         </div>
 
-        <div class="signature-spotlight-grid">
-          <div class="signature-video-card" id="signatureVideoCard">
-            <div class="signature-video-head">
-              <span class="sig-reel-badge">SIGNATURE REEL</span>
-              <button type="button" class="btn btn-ghost btn-sm" id="btnToggleSigVideo">Jeda Video</button>
-            </div>
-            <div id="signatureVideoSlot" class="signature-video-stage"></div>
-            <div class="signature-video-foot">
-              <div>
-                <strong id="sigVideoItemName">Americano &bull; Signature Blend</strong>
-                <span id="sigVideoItemSub" class="muted-note">Ekstraksi segar harian &bull; Ketuk kartu untuk racik</span>
+        <div class="sig-glace-stage" id="signatureVideoCard">
+          <div class="sig-glace-watermark" id="sigGlaceWatermark" aria-hidden="true">SIGNATURE BREW</div>
+          <div class="sig-glace-ambient-glow" aria-hidden="true"></div>
+          <div class="sig-glace-grid">
+            <div class="sig-glace-left">
+              <span class="sig-glace-cat" id="sigGlaceCat">SIGNATURE BLEND</span>
+              <h3 class="sig-glace-name" id="sigVideoItemName">Americano</h3>
+              <p class="sig-glace-desc" id="sigVideoItemSub">Ekstraksi segar harian &bull; Ketuk untuk racik sesuai selera</p>
+              <div class="sig-glace-price-row">
+                <strong class="sig-glace-price" id="sigGlacePrice">Rp 20.000</strong>
+                <span class="sig-glace-rating" id="sigGlaceRating">&#9733; 4.9</span>
               </div>
-              <button type="button" class="btn btn-terracotta btn-sm" id="btnSigVideoOrder">Racik Menu Ini</button>
+              <div class="sig-glace-actions">
+                <button type="button" class="btn btn-terracotta" id="btnSigVideoOrder" data-i18n="sigOrderBtn">Racik &amp; Pesan</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnToggleSigVideo" data-i18n="pauseMotionBtn">Jeda Motion</button>
+              </div>
             </div>
-          </div>
 
-          <div class="signature-editorial-list" id="popularGrid">
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
+            <div class="sig-glace-center">
+              <div id="signatureVideoSlot" class="sig-glace-hero-slot"></div>
+            </div>
+
+            <div class="sig-glace-right">
+              <p class="sig-glace-tagline" id="sigGlaceTagline" data-i18n="sigTagline">Slow Brewed, Served Fresh</p>
+              <p class="sig-glace-craft" id="sigGlaceCraft" data-i18n="sigCraftDesc">Bahan pilihan diseduh presisi setiap hari. Pilih menu andalan di bawah untuk melihat detail racikan.</p>
+              <div class="sig-glace-thumbs" id="popularGrid" role="tablist" aria-label="Pilih Menu Signature">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -6502,43 +7121,59 @@
             <h3 class="detail-title" id="detailNama">Dark Belgian Mocha</h3>
             <p class="muted-note" id="detailBrandSub">By Roast &amp; Brew Coffee</p>
           </div>
-          <span class="detail-score-pill" id="detailRatingBadge">&#9829; 4.9</span>
+          <div class="detail-head-right">
+            <strong class="detail-highlight-price" id="detailBasePrice">Rp 36.000</strong>
+            <div class="detail-head-badges">
+              <span class="detail-score-pill" id="detailRatingBadge">&#9829; 4.9</span>
+              <span class="detail-cup-std" id="detailCupInfo">Standar Cup</span>
+            </div>
+          </div>
         </div>
 
-        <div class="detail-stars-price-row">
-          <div class="detail-rate-wrap">
-            <div class="stars-row stars-lg" id="detailStarsRow" aria-label="Beri rating 1 sampai 5 bintang"></div>
-            <span class="detail-rate-hint" id="detailRateHint" data-i18n="rateMenuHint">Ketuk bintang untuk beri rating</span>
-          </div>
-          <strong class="detail-highlight-price" id="detailBasePrice">Rp 36.000</strong>
+        <div class="detail-subtabs" id="detailSubtabs" role="tablist" aria-label="Sub Menu Detail">
+          <button type="button" class="detail-subtab-btn active" id="btnDetailTabCraft" data-detail-tab="craft" role="tab" aria-selected="true" data-i18n="detailTabCraft">Racik Pesanan</button>
+          <button type="button" class="detail-subtab-btn" id="btnDetailTabInfo" data-detail-tab="info" role="tab" aria-selected="false">
+            <span data-i18n="detailTabInfo">Info, Rating &amp; Request</span>
+            <span class="detail-note-dot hidden" id="detailNoteDot" aria-hidden="true"></span>
+          </button>
         </div>
 
-        <div class="detail-flavor-box">
-          <div class="detail-flavor-head">
-            <span class="section-kicker" style="margin-bottom:0;" data-i18n="tasteProfileLbl">DESKRIPSI RASA</span>
-            <span class="detail-cup-std" id="detailCupInfo">Standar Cup</span>
+        <div class="detail-tab-pane" id="detailPaneCraft">
+          <div class="customizer-section" id="detailCustomizerBox">
+            <div class="field-group">
+              <span id="detailSizeLabel">Ukuran Cup</span>
+              <div class="option-grid-3" id="detailSizeGroup"></div>
+            </div>
+
+            <div class="field-group">
+              <span id="detailSugarLabel">Level Gula</span>
+              <div class="option-grid-3" id="detailSugarGroup"></div>
+            </div>
+
+            <div class="field-group">
+              <span id="detailAddonLabel">Tambahan</span>
+              <div class="option-grid-3" id="detailAddonGroup"></div>
+            </div>
           </div>
-          <p id="detailKomposisi" class="detail-desc-text"></p>
-          <details class="detail-comp-panel hidden" id="detailCompPanel">
-            <summary data-i18n="viewCompositionBtn">Lihat Komposisi &amp; Takaran Bahan</summary>
-            <p id="detailCompText" class="detail-comp-body"></p>
-          </details>
         </div>
 
-        <div class="customizer-section" id="detailCustomizerBox">
-          <div class="field-group">
-            <span id="detailSizeLabel">Ukuran Cup</span>
-            <div class="option-grid-3" id="detailSizeGroup"></div>
+        <div class="detail-tab-pane hidden" id="detailPaneInfo">
+          <div class="detail-stars-price-row">
+            <div class="detail-rate-wrap">
+              <div class="stars-row stars-lg" id="detailStarsRow" aria-label="Beri rating 1 sampai 5 bintang"></div>
+              <span class="detail-rate-hint" id="detailRateHint" data-i18n="rateMenuHint">Ketuk bintang untuk beri rating</span>
+            </div>
           </div>
 
-          <div class="field-group">
-            <span id="detailSugarLabel">Level Gula</span>
-            <div class="option-grid-3" id="detailSugarGroup"></div>
-          </div>
-
-          <div class="field-group">
-            <span id="detailAddonLabel">Tambahan</span>
-            <div class="option-grid-3" id="detailAddonGroup"></div>
+          <div class="detail-flavor-box">
+            <div class="detail-flavor-head">
+              <span class="section-kicker" style="margin-bottom:0;" data-i18n="tasteProfileLbl">DESKRIPSI RASA</span>
+            </div>
+            <p id="detailKomposisi" class="detail-desc-text"></p>
+            <details class="detail-comp-panel hidden" id="detailCompPanel" open>
+              <summary data-i18n="viewCompositionBtn">Lihat Komposisi &amp; Takaran Bahan</summary>
+              <p id="detailCompText" class="detail-comp-body"></p>
+            </details>
           </div>
 
           <label class="field-group">
@@ -6980,9 +7615,15 @@
       sigKicker: 'SIGNATURE VIDEO SPOTLIGHT',
       sigTitle: 'Racikan Andalan Barista',
       sigViewAll: 'Lihat Papan Menu',
-      sigOrderBtn: 'Racik Menu Ini',
-      sigPause: 'Jeda Video',
-      sigPlay: 'Putar Reel',
+      sigOrderBtn: 'Racik & Pesan',
+      sigPause: 'Jeda Motion',
+      sigPlay: 'Putar Motion',
+      pauseMotionBtn: 'Jeda Motion',
+      playMotionBtn: 'Putar Motion',
+      sigTagline: 'Slow Brewed, Served Fresh',
+      sigCraftDesc: 'Bahan pilihan diseduh presisi setiap hari. Pilih menu andalan di bawah untuk melihat detail racikan.',
+      detailTabCraft: 'Racik Pesanan',
+      detailTabInfo: 'Info, Rating & Request',
       catKicker: 'PAPAN MENU LENGKAP',
       catTitle: 'Pilih Racikan Favorit Anda',
       addCart: '+ Keranjang',
@@ -7029,9 +7670,15 @@
       sigKicker: 'SIGNATURE VIDEO SPOTLIGHT',
       sigTitle: 'Barista Signature Creations',
       sigViewAll: 'View Full Menu',
-      sigOrderBtn: 'Customize This',
-      sigPause: 'Pause Reel',
-      sigPlay: 'Play Reel',
+      sigOrderBtn: 'Order & Customize',
+      sigPause: 'Pause Motion',
+      sigPlay: 'Play Motion',
+      pauseMotionBtn: 'Pause Motion',
+      playMotionBtn: 'Play Motion',
+      sigTagline: 'Slow Brewed, Served Fresh',
+      sigCraftDesc: 'Small-batch ingredients brewed with precision daily. Select a signature drink below to explore.',
+      detailTabCraft: 'Customize Drink',
+      detailTabInfo: 'Info, Rating & Request',
       catKicker: 'COMPLETE MENU BOARD',
       catTitle: 'Choose Your Favorite Craft',
       addCart: '+ Add to Cart',
@@ -7067,13 +7714,84 @@
     }
   };
 
+  var EN_PHRASE_MAP = [
+    ['Kopi hitam rasa ringan & clean', 'Light, clean and balanced black coffee'],
+    ['Kopi hitam dengan rasa ringan dan clean', 'Light, clean and balanced black coffee'],
+    ['Kopi pekat dengan aroma kuat dan crema', 'Bold espresso with rich aroma and thick crema'],
+    ['Kopi hitam dengan karakter espresso lebih terjaga', 'Rich black coffee preserving bold espresso character'],
+    ['Kopi espresso dengan susu creamy & lembut', 'Smooth espresso blended with creamy steamed milk'],
+    ['Kopi espresso dengan susu creamy dan lembut', 'Smooth espresso blended with creamy steamed milk'],
+    ['Perpaduan susu steamed & foam tebal', 'Velvety espresso topped with steamed milk and thick foam'],
+    ['Kopi dengan perpaduan susu steamed dan foam tebal', 'Velvety espresso topped with steamed milk and thick foam'],
+    ['Perpaduan kopi, cokelat & susu creamy', 'Rich espresso paired with dark chocolate and creamy milk'],
+    ['Kopi, cokelat, dan susu creamy', 'Rich espresso paired with dark chocolate and creamy milk'],
+    ['Latte dingin aroma vanilla lembut', 'Chilled espresso latte with smooth sweet vanilla aroma'],
+    ['Latte dingin dengan aroma vanilla yang lembut dan manis', 'Chilled espresso latte with smooth sweet vanilla aroma'],
+    ['Kopi susu aroma caramel manis & creamy', 'Creamy iced milk coffee swirled with sweet caramel'],
+    ['Kopi susu dengan aroma caramel yang manis dan creamy', 'Creamy iced milk coffee swirled with sweet caramel'],
+    ['Kopi susu manis khas brown sugar', 'Iced milk coffee sweetened with aromatic brown sugar'],
+    ['Kopi susu manis gula aren Nusantara', 'Signature iced latte with authentic Indonesian palm sugar'],
+    ['Kopi susu dengan rasa manis gula aren Indonesia', 'Signature iced latte with authentic Indonesian palm sugar'],
+    ['Cokelat susu dengan rasa cokelat klasik', 'Classic creamy milk chocolate crafted for all ages'],
+    ['Cokelat dengan rasa lebih pekat dan sedikit pahit', 'Deep dark chocolate with a rich bittersweet finish'],
+    ['Matcha creamy berpadu susu segar', 'Ceremonial green tea matcha whisked with creamy milk'],
+    ['Matcha dengan perpaduan susu yang creamy', 'Ceremonial green tea matcha whisked with creamy milk'],
+    ['Minuman creamy dengan aroma dan rasa taro', 'Smooth creamy milk infused with aromatic sweet taro'],
+    ['Teh dengan rasa lemon segar', 'Refreshing black tea infused with zesty fresh lemon'],
+    ['Teh dengan aroma dan rasa leci', 'Chilled black tea with sweet lychee aroma and fruit'],
+    ['Teh dengan rasa buah peach yang manis', 'Fragrant iced tea infused with sweet ripe peach'],
+    ['Minuman soda dengan rasa lemon segar', 'Sparkling soda refresher with bright zesty lemon'],
+    ['Minuman soda dengan leci, mint, dan lime', 'Sparkling lychee mojito with fresh mint and lime'],
+    ['Kentang goreng renyah dengan bumbu', 'Crispy golden french fries with savory seasoning'],
+    ['Nugget ayam goreng dengan saus', 'Crispy golden chicken nuggets served with dipping sauce'],
+    ['Pastry berlapis dengan tekstur renyah dan buttery', 'Flaky, golden-baked butter croissant'],
+    ['Burger dengan daging sapi dan saus khas', 'Juicy beef patty burger with melted cheese and signature sauce'],
+    ['Setiap Hari', 'Open Daily'],
+    ['Sejak ', 'Since '],
+    ['Wi-Fi Cepat', 'Fast Wi-Fi'],
+    ['Stopkontak Tiap Meja', 'Power Outlets'],
+    ['Indoor AC & Outdoor', 'Indoor AC & Patio'],
+    ['Parkir Luas', 'Spacious Parking'],
+    ['Ruang Meeting', 'Meeting Room'],
+    ['Susu', 'Milk'],
+    ['Air', 'Water'],
+    ['Gula Aren', 'Palm Sugar'],
+    ['Gula', 'Sugar'],
+    ['Es', 'Ice'],
+    ['Kentang', 'Potato'],
+    ['Saus', 'Sauce'],
+    ['Tersedia', 'Available'],
+    ['Habis', 'Sold Out'],
+    ['Menu Populer', 'Popular Item'],
+    ['Menunggu', 'Pending'],
+    ['Diproses', 'Brewing'],
+    ['Siap', 'Ready'],
+    ['Selesai', 'Completed'],
+    ['Batal', 'Cancelled'],
+    ['Lunas', 'Paid'],
+    ['Tunai', 'Cash']
+  ];
+
+  function trDynamicText(rawText) {
+    var txt = String(rawText || '');
+    if (state.lang !== 'en' || !txt) return txt;
+    var out = txt;
+    for (var i = 0; i < EN_PHRASE_MAP.length; i++) {
+      var pair = EN_PHRASE_MAP[i];
+      if (out.indexOf(pair[0]) !== -1) {
+        out = out.split(pair[0]).join(pair[1]);
+      }
+    }
+    return out;
+  }
+
   function splitMenuDescAndComp(rawText) {
     var txt = String(rawText || '').trim();
     var m = txt.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
     if (m && m[1] && m[2]) {
       return { desc: m[1].trim(), comp: m[2].trim() };
     }
-    return { desc: txt || 'Racikan spesial dari bahan berkualitas tinggi.', comp: '' };
+    return { desc: txt || (state.lang === 'en' ? 'Signature craft made from premium ingredients.' : 'Racikan spesial dari bahan berkualitas tinggi.'), comp: '' };
   }
 
   function tr(key, vars) {
@@ -7138,6 +7856,144 @@
     var aboutBrand = (state.settings && state.settings.NAMA_TOKO) || 'Roast & Brew Coffee';
     if ($('aboutBrandHeading')) {
       $('aboutBrandHeading').textContent = isEn ? ('About ' + aboutBrand) : ((state.settings && state.settings.PHILOSOPHY_TITLE) || ('Tentang ' + aboutBrand));
+    }
+
+    // Hero tagline, Philosophy, Profile, CTA, Parchment Pillars, Assurances & Footer
+    if ($('heroTagline')) {
+      $('heroTagline').textContent = isEn
+        ? 'Coffee is more than a drink — it is a craft. Enjoy every freshly roasted cup from selected beans to your table.'
+        : ((state.settings && state.settings.TAGLINE) || 'Kopi bukan sekadar minuman, melainkan seni. Kami mengundang Anda menikmati perjalanan rasa dari biji pilihan hingga cangkir sempurna.');
+    }
+    var heroBadges = document.querySelectorAll('#heroSection .floating-badge');
+    if (heroBadges.length >= 2) {
+      var b1s = heroBadges[0].querySelector('strong');
+      var b1p = heroBadges[0].querySelector('span');
+      var b2s = heroBadges[1].querySelector('strong');
+      var b2p = heroBadges[1].querySelector('span');
+      if (b1s) b1s.textContent = isEn ? 'Dine-In & Delivery' : 'Dine-In & Delivery';
+      if (b1p) b1p.textContent = isEn ? 'Instant Checkout' : 'Checkout Instan';
+      if (b2s) b2s.textContent = isEn ? '100% Selected Beans' : '100% Biji Pilihan';
+      if (b2p) b2p.textContent = isEn ? 'Fresh Roast Daily' : 'Fresh Roast Daily';
+    }
+    var pillars = document.querySelectorAll('#servicesSection .parchment-item');
+    var pillarData = isEn
+      ? [
+          ['Selected Coffee Beans', '100% ethical single origin & house blends from top farmers'],
+          ['Freshly Roasted Daily', 'Small-batch daily roasting for peak aroma and golden crema'],
+          ['Experienced Baristas', 'Brewed with care and precision temperature ratios'],
+          ['Crafted With Heart', 'Because you deserve the finest experience in every sip']
+        ]
+      : [
+          ['Biji Kopi Pilihan', '100% single origin & house blend etis dari petani terbaik'],
+          ['Sangrai Segar Harian', 'Di-roast harian untuk aroma dan crema yang maksimal'],
+          ['Barista Berpengalaman', 'Diseduh penuh ketelitian dengan rasio suhu presisi'],
+          ['Diracik Sepenuh Hati', 'Karena setiap tegukan terbaik layak Anda nikmati']
+        ];
+    for (var pi = 0; pi < pillars.length && pi < pillarData.length; pi++) {
+      var ph3 = pillars[pi].querySelector('h3');
+      var pp = pillars[pi].querySelector('p');
+      if (ph3) ph3.textContent = pillarData[pi][0];
+      if (pp) pp.textContent = pillarData[pi][1];
+    }
+    if ($('aboutDescText')) {
+      $('aboutDescText').textContent = isEn
+        ? 'We believe a great cup of coffee brings people together. From quiet mornings to warm conversations, every brew from our selected beans is crafted for your best moments.'
+        : ((state.settings && state.settings.PHILOSOPHY_DESC) || 'Kami percaya secangkir kopi mempertemukan banyak cerita. Baik saat pagi yang tenang maupun berbincang hangat bersama sahabat, setiap seduhan dari biji pilihan kami hadir untuk menemani momen terbaik Anda.');
+    }
+    if ($('aboutProfilKisah')) {
+      $('aboutProfilKisah').textContent = isEn
+        ? 'Founded in 2016 as a small-batch roastery focused on red-cherry Nusantara Arabica beans and warm modern hospitality.'
+        : ((state.settings && state.settings.PROFIL_KISAH) || 'Berdiri sejak 2016 sebagai rumah sangrai kecil dengan fokus pada biji Arabika Nusantara petik merah dan pelayanan hangat bergaya modern.');
+    }
+    if ($('aboutProfilTahun')) {
+      var rawYr = (state.settings && state.settings.TAHUN_BERDIRI) ? ('Sejak ' + state.settings.TAHUN_BERDIRI) : 'Sejak 2016';
+      $('aboutProfilTahun').textContent = trDynamicText(rawYr);
+    }
+    if ($('aboutProfilJam')) {
+      var rawJam = (state.settings && state.settings.JAM_OPERASIONAL) || 'Setiap Hari, 08:00 - 22:00 WIB';
+      $('aboutProfilJam').textContent = trDynamicText(rawJam);
+    }
+    if ($('aboutProfilFasilitas')) {
+      var chips = $('aboutProfilFasilitas').querySelectorAll('.facility-chip');
+      for (var fc = 0; fc < chips.length; fc++) {
+        var origChip = chips[fc].getAttribute('data-orig-chip') || chips[fc].textContent;
+        chips[fc].setAttribute('data-orig-chip', origChip);
+        chips[fc].textContent = isEn ? trDynamicText(origChip) : origChip;
+      }
+    }
+    var statBoxes = document.querySelectorAll('#aboutSection .stat-box');
+    var statLabels = isEn
+      ? [['EXPERIENCE', 'Years Brewing'], ['CURATED', 'Signature Items'], ['COMMUNITY', 'Happy Guests'], ['VERIFIED', 'Guest Rating']]
+      : [['PENGALAMAN', 'Tahun Meracik'], ['REKOMENDASI', 'Menu & Varietas'], ['KOMUNITAS', 'Pelanggan Puas'], ['ULASAN NYATA', 'Rating Pelanggan']];
+    for (var sb = 0; sb < statBoxes.length && sb < statLabels.length; sb++) {
+      var sm = statBoxes[sb].querySelector('.stat-mini-label');
+      var sp = statBoxes[sb].querySelector('span:last-child');
+      if (sm) sm.textContent = statLabels[sb][0];
+      if (sp) sp.textContent = statLabels[sb][1];
+    }
+    var aboutCtaSpan = document.querySelector('#aboutSection a[href="#menuSection"] span');
+    if (aboutCtaSpan) aboutCtaSpan.textContent = isEn ? 'Explore Our Craft' : 'Jelajahi Racikan Kami';
+    if ($('ctaKicker')) $('ctaKicker').textContent = isEn ? 'TODAY SPECIAL BREW \u2022 INSTANT RECEIPT' : ((state.settings && state.settings.CTA_KICKER) || 'RACIKAN SPESIAL HARI INI \u2022 QRIS & STRUK INSTAN');
+    if ($('ctaTitle')) $('ctaTitle').textContent = isEn ? 'Ready to Enjoy Your Perfect Cup Today?' : ((state.settings && state.settings.CTA_TITLE) || 'Siap Menikmati Kopi Sempurna Hari Ini?');
+    if ($('ctaDesc')) $('ctaDesc').textContent = isEn ? 'Pick your favorite coffee, tea, or warm pastry for Dine-In, Takeaway, or Delivery with instant online payment and live order tracking.' : ((state.settings && state.settings.CTA_DESC) || 'Pilih racikan kopi, teh, atau pendamping hangat untuk Dine-In, Takeaway, maupun Delivery dengan pembayaran QRIS real & pelacakan langsung.');
+    if ($('btnOpenSharePromoCta')) $('btnOpenSharePromoCta').textContent = isEn ? 'View Promo & QR' : 'Lihat Promo & QR';
+    var revKicker = document.querySelector('#reviewsSection .section-kicker');
+    var revTitle = document.querySelector('#reviewsSection .section-title');
+    if (revKicker) revKicker.textContent = isEn ? 'CUSTOMER REVIEWS' : 'ULASAN PELANGGAN';
+    if (revTitle) revTitle.textContent = isEn ? 'What Our Guests Say' : 'Kata Mereka Tentang Kami';
+
+    // 100% Admin Dashboard Translation (Header, KPI Cards, Tabs, Tables & Buttons)
+    var adminKicker = document.querySelector('#adminView .section-kicker');
+    var adminTitle = document.querySelector('#adminView .admin-topbar h2');
+    if (adminKicker) adminKicker.textContent = isEn ? 'CASHIER & OWNER PANEL' : 'PANEL KASIR & PEMILIK';
+    if (adminTitle) adminTitle.textContent = isEn ? 'Operational Dashboard' : 'Dashboard Operasional';
+    if ($('btnRefreshAdmin')) $('btnRefreshAdmin').textContent = isEn ? '\u21BB Refresh Data' : '\u21BB Refresh Data';
+    if ($('btnBackToStore')) $('btnBackToStore').textContent = isEn ? 'View Store' : 'Lihat Toko';
+    if ($('btnLogoutAdmin')) $('btnLogoutAdmin').textContent = isEn ? 'Sign Out' : 'Keluar Admin';
+    var kpiCards = document.querySelectorAll('#adminView .metric-card');
+    var kpiLabels = isEn
+      ? ['Today Revenue', 'Active Orders', 'Top Selling Item', 'Newsletter Subscribers']
+      : ['Omzet Hari Ini', 'Pesanan Aktif', 'Menu Terlaris', 'Pelanggan Newsletter'];
+    for (var kc = 0; kc < kpiCards.length && kc < kpiLabels.length; kc++) {
+      var kl = kpiCards[kc].querySelector('.metric-label');
+      if (kl) kl.textContent = kpiLabels[kc];
+    }
+    var tabLabelsMap = {
+      orders: isEn ? 'Order Queue' : 'Antrean Pesanan',
+      analytics: isEn ? 'Charts & Analytics' : 'Grafik & Analitik',
+      qris: isEn ? 'QRIS & Payments' : 'QRIS & Pembayaran',
+      menus: isEn ? 'Manage Menu' : 'Kelola Menu',
+      promos: isEn ? 'Links & Promos' : 'Link & Promo',
+      reports: isEn ? 'Reports & Export' : 'Laporan & Export',
+      engagement: isEn ? 'Reviews & Settings' : 'Ulasan & Pengaturan'
+    };
+    var tabBtns = document.querySelectorAll('#adminTabs .tab-btn');
+    for (var tb = 0; tb < tabBtns.length; tb++) {
+      var tKey = tabBtns[tb].getAttribute('data-tab');
+      if (tKey && tabLabelsMap[tKey]) {
+        var badgeEl = tabBtns[tb].querySelector('.tab-badge');
+        var badgeHtml = badgeEl ? (' ' + badgeEl.outerHTML) : '';
+        tabBtns[tb].innerHTML = escapeHtml(tabLabelsMap[tKey]) + badgeHtml;
+      }
+    }
+    if ($('btnSyncRecommendedMenus')) $('btnSyncRecommendedMenus').textContent = isEn ? 'Apply 20 Recommended Menus' : 'Terapkan 20 Menu Rekomendasi';
+    if ($('btnAddMenuModal')) $('btnAddMenuModal').textContent = isEn ? '+ Add New Menu' : '+ Tambah Menu Baru';
+    if ($('adminMenuSearch')) $('adminMenuSearch').placeholder = isEn ? 'Search menu name/code...' : 'Cari nama/kode menu...';
+    if ($('adminOrderSearch')) $('adminOrderSearch').placeholder = isEn ? 'Search order ID or customer...' : 'Cari ID order atau nama pelanggan...';
+    if ($('btnRefreshOrdersLive')) $('btnRefreshOrdersLive').textContent = isEn ? '\u21BB Refresh Orders' : '\u21BB Refresh Pesanan';
+    var menuThs = document.querySelectorAll('#tabMenus thead th');
+    var menuThText = isEn
+      ? ['Photo & Item', 'Category & Ingredients', 'Price (' + state.currency + ')', 'Quick Status', 'Actions & Tools']
+      : ['Foto & Menu', 'Kategori & Komposisi', 'Harga (' + state.currency + ')', 'Status Cepat', 'Aksi & Tools'];
+    for (var mth = 0; mth < menuThs.length && mth < menuThText.length; mth++) {
+      menuThs[mth].textContent = menuThText[mth];
+    }
+    var orderThs = document.querySelectorAll('#tabOrders thead th');
+    var orderThText = isEn
+      ? ['ID & Time', 'Customer & Service', 'Order Items', 'Total & Payment', 'Status', 'Actions']
+      : ['ID & Waktu', 'Pelanggan & Layanan', 'Rincian Item', 'Total & Bayar', 'Status', 'Aksi'];
+    for (var oth = 0; oth < orderThs.length && oth < orderThText.length; oth++) {
+      orderThs[oth].textContent = orderThText[oth];
     }
 
     var allPill = document.querySelector('#categoryPills [data-category="Semua"] span');
@@ -7568,6 +8424,9 @@
     renderVideoReelSection();
     renderSignatureVideoSlot();
     updateSosmedCaptionBox();
+    if (state.lang === 'en') {
+      applyLocaleToUi();
+    }
   }
 
   function getCatIconSvg(iconName) {
@@ -8018,7 +8877,7 @@
       '<h3>' + escapeHtml(item.nama) + '</h3>' +
       '<span class="menu-card-price">' + formatRupiah(basePrice) + '</span>' +
       '</div>' +
-      '<p class="menu-card-desc">' + escapeHtml(splitMenuDescAndComp(item.komposisi).desc) + '</p>' +
+      '<p class="menu-card-desc">' + escapeHtml(trDynamicText(splitMenuDescAndComp(item.komposisi).desc)) + '</p>' +
       '<div class="menu-card-size-row">' +
       '<span class="menu-card-size-label">' + escapeHtml(sizeTitle) + '</span>' +
       '<div class="menu-card-sizes">' +
@@ -8059,62 +8918,86 @@
     } else {
       if (toggleBtn) {
         toggleBtn.classList.remove('hidden');
-        toggleBtn.textContent = state.sigVideoPlaying ? 'Jeda Video' : 'Putar Reel';
+        toggleBtn.textContent = state.sigVideoPlaying ? tr('sigPause') : tr('sigPlay');
       }
       var slideImg = (activeItem && isValidMediaSource(activeItem.urlGambar))
         ? activeItem.urlGambar
         : ((state.settings && state.settings.FOTO_HERO) || CLIENT_CFG.assets.heroPhoto);
       var slideTitle = activeItem ? activeItem.nama : ((state.settings && state.settings.NAMA_TOKO) || 'Signature Collection');
-      var cleanSub = activeItem ? splitMenuDescAndComp(activeItem.komposisi).desc : 'Racikan khas terbaik pilihan hari ini';
-      var slideSub = activeItem ? (cleanSub + ' \u2022 ' + formatRupiah(activeItem.harga)) : cleanSub;
+      var cleanSub = activeItem ? trDynamicText(splitMenuDescAndComp(activeItem.komposisi).desc) : (state.lang === 'en' ? 'Daily curated barista craft' : 'Racikan khas terbaik pilihan hari ini');
 
+      slot.classList.toggle('is-paused', !state.sigVideoPlaying);
       slot.innerHTML =
-        '<div class="sig-motion-frame' + (state.sigVideoPlaying ? '' : ' is-paused') + '">' +
         '<div class="sig-motion-progress"><div class="sig-motion-progress-bar"></div></div>' +
-        '<img src="' + escapeHtml(slideImg) + '" alt="' + escapeHtml(slideTitle) + '" referrerpolicy="no-referrer">' +
-        '<div class="sig-motion-overlay"></div>' +
-        '<div class="sig-motion-badge">&#9679; SIGNATURE SPOTLIGHT ' + (safeIdx + 1) + '/' + Math.max(1, list.length) + '</div>' +
-        '<div class="sig-motion-caption">' +
-        '<strong>' + escapeHtml(slideTitle) + '</strong>' +
-        '<span>' + escapeHtml(slideSub) + '</span>' +
-        '</div>' +
-        '</div>';
+        '<img src="' + escapeHtml(slideImg) + '" alt="' + escapeHtml(slideTitle) + '" referrerpolicy="no-referrer">';
 
       if (state.sigVideoPlaying && list.length > 1) {
         state.sigVideoTimer = setInterval(function () {
           state.sigVideoIdx = (state.sigVideoIdx || 0) + 1;
           renderSignatureVideoSlot();
-        }, 4800);
+          syncSigThumbActiveState();
+        }, 5200);
       }
     }
 
+    if ($('sigGlaceWatermark')) {
+      $('sigGlaceWatermark').textContent = activeItem ? String(activeItem.nama || 'SIGNATURE').toUpperCase() : 'SIGNATURE BREW';
+    }
+    if ($('sigGlaceCat')) {
+      $('sigGlaceCat').textContent = activeItem ? (activeItem.kategori + ' \u2022 ' + (safeIdx + 1) + '/' + Math.max(1, list.length)) : 'SIGNATURE BLEND';
+    }
     if ($('sigVideoItemName')) {
-      $('sigVideoItemName').textContent = activeItem
-        ? (activeItem.nama + ' \u2022 ' + activeItem.kategori)
-        : ((state.settings && state.settings.NAMA_TOKO) || 'Menu Pilihan');
+      $('sigVideoItemName').textContent = activeItem ? activeItem.nama : ((state.settings && state.settings.NAMA_TOKO) || 'Menu Pilihan');
     }
     if ($('sigVideoItemSub')) {
       $('sigVideoItemSub').textContent = activeItem
-        ? (formatRupiah(activeItem.harga) + ' \u2022 Ketuk untuk atur racikan sesuai selera')
-        : 'Video & sorotan racikan andalan toko kami';
+        ? trDynamicText(splitMenuDescAndComp(activeItem.komposisi).desc)
+        : (state.lang === 'en' ? 'Handcrafted signature selections brewed fresh daily.' : 'Video & sorotan racikan andalan toko kami');
+    }
+    if ($('sigGlacePrice')) {
+      $('sigGlacePrice').textContent = activeItem ? formatRupiah(activeItem.harga) : '';
+    }
+    if ($('sigGlaceRating')) {
+      $('sigGlaceRating').innerHTML = '&#9733; ' + Number((activeItem && activeItem.rating) || 4.9).toFixed(1);
     }
     if (orderBtn) {
       orderBtn.setAttribute('data-sig-id', activeItem ? activeItem.id : '');
+      orderBtn.textContent = tr('sigOrderBtn');
+    }
+    syncSigThumbActiveState();
+  }
+
+  function syncSigThumbActiveState() {
+    var grid = $('popularGrid');
+    if (!grid) return;
+    var list = (state.popularMenus && state.popularMenus.length) ? state.popularMenus : (state.catalogMenus || []);
+    var safeIdx = list.length ? ((state.sigVideoIdx || 0) % list.length + list.length) % list.length : 0;
+    var btns = grid.querySelectorAll('.sig-thumb-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var idx = parseInt(btns[i].getAttribute('data-sig-thumb'), 10);
+      btns[i].classList.toggle('active', idx === safeIdx);
+      btns[i].setAttribute('aria-selected', idx === safeIdx ? 'true' : 'false');
     }
   }
 
   function renderPopularMenus() {
     var grid = $('popularGrid');
-    if (!state.popularMenus.length) {
-      grid.innerHTML = '<div class="empty-state">Belum ada menu populer yang tersedia saat ini.</div>';
+    var list = (state.popularMenus && state.popularMenus.length) ? state.popularMenus : (state.catalogMenus || []);
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty-state">' + (state.lang === 'en' ? 'No signature items available yet.' : 'Belum ada menu populer yang tersedia saat ini.') + '</div>';
       renderSignatureVideoSlot();
       return;
     }
-    var visibleCount = Math.min(3, state.popularMenus.length);
+    var visibleCount = Math.min(4, list.length);
     var html = '';
     for (var i = 0; i < visibleCount; i++) {
-      var idx = (state.popularOffset + i) % state.popularMenus.length;
-      html += renderEditorialSignatureCard(state.popularMenus[idx], idx);
+      var idx = (state.popularOffset + i) % list.length;
+      var item = list[idx];
+      var thumbImg = isValidMediaSource(item.urlGambar) ? item.urlGambar : ((state.settings && state.settings.FOTO_HERO) || CLIENT_CFG.assets.heroPhoto);
+      html += '<button type="button" class="sig-thumb-btn" data-sig-thumb="' + idx + '" data-menu-id="' + escapeHtml(item.id) + '" role="tab">' +
+        '<img src="' + escapeHtml(thumbImg) + '" alt="' + escapeHtml(item.nama) + '" loading="lazy" referrerpolicy="no-referrer">' +
+        '<span class="sig-thumb-label">' + escapeHtml(item.nama) + '</span>' +
+        '</button>';
     }
     grid.innerHTML = html;
     renderSignatureVideoSlot();
@@ -8607,8 +9490,14 @@
       });
     }
     renderCart();
+    var cartBadgeEl = $('cartCountBadge');
+    if (cartBadgeEl) {
+      cartBadgeEl.classList.remove('cart-bump');
+      void cartBadgeEl.offsetWidth;
+      cartBadgeEl.classList.add('cart-bump');
+    }
     var labelMsg = variantLabel ? (menu.nama + ' (' + variantLabel + ')') : menu.nama;
-    showToast(labelMsg + ' ditambahkan ke keranjang.', 'success');
+    showToast(labelMsg + (state.lang === 'en' ? ' added to cart.' : ' ditambahkan ke keranjang.'), 'success');
   }
 
   function updateCartQty(cartKey, delta) {
@@ -8692,17 +9581,19 @@
     $('detailNama').textContent = menu.nama;
     $('detailBasePrice').textContent = formatRupiah(menu.harga);
     var parsedInfo = splitMenuDescAndComp(menu.komposisi);
-    $('detailKomposisi').textContent = parsedInfo.desc;
+    $('detailKomposisi').textContent = trDynamicText(parsedInfo.desc);
     if ($('detailCompPanel') && $('detailCompText')) {
       if (parsedInfo.comp) {
-        $('detailCompText').textContent = parsedInfo.comp;
+        $('detailCompText').textContent = trDynamicText(parsedInfo.comp);
         $('detailCompPanel').classList.remove('hidden');
-        $('detailCompPanel').removeAttribute('open');
+        $('detailCompPanel').setAttribute('open', 'open');
       } else {
         $('detailCompPanel').classList.add('hidden');
       }
     }
     if ($('detailCustomNote')) $('detailCustomNote').value = '';
+    if ($('detailNoteDot')) $('detailNoteDot').classList.add('hidden');
+    switchDetailSubtab('craft');
 
     renderInteractiveDetailStars(menu.id, Math.max(1, Math.min(5, Math.round(Number(menu.rating) || 5))));
     updateMenuDetailFavBtn(menu.id);
@@ -8752,6 +9643,20 @@
       }, function () {
         // Tetap tampilkan rating lokal jika backend belum v5
       });
+    }
+  }
+
+  function switchDetailSubtab(tabName) {
+    var activeTab = tabName === 'info' ? 'info' : 'craft';
+    var paneCraft = $('detailPaneCraft');
+    var paneInfo = $('detailPaneInfo');
+    if (paneCraft) paneCraft.classList.toggle('hidden', activeTab !== 'craft');
+    if (paneInfo) paneInfo.classList.toggle('hidden', activeTab !== 'info');
+    var btns = document.querySelectorAll('#detailSubtabs .detail-subtab-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var isAct = btns[i].getAttribute('data-detail-tab') === activeTab;
+      btns[i].classList.toggle('active', isAct);
+      btns[i].setAttribute('aria-selected', isAct ? 'true' : 'false');
     }
   }
 
@@ -9836,14 +10741,14 @@
         '<td><strong>' + escapeHtml(o.id) + '</strong><span class="cell-sub">' + escapeHtml(o.tanggal) + '</span></td>' +
         '<td><strong>' + escapeHtml(o.namaPelanggan) + '</strong><span class="cell-sub">' + escapeHtml(o.noHp) + '</span>' + serviceBadgeHtml + '</td>' +
         '<td>' + escapeHtml(o.ringkasanItem) + (o.catatan ? '<span class="cell-sub">Catatan: ' + escapeHtml(o.catatan) + '</span>' : '') + '</td>' +
-        '<td><strong>' + formatRupiah(o.totalHarga) + '</strong><span class="cell-sub">' + escapeHtml(o.metodeBayar) + ' &bull; ' + escapeHtml(payLabel) + '</span></td>' +
-        '<td><span class="status-pill status-' + escapeHtml(o.statusPesanan) + '">' + escapeHtml(o.statusPesanan) + '</span></td>' +
+        '<td><strong>' + formatRupiah(o.totalHarga) + '</strong><span class="cell-sub">' + escapeHtml(trDynamicText(o.metodeBayar)) + ' &bull; ' + escapeHtml(trDynamicText(payLabel)) + '</span></td>' +
+        '<td><span class="status-pill status-' + escapeHtml(o.statusPesanan) + '">' + escapeHtml(trDynamicText(o.statusPesanan)) + '</span></td>' +
         '<td>' +
         '<div class="table-actions">' +
-        (canQuickAccept ? '<button type="button" class="btn btn-gold btn-sm" data-action="accept-and-brew" data-id="' + escapeHtml(o.id) + '">Terima &amp; Racik</button>' : '') +
-        '<button type="button" class="btn btn-outline btn-sm" data-action="show-order-qris" data-id="' + escapeHtml(o.id) + '">Kode QRIS</button>' +
+        (canQuickAccept ? '<button type="button" class="btn btn-gold btn-sm" data-action="accept-and-brew" data-id="' + escapeHtml(o.id) + '">' + (state.lang === 'en' ? 'Accept &amp; Brew' : 'Terima &amp; Racik') + '</button>' : '') +
+        '<button type="button" class="btn btn-outline btn-sm" data-action="show-order-qris" data-id="' + escapeHtml(o.id) + '">' + (state.lang === 'en' ? 'QRIS Code' : 'Kode QRIS') + '</button>' +
         '<select class="form-select" style="width:auto; padding:6px 8px; font-size:0.78rem;" data-action="change-order-status" data-id="' + escapeHtml(o.id) + '">' + selectOptions + '</select>' +
-        '<button type="button" class="btn btn-outline btn-sm" data-action="view-receipt" data-id="' + escapeHtml(o.id) + '">Struk</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-action="view-receipt" data-id="' + escapeHtml(o.id) + '">' + (state.lang === 'en' ? 'Receipt' : 'Struk') + '</button>' +
         '</div>' +
         '</td>' +
         '</tr>';
@@ -9880,13 +10785,13 @@
 
       html += '<tr>' +
         '<td><div class="admin-menu-cell">' + thumbHtml + '<div><strong>' + escapeHtml(m.nama) + '</strong><span class="cell-sub">' + escapeHtml(m.id) + (isBroken ? ' &bull; <span style="color:#F4938A;">Foto terpotong (unggah ulang)</span>' : '') + '</span></div></div></td>' +
-        '<td><strong>' + escapeHtml(m.kategori) + '</strong><span class="cell-sub">' + escapeHtml(m.komposisi) + '</span></td>' +
+        '<td><strong>' + escapeHtml(m.kategori) + '</strong><span class="cell-sub">' + escapeHtml(trDynamicText(m.komposisi)) + '</span></td>' +
         '<td><strong>' + formatRupiah(m.harga) + '</strong><span class="cell-sub">Rating ' + Number(m.rating).toFixed(1) + '</span></td>' +
-        '<td><button type="button" class="status-pill status-' + escapeHtml(m.status) + '" style="border:0; cursor:pointer;" data-action="toggle-menu-status" data-id="' + escapeHtml(m.id) + '" data-next="' + nextAvail + '" title="Klik untuk ubah cepat Tersedia/Habis">' + escapeHtml(m.status) + ' &#8644;</button>' +
-        (m.populer === 'Ya' ? '<span class="cell-sub text-gold">Menu Populer</span>' : '') + '</td>' +
+        '<td><button type="button" class="status-pill status-' + escapeHtml(m.status) + '" style="border:0; cursor:pointer;" data-action="toggle-menu-status" data-id="' + escapeHtml(m.id) + '" data-next="' + nextAvail + '" title="Klik untuk ubah cepat Tersedia/Habis">' + escapeHtml(trDynamicText(m.status)) + ' &#8644;</button>' +
+        (m.populer === 'Ya' ? '<span class="cell-sub text-gold">' + (state.lang === 'en' ? 'Popular Item' : 'Menu Populer') + '</span>' : '') + '</td>' +
         '<td><div class="table-actions">' +
         '<button type="button" class="btn btn-outline btn-sm" data-action="edit-menu" data-id="' + escapeHtml(m.id) + '">Edit</button>' +
-        '<button type="button" class="btn btn-danger-soft btn-sm" data-action="delete-menu" data-id="' + escapeHtml(m.id) + '">Hapus</button>' +
+        '<button type="button" class="btn btn-danger-soft btn-sm" data-action="delete-menu" data-id="' + escapeHtml(m.id) + '">' + (state.lang === 'en' ? 'Delete' : 'Hapus') + '</button>' +
         '</div></td>' +
         '</tr>';
     }
@@ -12189,6 +13094,35 @@
       });
     }
 
+    if ($('detailSubtabs')) {
+      $('detailSubtabs').addEventListener('click', function (e) {
+        var tabBtn = e.target.closest('[data-detail-tab]');
+        if (!tabBtn) return;
+        switchDetailSubtab(tabBtn.getAttribute('data-detail-tab'));
+      });
+    }
+
+    if ($('detailCustomNote')) {
+      $('detailCustomNote').addEventListener('input', function () {
+        if ($('detailNoteDot')) {
+          $('detailNoteDot').classList.toggle('hidden', !String(this.value || '').trim());
+        }
+      });
+    }
+
+    if ($('popularGrid')) {
+      $('popularGrid').addEventListener('click', function (e) {
+        var thumbBtn = e.target.closest('[data-sig-thumb]');
+        if (!thumbBtn) return;
+        e.stopPropagation();
+        var nextIdx = parseInt(thumbBtn.getAttribute('data-sig-thumb'), 10);
+        if (!isNaN(nextIdx)) {
+          state.sigVideoIdx = nextIdx;
+          renderSignatureVideoSlot();
+        }
+      }, true);
+    }
+
     $('btnConfirmCancel').addEventListener('click', closeConfirm);
     $('btnConfirmOk').addEventListener('click', function () {
       var cb = pendingConfirmCallback;
@@ -12230,6 +13164,23 @@
     renderCart();
     window.addEventListener('load', function () { loadInitialStorefront(false); });
     if (state.activeOrder) startOrderStatusPolling();
+
+    // Smooth Scroll-Reveal untuk gerakan interaktif & tidak kaku
+    if ('IntersectionObserver' in window) {
+      var revTargets = document.querySelectorAll('#popularSection, #menuSection, #aboutSection, #ambienceSection, #reviewsSection, .cta-banner-card');
+      var revObserver = new IntersectionObserver(function (entries) {
+        for (var r = 0; r < entries.length; r++) {
+          if (entries[r].isIntersecting) {
+            entries[r].target.classList.add('is-revealed');
+            revObserver.unobserve(entries[r].target);
+          }
+        }
+      }, { threshold: 0.08 });
+      for (var rv = 0; rv < revTargets.length; rv++) {
+        revTargets[rv].classList.add('reveal-ready');
+        revObserver.observe(revTargets[rv]);
+      }
+    }
   });
 })();
 </script>

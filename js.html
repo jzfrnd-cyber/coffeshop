@@ -217,9 +217,15 @@
       sigKicker: 'SIGNATURE VIDEO SPOTLIGHT',
       sigTitle: 'Racikan Andalan Barista',
       sigViewAll: 'Lihat Papan Menu',
-      sigOrderBtn: 'Racik Menu Ini',
-      sigPause: 'Jeda Video',
-      sigPlay: 'Putar Reel',
+      sigOrderBtn: 'Racik & Pesan',
+      sigPause: 'Jeda Motion',
+      sigPlay: 'Putar Motion',
+      pauseMotionBtn: 'Jeda Motion',
+      playMotionBtn: 'Putar Motion',
+      sigTagline: 'Slow Brewed, Served Fresh',
+      sigCraftDesc: 'Bahan pilihan diseduh presisi setiap hari. Pilih menu andalan di bawah untuk melihat detail racikan.',
+      detailTabCraft: 'Racik Pesanan',
+      detailTabInfo: 'Info, Rating & Request',
       catKicker: 'PAPAN MENU LENGKAP',
       catTitle: 'Pilih Racikan Favorit Anda',
       addCart: '+ Keranjang',
@@ -266,9 +272,15 @@
       sigKicker: 'SIGNATURE VIDEO SPOTLIGHT',
       sigTitle: 'Barista Signature Creations',
       sigViewAll: 'View Full Menu',
-      sigOrderBtn: 'Customize This',
-      sigPause: 'Pause Reel',
-      sigPlay: 'Play Reel',
+      sigOrderBtn: 'Order & Customize',
+      sigPause: 'Pause Motion',
+      sigPlay: 'Play Motion',
+      pauseMotionBtn: 'Pause Motion',
+      playMotionBtn: 'Play Motion',
+      sigTagline: 'Slow Brewed, Served Fresh',
+      sigCraftDesc: 'Small-batch ingredients brewed with precision daily. Select a signature drink below to explore.',
+      detailTabCraft: 'Customize Drink',
+      detailTabInfo: 'Info, Rating & Request',
       catKicker: 'COMPLETE MENU BOARD',
       catTitle: 'Choose Your Favorite Craft',
       addCart: '+ Add to Cart',
@@ -304,13 +316,84 @@
     }
   };
 
+  var EN_PHRASE_MAP = [
+    ['Kopi hitam rasa ringan & clean', 'Light, clean and balanced black coffee'],
+    ['Kopi hitam dengan rasa ringan dan clean', 'Light, clean and balanced black coffee'],
+    ['Kopi pekat dengan aroma kuat dan crema', 'Bold espresso with rich aroma and thick crema'],
+    ['Kopi hitam dengan karakter espresso lebih terjaga', 'Rich black coffee preserving bold espresso character'],
+    ['Kopi espresso dengan susu creamy & lembut', 'Smooth espresso blended with creamy steamed milk'],
+    ['Kopi espresso dengan susu creamy dan lembut', 'Smooth espresso blended with creamy steamed milk'],
+    ['Perpaduan susu steamed & foam tebal', 'Velvety espresso topped with steamed milk and thick foam'],
+    ['Kopi dengan perpaduan susu steamed dan foam tebal', 'Velvety espresso topped with steamed milk and thick foam'],
+    ['Perpaduan kopi, cokelat & susu creamy', 'Rich espresso paired with dark chocolate and creamy milk'],
+    ['Kopi, cokelat, dan susu creamy', 'Rich espresso paired with dark chocolate and creamy milk'],
+    ['Latte dingin aroma vanilla lembut', 'Chilled espresso latte with smooth sweet vanilla aroma'],
+    ['Latte dingin dengan aroma vanilla yang lembut dan manis', 'Chilled espresso latte with smooth sweet vanilla aroma'],
+    ['Kopi susu aroma caramel manis & creamy', 'Creamy iced milk coffee swirled with sweet caramel'],
+    ['Kopi susu dengan aroma caramel yang manis dan creamy', 'Creamy iced milk coffee swirled with sweet caramel'],
+    ['Kopi susu manis khas brown sugar', 'Iced milk coffee sweetened with aromatic brown sugar'],
+    ['Kopi susu manis gula aren Nusantara', 'Signature iced latte with authentic Indonesian palm sugar'],
+    ['Kopi susu dengan rasa manis gula aren Indonesia', 'Signature iced latte with authentic Indonesian palm sugar'],
+    ['Cokelat susu dengan rasa cokelat klasik', 'Classic creamy milk chocolate crafted for all ages'],
+    ['Cokelat dengan rasa lebih pekat dan sedikit pahit', 'Deep dark chocolate with a rich bittersweet finish'],
+    ['Matcha creamy berpadu susu segar', 'Ceremonial green tea matcha whisked with creamy milk'],
+    ['Matcha dengan perpaduan susu yang creamy', 'Ceremonial green tea matcha whisked with creamy milk'],
+    ['Minuman creamy dengan aroma dan rasa taro', 'Smooth creamy milk infused with aromatic sweet taro'],
+    ['Teh dengan rasa lemon segar', 'Refreshing black tea infused with zesty fresh lemon'],
+    ['Teh dengan aroma dan rasa leci', 'Chilled black tea with sweet lychee aroma and fruit'],
+    ['Teh dengan rasa buah peach yang manis', 'Fragrant iced tea infused with sweet ripe peach'],
+    ['Minuman soda dengan rasa lemon segar', 'Sparkling soda refresher with bright zesty lemon'],
+    ['Minuman soda dengan leci, mint, dan lime', 'Sparkling lychee mojito with fresh mint and lime'],
+    ['Kentang goreng renyah dengan bumbu', 'Crispy golden french fries with savory seasoning'],
+    ['Nugget ayam goreng dengan saus', 'Crispy golden chicken nuggets served with dipping sauce'],
+    ['Pastry berlapis dengan tekstur renyah dan buttery', 'Flaky, golden-baked butter croissant'],
+    ['Burger dengan daging sapi dan saus khas', 'Juicy beef patty burger with melted cheese and signature sauce'],
+    ['Setiap Hari', 'Open Daily'],
+    ['Sejak ', 'Since '],
+    ['Wi-Fi Cepat', 'Fast Wi-Fi'],
+    ['Stopkontak Tiap Meja', 'Power Outlets'],
+    ['Indoor AC & Outdoor', 'Indoor AC & Patio'],
+    ['Parkir Luas', 'Spacious Parking'],
+    ['Ruang Meeting', 'Meeting Room'],
+    ['Susu', 'Milk'],
+    ['Air', 'Water'],
+    ['Gula Aren', 'Palm Sugar'],
+    ['Gula', 'Sugar'],
+    ['Es', 'Ice'],
+    ['Kentang', 'Potato'],
+    ['Saus', 'Sauce'],
+    ['Tersedia', 'Available'],
+    ['Habis', 'Sold Out'],
+    ['Menu Populer', 'Popular Item'],
+    ['Menunggu', 'Pending'],
+    ['Diproses', 'Brewing'],
+    ['Siap', 'Ready'],
+    ['Selesai', 'Completed'],
+    ['Batal', 'Cancelled'],
+    ['Lunas', 'Paid'],
+    ['Tunai', 'Cash']
+  ];
+
+  function trDynamicText(rawText) {
+    var txt = String(rawText || '');
+    if (state.lang !== 'en' || !txt) return txt;
+    var out = txt;
+    for (var i = 0; i < EN_PHRASE_MAP.length; i++) {
+      var pair = EN_PHRASE_MAP[i];
+      if (out.indexOf(pair[0]) !== -1) {
+        out = out.split(pair[0]).join(pair[1]);
+      }
+    }
+    return out;
+  }
+
   function splitMenuDescAndComp(rawText) {
     var txt = String(rawText || '').trim();
     var m = txt.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
     if (m && m[1] && m[2]) {
       return { desc: m[1].trim(), comp: m[2].trim() };
     }
-    return { desc: txt || 'Racikan spesial dari bahan berkualitas tinggi.', comp: '' };
+    return { desc: txt || (state.lang === 'en' ? 'Signature craft made from premium ingredients.' : 'Racikan spesial dari bahan berkualitas tinggi.'), comp: '' };
   }
 
   function tr(key, vars) {
@@ -375,6 +458,144 @@
     var aboutBrand = (state.settings && state.settings.NAMA_TOKO) || 'Roast & Brew Coffee';
     if ($('aboutBrandHeading')) {
       $('aboutBrandHeading').textContent = isEn ? ('About ' + aboutBrand) : ((state.settings && state.settings.PHILOSOPHY_TITLE) || ('Tentang ' + aboutBrand));
+    }
+
+    // Hero tagline, Philosophy, Profile, CTA, Parchment Pillars, Assurances & Footer
+    if ($('heroTagline')) {
+      $('heroTagline').textContent = isEn
+        ? 'Coffee is more than a drink — it is a craft. Enjoy every freshly roasted cup from selected beans to your table.'
+        : ((state.settings && state.settings.TAGLINE) || 'Kopi bukan sekadar minuman, melainkan seni. Kami mengundang Anda menikmati perjalanan rasa dari biji pilihan hingga cangkir sempurna.');
+    }
+    var heroBadges = document.querySelectorAll('#heroSection .floating-badge');
+    if (heroBadges.length >= 2) {
+      var b1s = heroBadges[0].querySelector('strong');
+      var b1p = heroBadges[0].querySelector('span');
+      var b2s = heroBadges[1].querySelector('strong');
+      var b2p = heroBadges[1].querySelector('span');
+      if (b1s) b1s.textContent = isEn ? 'Dine-In & Delivery' : 'Dine-In & Delivery';
+      if (b1p) b1p.textContent = isEn ? 'Instant Checkout' : 'Checkout Instan';
+      if (b2s) b2s.textContent = isEn ? '100% Selected Beans' : '100% Biji Pilihan';
+      if (b2p) b2p.textContent = isEn ? 'Fresh Roast Daily' : 'Fresh Roast Daily';
+    }
+    var pillars = document.querySelectorAll('#servicesSection .parchment-item');
+    var pillarData = isEn
+      ? [
+          ['Selected Coffee Beans', '100% ethical single origin & house blends from top farmers'],
+          ['Freshly Roasted Daily', 'Small-batch daily roasting for peak aroma and golden crema'],
+          ['Experienced Baristas', 'Brewed with care and precision temperature ratios'],
+          ['Crafted With Heart', 'Because you deserve the finest experience in every sip']
+        ]
+      : [
+          ['Biji Kopi Pilihan', '100% single origin & house blend etis dari petani terbaik'],
+          ['Sangrai Segar Harian', 'Di-roast harian untuk aroma dan crema yang maksimal'],
+          ['Barista Berpengalaman', 'Diseduh penuh ketelitian dengan rasio suhu presisi'],
+          ['Diracik Sepenuh Hati', 'Karena setiap tegukan terbaik layak Anda nikmati']
+        ];
+    for (var pi = 0; pi < pillars.length && pi < pillarData.length; pi++) {
+      var ph3 = pillars[pi].querySelector('h3');
+      var pp = pillars[pi].querySelector('p');
+      if (ph3) ph3.textContent = pillarData[pi][0];
+      if (pp) pp.textContent = pillarData[pi][1];
+    }
+    if ($('aboutDescText')) {
+      $('aboutDescText').textContent = isEn
+        ? 'We believe a great cup of coffee brings people together. From quiet mornings to warm conversations, every brew from our selected beans is crafted for your best moments.'
+        : ((state.settings && state.settings.PHILOSOPHY_DESC) || 'Kami percaya secangkir kopi mempertemukan banyak cerita. Baik saat pagi yang tenang maupun berbincang hangat bersama sahabat, setiap seduhan dari biji pilihan kami hadir untuk menemani momen terbaik Anda.');
+    }
+    if ($('aboutProfilKisah')) {
+      $('aboutProfilKisah').textContent = isEn
+        ? 'Founded in 2016 as a small-batch roastery focused on red-cherry Nusantara Arabica beans and warm modern hospitality.'
+        : ((state.settings && state.settings.PROFIL_KISAH) || 'Berdiri sejak 2016 sebagai rumah sangrai kecil dengan fokus pada biji Arabika Nusantara petik merah dan pelayanan hangat bergaya modern.');
+    }
+    if ($('aboutProfilTahun')) {
+      var rawYr = (state.settings && state.settings.TAHUN_BERDIRI) ? ('Sejak ' + state.settings.TAHUN_BERDIRI) : 'Sejak 2016';
+      $('aboutProfilTahun').textContent = trDynamicText(rawYr);
+    }
+    if ($('aboutProfilJam')) {
+      var rawJam = (state.settings && state.settings.JAM_OPERASIONAL) || 'Setiap Hari, 08:00 - 22:00 WIB';
+      $('aboutProfilJam').textContent = trDynamicText(rawJam);
+    }
+    if ($('aboutProfilFasilitas')) {
+      var chips = $('aboutProfilFasilitas').querySelectorAll('.facility-chip');
+      for (var fc = 0; fc < chips.length; fc++) {
+        var origChip = chips[fc].getAttribute('data-orig-chip') || chips[fc].textContent;
+        chips[fc].setAttribute('data-orig-chip', origChip);
+        chips[fc].textContent = isEn ? trDynamicText(origChip) : origChip;
+      }
+    }
+    var statBoxes = document.querySelectorAll('#aboutSection .stat-box');
+    var statLabels = isEn
+      ? [['EXPERIENCE', 'Years Brewing'], ['CURATED', 'Signature Items'], ['COMMUNITY', 'Happy Guests'], ['VERIFIED', 'Guest Rating']]
+      : [['PENGALAMAN', 'Tahun Meracik'], ['REKOMENDASI', 'Menu & Varietas'], ['KOMUNITAS', 'Pelanggan Puas'], ['ULASAN NYATA', 'Rating Pelanggan']];
+    for (var sb = 0; sb < statBoxes.length && sb < statLabels.length; sb++) {
+      var sm = statBoxes[sb].querySelector('.stat-mini-label');
+      var sp = statBoxes[sb].querySelector('span:last-child');
+      if (sm) sm.textContent = statLabels[sb][0];
+      if (sp) sp.textContent = statLabels[sb][1];
+    }
+    var aboutCtaSpan = document.querySelector('#aboutSection a[href="#menuSection"] span');
+    if (aboutCtaSpan) aboutCtaSpan.textContent = isEn ? 'Explore Our Craft' : 'Jelajahi Racikan Kami';
+    if ($('ctaKicker')) $('ctaKicker').textContent = isEn ? 'TODAY SPECIAL BREW \u2022 INSTANT RECEIPT' : ((state.settings && state.settings.CTA_KICKER) || 'RACIKAN SPESIAL HARI INI \u2022 QRIS & STRUK INSTAN');
+    if ($('ctaTitle')) $('ctaTitle').textContent = isEn ? 'Ready to Enjoy Your Perfect Cup Today?' : ((state.settings && state.settings.CTA_TITLE) || 'Siap Menikmati Kopi Sempurna Hari Ini?');
+    if ($('ctaDesc')) $('ctaDesc').textContent = isEn ? 'Pick your favorite coffee, tea, or warm pastry for Dine-In, Takeaway, or Delivery with instant online payment and live order tracking.' : ((state.settings && state.settings.CTA_DESC) || 'Pilih racikan kopi, teh, atau pendamping hangat untuk Dine-In, Takeaway, maupun Delivery dengan pembayaran QRIS real & pelacakan langsung.');
+    if ($('btnOpenSharePromoCta')) $('btnOpenSharePromoCta').textContent = isEn ? 'View Promo & QR' : 'Lihat Promo & QR';
+    var revKicker = document.querySelector('#reviewsSection .section-kicker');
+    var revTitle = document.querySelector('#reviewsSection .section-title');
+    if (revKicker) revKicker.textContent = isEn ? 'CUSTOMER REVIEWS' : 'ULASAN PELANGGAN';
+    if (revTitle) revTitle.textContent = isEn ? 'What Our Guests Say' : 'Kata Mereka Tentang Kami';
+
+    // 100% Admin Dashboard Translation (Header, KPI Cards, Tabs, Tables & Buttons)
+    var adminKicker = document.querySelector('#adminView .section-kicker');
+    var adminTitle = document.querySelector('#adminView .admin-topbar h2');
+    if (adminKicker) adminKicker.textContent = isEn ? 'CASHIER & OWNER PANEL' : 'PANEL KASIR & PEMILIK';
+    if (adminTitle) adminTitle.textContent = isEn ? 'Operational Dashboard' : 'Dashboard Operasional';
+    if ($('btnRefreshAdmin')) $('btnRefreshAdmin').textContent = isEn ? '\u21BB Refresh Data' : '\u21BB Refresh Data';
+    if ($('btnBackToStore')) $('btnBackToStore').textContent = isEn ? 'View Store' : 'Lihat Toko';
+    if ($('btnLogoutAdmin')) $('btnLogoutAdmin').textContent = isEn ? 'Sign Out' : 'Keluar Admin';
+    var kpiCards = document.querySelectorAll('#adminView .metric-card');
+    var kpiLabels = isEn
+      ? ['Today Revenue', 'Active Orders', 'Top Selling Item', 'Newsletter Subscribers']
+      : ['Omzet Hari Ini', 'Pesanan Aktif', 'Menu Terlaris', 'Pelanggan Newsletter'];
+    for (var kc = 0; kc < kpiCards.length && kc < kpiLabels.length; kc++) {
+      var kl = kpiCards[kc].querySelector('.metric-label');
+      if (kl) kl.textContent = kpiLabels[kc];
+    }
+    var tabLabelsMap = {
+      orders: isEn ? 'Order Queue' : 'Antrean Pesanan',
+      analytics: isEn ? 'Charts & Analytics' : 'Grafik & Analitik',
+      qris: isEn ? 'QRIS & Payments' : 'QRIS & Pembayaran',
+      menus: isEn ? 'Manage Menu' : 'Kelola Menu',
+      promos: isEn ? 'Links & Promos' : 'Link & Promo',
+      reports: isEn ? 'Reports & Export' : 'Laporan & Export',
+      engagement: isEn ? 'Reviews & Settings' : 'Ulasan & Pengaturan'
+    };
+    var tabBtns = document.querySelectorAll('#adminTabs .tab-btn');
+    for (var tb = 0; tb < tabBtns.length; tb++) {
+      var tKey = tabBtns[tb].getAttribute('data-tab');
+      if (tKey && tabLabelsMap[tKey]) {
+        var badgeEl = tabBtns[tb].querySelector('.tab-badge');
+        var badgeHtml = badgeEl ? (' ' + badgeEl.outerHTML) : '';
+        tabBtns[tb].innerHTML = escapeHtml(tabLabelsMap[tKey]) + badgeHtml;
+      }
+    }
+    if ($('btnSyncRecommendedMenus')) $('btnSyncRecommendedMenus').textContent = isEn ? 'Apply 20 Recommended Menus' : 'Terapkan 20 Menu Rekomendasi';
+    if ($('btnAddMenuModal')) $('btnAddMenuModal').textContent = isEn ? '+ Add New Menu' : '+ Tambah Menu Baru';
+    if ($('adminMenuSearch')) $('adminMenuSearch').placeholder = isEn ? 'Search menu name/code...' : 'Cari nama/kode menu...';
+    if ($('adminOrderSearch')) $('adminOrderSearch').placeholder = isEn ? 'Search order ID or customer...' : 'Cari ID order atau nama pelanggan...';
+    if ($('btnRefreshOrdersLive')) $('btnRefreshOrdersLive').textContent = isEn ? '\u21BB Refresh Orders' : '\u21BB Refresh Pesanan';
+    var menuThs = document.querySelectorAll('#tabMenus thead th');
+    var menuThText = isEn
+      ? ['Photo & Item', 'Category & Ingredients', 'Price (' + state.currency + ')', 'Quick Status', 'Actions & Tools']
+      : ['Foto & Menu', 'Kategori & Komposisi', 'Harga (' + state.currency + ')', 'Status Cepat', 'Aksi & Tools'];
+    for (var mth = 0; mth < menuThs.length && mth < menuThText.length; mth++) {
+      menuThs[mth].textContent = menuThText[mth];
+    }
+    var orderThs = document.querySelectorAll('#tabOrders thead th');
+    var orderThText = isEn
+      ? ['ID & Time', 'Customer & Service', 'Order Items', 'Total & Payment', 'Status', 'Actions']
+      : ['ID & Waktu', 'Pelanggan & Layanan', 'Rincian Item', 'Total & Bayar', 'Status', 'Aksi'];
+    for (var oth = 0; oth < orderThs.length && oth < orderThText.length; oth++) {
+      orderThs[oth].textContent = orderThText[oth];
     }
 
     var allPill = document.querySelector('#categoryPills [data-category="Semua"] span');
@@ -805,6 +1026,9 @@
     renderVideoReelSection();
     renderSignatureVideoSlot();
     updateSosmedCaptionBox();
+    if (state.lang === 'en') {
+      applyLocaleToUi();
+    }
   }
 
   function getCatIconSvg(iconName) {
@@ -1255,7 +1479,7 @@
       '<h3>' + escapeHtml(item.nama) + '</h3>' +
       '<span class="menu-card-price">' + formatRupiah(basePrice) + '</span>' +
       '</div>' +
-      '<p class="menu-card-desc">' + escapeHtml(splitMenuDescAndComp(item.komposisi).desc) + '</p>' +
+      '<p class="menu-card-desc">' + escapeHtml(trDynamicText(splitMenuDescAndComp(item.komposisi).desc)) + '</p>' +
       '<div class="menu-card-size-row">' +
       '<span class="menu-card-size-label">' + escapeHtml(sizeTitle) + '</span>' +
       '<div class="menu-card-sizes">' +
@@ -1296,62 +1520,86 @@
     } else {
       if (toggleBtn) {
         toggleBtn.classList.remove('hidden');
-        toggleBtn.textContent = state.sigVideoPlaying ? 'Jeda Video' : 'Putar Reel';
+        toggleBtn.textContent = state.sigVideoPlaying ? tr('sigPause') : tr('sigPlay');
       }
       var slideImg = (activeItem && isValidMediaSource(activeItem.urlGambar))
         ? activeItem.urlGambar
         : ((state.settings && state.settings.FOTO_HERO) || CLIENT_CFG.assets.heroPhoto);
       var slideTitle = activeItem ? activeItem.nama : ((state.settings && state.settings.NAMA_TOKO) || 'Signature Collection');
-      var cleanSub = activeItem ? splitMenuDescAndComp(activeItem.komposisi).desc : 'Racikan khas terbaik pilihan hari ini';
-      var slideSub = activeItem ? (cleanSub + ' \u2022 ' + formatRupiah(activeItem.harga)) : cleanSub;
+      var cleanSub = activeItem ? trDynamicText(splitMenuDescAndComp(activeItem.komposisi).desc) : (state.lang === 'en' ? 'Daily curated barista craft' : 'Racikan khas terbaik pilihan hari ini');
 
+      slot.classList.toggle('is-paused', !state.sigVideoPlaying);
       slot.innerHTML =
-        '<div class="sig-motion-frame' + (state.sigVideoPlaying ? '' : ' is-paused') + '">' +
         '<div class="sig-motion-progress"><div class="sig-motion-progress-bar"></div></div>' +
-        '<img src="' + escapeHtml(slideImg) + '" alt="' + escapeHtml(slideTitle) + '" referrerpolicy="no-referrer">' +
-        '<div class="sig-motion-overlay"></div>' +
-        '<div class="sig-motion-badge">&#9679; SIGNATURE SPOTLIGHT ' + (safeIdx + 1) + '/' + Math.max(1, list.length) + '</div>' +
-        '<div class="sig-motion-caption">' +
-        '<strong>' + escapeHtml(slideTitle) + '</strong>' +
-        '<span>' + escapeHtml(slideSub) + '</span>' +
-        '</div>' +
-        '</div>';
+        '<img src="' + escapeHtml(slideImg) + '" alt="' + escapeHtml(slideTitle) + '" referrerpolicy="no-referrer">';
 
       if (state.sigVideoPlaying && list.length > 1) {
         state.sigVideoTimer = setInterval(function () {
           state.sigVideoIdx = (state.sigVideoIdx || 0) + 1;
           renderSignatureVideoSlot();
-        }, 4800);
+          syncSigThumbActiveState();
+        }, 5200);
       }
     }
 
+    if ($('sigGlaceWatermark')) {
+      $('sigGlaceWatermark').textContent = activeItem ? String(activeItem.nama || 'SIGNATURE').toUpperCase() : 'SIGNATURE BREW';
+    }
+    if ($('sigGlaceCat')) {
+      $('sigGlaceCat').textContent = activeItem ? (activeItem.kategori + ' \u2022 ' + (safeIdx + 1) + '/' + Math.max(1, list.length)) : 'SIGNATURE BLEND';
+    }
     if ($('sigVideoItemName')) {
-      $('sigVideoItemName').textContent = activeItem
-        ? (activeItem.nama + ' \u2022 ' + activeItem.kategori)
-        : ((state.settings && state.settings.NAMA_TOKO) || 'Menu Pilihan');
+      $('sigVideoItemName').textContent = activeItem ? activeItem.nama : ((state.settings && state.settings.NAMA_TOKO) || 'Menu Pilihan');
     }
     if ($('sigVideoItemSub')) {
       $('sigVideoItemSub').textContent = activeItem
-        ? (formatRupiah(activeItem.harga) + ' \u2022 Ketuk untuk atur racikan sesuai selera')
-        : 'Video & sorotan racikan andalan toko kami';
+        ? trDynamicText(splitMenuDescAndComp(activeItem.komposisi).desc)
+        : (state.lang === 'en' ? 'Handcrafted signature selections brewed fresh daily.' : 'Video & sorotan racikan andalan toko kami');
+    }
+    if ($('sigGlacePrice')) {
+      $('sigGlacePrice').textContent = activeItem ? formatRupiah(activeItem.harga) : '';
+    }
+    if ($('sigGlaceRating')) {
+      $('sigGlaceRating').innerHTML = '&#9733; ' + Number((activeItem && activeItem.rating) || 4.9).toFixed(1);
     }
     if (orderBtn) {
       orderBtn.setAttribute('data-sig-id', activeItem ? activeItem.id : '');
+      orderBtn.textContent = tr('sigOrderBtn');
+    }
+    syncSigThumbActiveState();
+  }
+
+  function syncSigThumbActiveState() {
+    var grid = $('popularGrid');
+    if (!grid) return;
+    var list = (state.popularMenus && state.popularMenus.length) ? state.popularMenus : (state.catalogMenus || []);
+    var safeIdx = list.length ? ((state.sigVideoIdx || 0) % list.length + list.length) % list.length : 0;
+    var btns = grid.querySelectorAll('.sig-thumb-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var idx = parseInt(btns[i].getAttribute('data-sig-thumb'), 10);
+      btns[i].classList.toggle('active', idx === safeIdx);
+      btns[i].setAttribute('aria-selected', idx === safeIdx ? 'true' : 'false');
     }
   }
 
   function renderPopularMenus() {
     var grid = $('popularGrid');
-    if (!state.popularMenus.length) {
-      grid.innerHTML = '<div class="empty-state">Belum ada menu populer yang tersedia saat ini.</div>';
+    var list = (state.popularMenus && state.popularMenus.length) ? state.popularMenus : (state.catalogMenus || []);
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty-state">' + (state.lang === 'en' ? 'No signature items available yet.' : 'Belum ada menu populer yang tersedia saat ini.') + '</div>';
       renderSignatureVideoSlot();
       return;
     }
-    var visibleCount = Math.min(3, state.popularMenus.length);
+    var visibleCount = Math.min(4, list.length);
     var html = '';
     for (var i = 0; i < visibleCount; i++) {
-      var idx = (state.popularOffset + i) % state.popularMenus.length;
-      html += renderEditorialSignatureCard(state.popularMenus[idx], idx);
+      var idx = (state.popularOffset + i) % list.length;
+      var item = list[idx];
+      var thumbImg = isValidMediaSource(item.urlGambar) ? item.urlGambar : ((state.settings && state.settings.FOTO_HERO) || CLIENT_CFG.assets.heroPhoto);
+      html += '<button type="button" class="sig-thumb-btn" data-sig-thumb="' + idx + '" data-menu-id="' + escapeHtml(item.id) + '" role="tab">' +
+        '<img src="' + escapeHtml(thumbImg) + '" alt="' + escapeHtml(item.nama) + '" loading="lazy" referrerpolicy="no-referrer">' +
+        '<span class="sig-thumb-label">' + escapeHtml(item.nama) + '</span>' +
+        '</button>';
     }
     grid.innerHTML = html;
     renderSignatureVideoSlot();
@@ -1844,8 +2092,14 @@
       });
     }
     renderCart();
+    var cartBadgeEl = $('cartCountBadge');
+    if (cartBadgeEl) {
+      cartBadgeEl.classList.remove('cart-bump');
+      void cartBadgeEl.offsetWidth;
+      cartBadgeEl.classList.add('cart-bump');
+    }
     var labelMsg = variantLabel ? (menu.nama + ' (' + variantLabel + ')') : menu.nama;
-    showToast(labelMsg + ' ditambahkan ke keranjang.', 'success');
+    showToast(labelMsg + (state.lang === 'en' ? ' added to cart.' : ' ditambahkan ke keranjang.'), 'success');
   }
 
   function updateCartQty(cartKey, delta) {
@@ -1929,17 +2183,19 @@
     $('detailNama').textContent = menu.nama;
     $('detailBasePrice').textContent = formatRupiah(menu.harga);
     var parsedInfo = splitMenuDescAndComp(menu.komposisi);
-    $('detailKomposisi').textContent = parsedInfo.desc;
+    $('detailKomposisi').textContent = trDynamicText(parsedInfo.desc);
     if ($('detailCompPanel') && $('detailCompText')) {
       if (parsedInfo.comp) {
-        $('detailCompText').textContent = parsedInfo.comp;
+        $('detailCompText').textContent = trDynamicText(parsedInfo.comp);
         $('detailCompPanel').classList.remove('hidden');
-        $('detailCompPanel').removeAttribute('open');
+        $('detailCompPanel').setAttribute('open', 'open');
       } else {
         $('detailCompPanel').classList.add('hidden');
       }
     }
     if ($('detailCustomNote')) $('detailCustomNote').value = '';
+    if ($('detailNoteDot')) $('detailNoteDot').classList.add('hidden');
+    switchDetailSubtab('craft');
 
     renderInteractiveDetailStars(menu.id, Math.max(1, Math.min(5, Math.round(Number(menu.rating) || 5))));
     updateMenuDetailFavBtn(menu.id);
@@ -1989,6 +2245,20 @@
       }, function () {
         // Tetap tampilkan rating lokal jika backend belum v5
       });
+    }
+  }
+
+  function switchDetailSubtab(tabName) {
+    var activeTab = tabName === 'info' ? 'info' : 'craft';
+    var paneCraft = $('detailPaneCraft');
+    var paneInfo = $('detailPaneInfo');
+    if (paneCraft) paneCraft.classList.toggle('hidden', activeTab !== 'craft');
+    if (paneInfo) paneInfo.classList.toggle('hidden', activeTab !== 'info');
+    var btns = document.querySelectorAll('#detailSubtabs .detail-subtab-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var isAct = btns[i].getAttribute('data-detail-tab') === activeTab;
+      btns[i].classList.toggle('active', isAct);
+      btns[i].setAttribute('aria-selected', isAct ? 'true' : 'false');
     }
   }
 
@@ -3073,14 +3343,14 @@
         '<td><strong>' + escapeHtml(o.id) + '</strong><span class="cell-sub">' + escapeHtml(o.tanggal) + '</span></td>' +
         '<td><strong>' + escapeHtml(o.namaPelanggan) + '</strong><span class="cell-sub">' + escapeHtml(o.noHp) + '</span>' + serviceBadgeHtml + '</td>' +
         '<td>' + escapeHtml(o.ringkasanItem) + (o.catatan ? '<span class="cell-sub">Catatan: ' + escapeHtml(o.catatan) + '</span>' : '') + '</td>' +
-        '<td><strong>' + formatRupiah(o.totalHarga) + '</strong><span class="cell-sub">' + escapeHtml(o.metodeBayar) + ' &bull; ' + escapeHtml(payLabel) + '</span></td>' +
-        '<td><span class="status-pill status-' + escapeHtml(o.statusPesanan) + '">' + escapeHtml(o.statusPesanan) + '</span></td>' +
+        '<td><strong>' + formatRupiah(o.totalHarga) + '</strong><span class="cell-sub">' + escapeHtml(trDynamicText(o.metodeBayar)) + ' &bull; ' + escapeHtml(trDynamicText(payLabel)) + '</span></td>' +
+        '<td><span class="status-pill status-' + escapeHtml(o.statusPesanan) + '">' + escapeHtml(trDynamicText(o.statusPesanan)) + '</span></td>' +
         '<td>' +
         '<div class="table-actions">' +
-        (canQuickAccept ? '<button type="button" class="btn btn-gold btn-sm" data-action="accept-and-brew" data-id="' + escapeHtml(o.id) + '">Terima &amp; Racik</button>' : '') +
-        '<button type="button" class="btn btn-outline btn-sm" data-action="show-order-qris" data-id="' + escapeHtml(o.id) + '">Kode QRIS</button>' +
+        (canQuickAccept ? '<button type="button" class="btn btn-gold btn-sm" data-action="accept-and-brew" data-id="' + escapeHtml(o.id) + '">' + (state.lang === 'en' ? 'Accept &amp; Brew' : 'Terima &amp; Racik') + '</button>' : '') +
+        '<button type="button" class="btn btn-outline btn-sm" data-action="show-order-qris" data-id="' + escapeHtml(o.id) + '">' + (state.lang === 'en' ? 'QRIS Code' : 'Kode QRIS') + '</button>' +
         '<select class="form-select" style="width:auto; padding:6px 8px; font-size:0.78rem;" data-action="change-order-status" data-id="' + escapeHtml(o.id) + '">' + selectOptions + '</select>' +
-        '<button type="button" class="btn btn-outline btn-sm" data-action="view-receipt" data-id="' + escapeHtml(o.id) + '">Struk</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-action="view-receipt" data-id="' + escapeHtml(o.id) + '">' + (state.lang === 'en' ? 'Receipt' : 'Struk') + '</button>' +
         '</div>' +
         '</td>' +
         '</tr>';
@@ -3117,13 +3387,13 @@
 
       html += '<tr>' +
         '<td><div class="admin-menu-cell">' + thumbHtml + '<div><strong>' + escapeHtml(m.nama) + '</strong><span class="cell-sub">' + escapeHtml(m.id) + (isBroken ? ' &bull; <span style="color:#F4938A;">Foto terpotong (unggah ulang)</span>' : '') + '</span></div></div></td>' +
-        '<td><strong>' + escapeHtml(m.kategori) + '</strong><span class="cell-sub">' + escapeHtml(m.komposisi) + '</span></td>' +
+        '<td><strong>' + escapeHtml(m.kategori) + '</strong><span class="cell-sub">' + escapeHtml(trDynamicText(m.komposisi)) + '</span></td>' +
         '<td><strong>' + formatRupiah(m.harga) + '</strong><span class="cell-sub">Rating ' + Number(m.rating).toFixed(1) + '</span></td>' +
-        '<td><button type="button" class="status-pill status-' + escapeHtml(m.status) + '" style="border:0; cursor:pointer;" data-action="toggle-menu-status" data-id="' + escapeHtml(m.id) + '" data-next="' + nextAvail + '" title="Klik untuk ubah cepat Tersedia/Habis">' + escapeHtml(m.status) + ' &#8644;</button>' +
-        (m.populer === 'Ya' ? '<span class="cell-sub text-gold">Menu Populer</span>' : '') + '</td>' +
+        '<td><button type="button" class="status-pill status-' + escapeHtml(m.status) + '" style="border:0; cursor:pointer;" data-action="toggle-menu-status" data-id="' + escapeHtml(m.id) + '" data-next="' + nextAvail + '" title="Klik untuk ubah cepat Tersedia/Habis">' + escapeHtml(trDynamicText(m.status)) + ' &#8644;</button>' +
+        (m.populer === 'Ya' ? '<span class="cell-sub text-gold">' + (state.lang === 'en' ? 'Popular Item' : 'Menu Populer') + '</span>' : '') + '</td>' +
         '<td><div class="table-actions">' +
         '<button type="button" class="btn btn-outline btn-sm" data-action="edit-menu" data-id="' + escapeHtml(m.id) + '">Edit</button>' +
-        '<button type="button" class="btn btn-danger-soft btn-sm" data-action="delete-menu" data-id="' + escapeHtml(m.id) + '">Hapus</button>' +
+        '<button type="button" class="btn btn-danger-soft btn-sm" data-action="delete-menu" data-id="' + escapeHtml(m.id) + '">' + (state.lang === 'en' ? 'Delete' : 'Hapus') + '</button>' +
         '</div></td>' +
         '</tr>';
     }
@@ -5426,6 +5696,35 @@
       });
     }
 
+    if ($('detailSubtabs')) {
+      $('detailSubtabs').addEventListener('click', function (e) {
+        var tabBtn = e.target.closest('[data-detail-tab]');
+        if (!tabBtn) return;
+        switchDetailSubtab(tabBtn.getAttribute('data-detail-tab'));
+      });
+    }
+
+    if ($('detailCustomNote')) {
+      $('detailCustomNote').addEventListener('input', function () {
+        if ($('detailNoteDot')) {
+          $('detailNoteDot').classList.toggle('hidden', !String(this.value || '').trim());
+        }
+      });
+    }
+
+    if ($('popularGrid')) {
+      $('popularGrid').addEventListener('click', function (e) {
+        var thumbBtn = e.target.closest('[data-sig-thumb]');
+        if (!thumbBtn) return;
+        e.stopPropagation();
+        var nextIdx = parseInt(thumbBtn.getAttribute('data-sig-thumb'), 10);
+        if (!isNaN(nextIdx)) {
+          state.sigVideoIdx = nextIdx;
+          renderSignatureVideoSlot();
+        }
+      }, true);
+    }
+
     $('btnConfirmCancel').addEventListener('click', closeConfirm);
     $('btnConfirmOk').addEventListener('click', function () {
       var cb = pendingConfirmCallback;
@@ -5467,6 +5766,23 @@
     renderCart();
     loadInitialStorefront(false);
     if (state.activeOrder) startOrderStatusPolling();
+
+    // Smooth Scroll-Reveal untuk gerakan interaktif & tidak kaku
+    if ('IntersectionObserver' in window) {
+      var revTargets = document.querySelectorAll('#popularSection, #menuSection, #aboutSection, #ambienceSection, #reviewsSection, .cta-banner-card');
+      var revObserver = new IntersectionObserver(function (entries) {
+        for (var r = 0; r < entries.length; r++) {
+          if (entries[r].isIntersecting) {
+            entries[r].target.classList.add('is-revealed');
+            revObserver.unobserve(entries[r].target);
+          }
+        }
+      }, { threshold: 0.08 });
+      for (var rv = 0; rv < revTargets.length; rv++) {
+        revTargets[rv].classList.add('reveal-ready');
+        revObserver.observe(revTargets[rv]);
+      }
+    }
   });
 })();
 </script>
