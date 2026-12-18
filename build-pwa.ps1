@@ -26,7 +26,7 @@ $pwaHeadInjection = @"
 "@
 
 $out = $idx.Replace('<meta name="mobile-web-app-capable" content="yes">', $pwaHeadInjection)
-$out = $out.Replace('href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">', 'href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=''all''">')
+$out = $out.Replace('href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Oswald:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">', 'href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Oswald:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media=''all''">')
 $out = $out.Replace("<?!= include('css'); ?>", $css)
 $out = $out.Replace("<?!= include('js'); ?>", $js)
 $oldBody = '<body data-initial-promo="<?!= (typeof INITIAL_PROMO !== ''undefined'' ? INITIAL_PROMO : '''') ?>" data-initial-ref="<?!= (typeof INITIAL_REF !== ''undefined'' ? INITIAL_REF : '''') ?>" data-initial-menu="<?!= (typeof INITIAL_MENU !== ''undefined'' ? INITIAL_MENU : '''') ?>">'

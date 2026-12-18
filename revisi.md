@@ -1,1 +1,3 @@
-<!-- Revisi Global Edition (ID/EN + USD + Online Pay), Tab Grafik & Analitik, Login User ID + PIN, Notif Produk Habis, Marking Delivery, Live Refresh 10 dtk, Backup Master & Katalog Jualan telah diterapkan dan disinkronkan ke prd.md -->
+# REVISI PROYEK: Roast & Brew Coffee (ZettBOT)
+
+> Tidak ada revisi tertunda. Seluruh paket revisi terbaru telah diterapkan, diverifikasi, dan disinkronkan ke `prd.md`.

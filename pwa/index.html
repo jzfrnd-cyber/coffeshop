@@ -22,7 +22,7 @@
   <title>Roast &amp; Brew Coffee — Artisan Coffee &amp; Online Order</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Oswald:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
   :root {
     --bg-main: #0E0A08;
@@ -82,9 +82,15 @@
     overflow: hidden;
   }
 
-  h1, h2, h3, h4, .brand-text {
+  h1, h2, .brand-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+
+  h3, h4 {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     font-weight: 700;
   }
 
@@ -114,13 +120,16 @@
   }
 
   .text-gold-foil {
-    background: linear-gradient(135deg, #F6DEC0 0%, #D6A87C 52%, #A97546 100%);
+    font-family: 'Dancing Script', Georgia, serif;
+    font-size: 1.18em;
+    background: linear-gradient(135deg, #F8E3C6 0%, #D6A87C 52%, #B5814F 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    font-style: italic;
-    font-weight: 600;
-    padding-right: 2px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    padding-right: 4px;
   }
 
   .muted-note {
@@ -1804,16 +1813,18 @@
 
   .section-kicker {
     display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
+    font-family: 'Oswald', 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--gold);
     margin-bottom: 6px;
   }
 
   .section-title {
-    font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.65rem, 2.7vw, 2.25rem);
     color: var(--text-ivory);
     line-height: 1.18;
     font-weight: 700;
@@ -4448,6 +4459,269 @@
     transition: width 0.4s ease;
   }
 
+  /* Crisp Rounded-Square Emblem Logo (No Tiny Nested Circles) */
+  .brand-crest-emblem {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #1A120E;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(214, 168, 124, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .brand-logo:hover .brand-crest-emblem {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 10px 22px rgba(214, 168, 124, 0.24), 0 0 0 1px var(--gold);
+  }
+
+  .brand-crest-emblem .brand-crest-svg {
+    width: 48px;
+    height: 48px;
+    display: block;
+  }
+
+  .brand-crest-emblem .brand-emblem-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
+  /* Atmospheric Background for Papan Menu Lengkap */
+  .menu-section-bg-wrap {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-section-bg-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .menu-section-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.26;
+    filter: saturate(0.95) contrast(1.05);
+  }
+
+  .menu-section-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 15%, rgba(201, 110, 66, 0.14), transparent 42%),
+      linear-gradient(180deg, rgba(14, 10, 8, 0.92) 0%, rgba(16, 11, 8, 0.82) 50%, rgba(14, 10, 8, 0.94) 100%);
+  }
+
+  /* Signature Reel Ken Burns Cinematic Motion & Gold Progress */
+  @keyframes sigKenBurns {
+    0% { transform: scale(1.0) translate3d(0, 0, 0); }
+    100% { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+  }
+
+  @keyframes sigCaptionIn {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes sigProgressFill {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+
+  .sig-motion-frame img {
+    animation: sigKenBurns 5.4s ease-out forwards;
+    will-change: transform;
+  }
+
+  .sig-motion-frame.is-paused img,
+  .sig-motion-frame.is-paused .sig-motion-progress-bar {
+    animation-play-state: paused !important;
+  }
+
+  .sig-motion-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.16);
+    z-index: 3;
+  }
+
+  .sig-motion-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--terracotta) 0%, var(--gold-bright) 100%);
+    animation: sigProgressFill 4.8s linear forwards;
+  }
+
+  .sig-motion-caption {
+    animation: sigCaptionIn 0.45s ease-out;
+  }
+
+  /* Consistent Studio Framing for 20 Menu Photos */
+  .menu-card-media img {
+    object-position: center 52%;
+    filter: contrast(1.03) saturate(1.03);
+  }
+
+  /* Coffee Shop Profile Card in About Section */
+  .about-profile-card {
+    margin: 18px 0 22px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, rgba(31, 23, 18, 0.92), rgba(18, 13, 10, 0.96));
+    border: 1px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .about-profile-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .about-since-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(214, 168, 124, 0.16);
+    border: 1px solid var(--border-strong);
+    color: var(--gold-bright);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .about-profile-story {
+    font-size: 0.86rem;
+    color: var(--text-ivory);
+    line-height: 1.55;
+  }
+
+  .about-profile-meta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    font-size: 0.8rem;
+    color: var(--text-sand);
+  }
+
+  .about-profile-meta strong {
+    color: var(--gold-bright);
+  }
+
+  .about-facilities-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .facility-chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-soft);
+    color: var(--text-sand);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  /* Interactive Star Rating & Separate Composition Panel in Detail Modal */
+  .detail-rate-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .detail-rate-hint {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .star-rate-btn {
+    border: 0;
+    background: transparent;
+    padding: 2px;
+    cursor: pointer;
+    color: rgba(214, 168, 124, 0.32);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.16s ease, color 0.16s ease;
+  }
+
+  .star-rate-btn.is-lit {
+    color: var(--terracotta-bright);
+  }
+
+  .star-rate-btn:hover {
+    transform: scale(1.22);
+    color: var(--gold-bright);
+  }
+
+  .star-rate-btn svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+  }
+
+  .detail-comp-panel {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(214, 168, 124, 0.24);
+  }
+
+  .detail-comp-panel summary {
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .detail-comp-panel summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .detail-comp-panel summary::before {
+    content: '+';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    font-size: 0.72rem;
+    line-height: 1;
+  }
+
+  .detail-comp-panel[open] summary::before {
+    content: '-';
+  }
+
+  .detail-comp-body {
+    margin-top: 6px;
+    font-size: 0.77rem;
+    color: var(--text-sand);
+    line-height: 1.48;
+  }
+
   /* Print Rules for Receipt */
   @media print {
     body * {
@@ -4512,17 +4786,28 @@
   <header class="navbar" id="topNavbar">
     <div class="container navbar-inner">
       <a href="#heroSection" class="brand-logo" data-action="go-storefront">
-        <span class="brand-crest brand-crest-exclusive brand-crest-medallion" aria-hidden="true">
-          <svg id="brandCrestSvgNav" class="brand-crest-svg hidden" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="32" r="29" stroke="var(--gold)" stroke-opacity="0.72" stroke-width="1.3"></circle>
-            <polygon points="32,5 56,18 56,46 32,59 8,46 8,18" stroke="var(--gold)" stroke-opacity="0.35" stroke-width="1" fill="rgba(214,168,124,0.06)"></polygon>
-            <path d="M24 14 C26 11, 29 11, 30 14 M34 13 C36 10, 39 10, 40 13" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.85"></path>
-            <path d="M20 45 C14 40, 14 29, 20 22 C20 30, 21 38, 20 45 Z" stroke="var(--gold)" stroke-opacity="0.5" stroke-width="1.1"></path>
-            <path d="M44 45 C50 40, 50 29, 44 22 C44 30, 43 38, 44 45 Z" stroke="var(--gold)" stroke-opacity="0.5" stroke-width="1.1"></path>
-            <text id="brandMonogramNav" x="32" y="37" text-anchor="middle" fill="#FAF3EA" font-family="Cormorant Garamond, Georgia, serif" font-size="20" font-weight="700" letter-spacing="1">RB</text>
-            <path d="M22 47 H42" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round"></path>
+        <span class="brand-crest brand-crest-emblem" aria-hidden="true">
+          <svg id="brandCrestSvgNav" class="brand-crest-svg" viewBox="0 0 64 64" fill="none">
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#emblemBgGrad)" stroke="url(#emblemGoldGrad)" stroke-width="2"></rect>
+            <defs>
+              <linearGradient id="emblemBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2B1D15"></stop>
+                <stop offset="100%" stop-color="#120B08"></stop>
+              </linearGradient>
+              <linearGradient id="emblemGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F7E1BA"></stop>
+                <stop offset="55%" stop-color="#D6A87C"></stop>
+                <stop offset="100%" stop-color="#B07A48"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M24 17 C24 13, 28 13, 28 10 M32 16 C32 12, 36 12, 36 9 M40 18 C40 14, 43 14, 43 11" stroke="url(#emblemGoldGrad)" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M16 24 H44 V37 C44 44.2 38.2 50 31 50 H29 C21.8 50 16 44.2 16 37 V24 Z" fill="url(#emblemGoldGrad)"></path>
+            <path d="M44 27 H48 C51.3 27 54 29.7 54 33 C54 36.3 51.3 39 48 39 H44" stroke="url(#emblemGoldGrad)" stroke-width="3" stroke-linecap="round"></path>
+            <ellipse cx="30" cy="36" rx="5" ry="6.5" fill="#18100C"></ellipse>
+            <path d="M30 30.5 C28.5 34, 31.5 38, 30 41.5" stroke="#E5BA90" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M14 53 H48" stroke="url(#emblemGoldGrad)" stroke-width="2.4" stroke-linecap="round"></path>
           </svg>
-          <img id="brandLogoNav" class="brand-emblem-img" src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg" alt="Logo Roast &amp; Brew Coffee">
+          <img id="brandLogoNav" class="brand-emblem-img hidden" src="" alt="Logo Roast &amp; Brew Coffee">
         </span>
         <span class="brand-stack">
           <span class="brand-text" id="brandTitleNav">Roast &amp; Brew</span>
@@ -4858,9 +5143,13 @@
       </div>
     </div>
 
-    <!-- FULL MENU BOARD CATALOG (2-COLUMN CAFE BOARD) -->
-    <section class="section-pad section-alt" id="menuSection">
-      <div class="container">
+    <!-- FULL MENU BOARD CATALOG WITH ATMOSPHERIC BACKGROUND -->
+    <section class="section-pad section-alt menu-section-bg-wrap" id="menuSection">
+      <div class="menu-section-bg-layer" aria-hidden="true">
+        <img id="menuBoardBgImg" class="menu-section-bg-img" src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg" alt="" loading="lazy">
+        <div class="menu-section-bg-overlay"></div>
+      </div>
+      <div class="container" style="position:relative; z-index:2;">
         <div class="menu-toolbar">
           <div>
             <span class="section-kicker" id="catalogKicker">PAPAN MENU LENGKAP</span>
@@ -4890,15 +5179,30 @@
       </div>
     </section>
 
-    <!-- OUR PHILOSOPHY SECTION (ORGANIC PEBBLE MASK + GOLD BOTANICAL ORNAMENT) -->
+    <!-- OUR PHILOSOPHY & COFFEE SHOP PROFILE SECTION -->
     <section class="section-pad" id="aboutSection">
       <div class="container about-grid">
         <div class="about-content">
-          <span class="section-kicker">OUR PHILOSOPHY</span>
+          <span class="section-kicker" id="philosophyKicker">OUR PHILOSOPHY</span>
           <h2 class="section-title" id="aboutBrandHeading">More Than Coffee, It's a Feeling.</h2>
-          <p class="about-text">
+          <p class="about-text" id="aboutDescText">
             Kami percaya secangkir kopi mempertemukan banyak cerita. Baik saat pagi yang tenang maupun berbincang hangat bersama sahabat, setiap seduhan dari biji pilihan kami hadir untuk menemani momen terbaik Anda.
           </p>
+
+          <!-- Coffee Shop Profile Card (Editable via Google Sheets PengaturanToko) -->
+          <div class="about-profile-card" id="aboutProfileCard">
+            <div class="about-profile-head">
+              <span class="section-kicker" style="margin-bottom:0;" data-i18n="profileKicker">PROFIL COFFEE SHOP</span>
+              <span class="about-since-pill" id="aboutProfilTahun">Sejak 2016</span>
+            </div>
+            <p class="about-profile-story" id="aboutProfilKisah">Berdiri sejak 2016 sebagai rumah sangrai kecil dengan fokus pada biji Arabika Nusantara petik merah dan pelayanan hangat bergaya modern.</p>
+            <div class="about-profile-meta">
+              <div><strong data-i18n="profileHoursLbl">Jam Buka:</strong> <span id="aboutProfilJam">Setiap Hari, 08:00 - 22:00 WIB</span></div>
+              <div><strong data-i18n="profileAddrLbl">Lokasi:</strong> <span id="aboutProfilAlamat">Jl. Senopati Artisan No. 88, Jakarta Selatan</span></div>
+            </div>
+            <div class="about-facilities-row" id="aboutProfilFasilitas"></div>
+            <a href="https://maps.google.com/?q=Senopati+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="aboutProfilMapsLink" data-i18n="openMapsBtn">Buka di Google Maps &rarr;</a>
+          </div>
 
           <div class="stats-grid-4">
             <div class="stat-box">
@@ -6202,16 +6506,23 @@
         </div>
 
         <div class="detail-stars-price-row">
-          <div class="stars-row stars-lg" id="detailStarsRow" aria-label="5 bintang"></div>
+          <div class="detail-rate-wrap">
+            <div class="stars-row stars-lg" id="detailStarsRow" aria-label="Beri rating 1 sampai 5 bintang"></div>
+            <span class="detail-rate-hint" id="detailRateHint" data-i18n="rateMenuHint">Ketuk bintang untuk beri rating</span>
+          </div>
           <strong class="detail-highlight-price" id="detailBasePrice">Rp 36.000</strong>
         </div>
 
         <div class="detail-flavor-box">
           <div class="detail-flavor-head">
-            <span class="section-kicker" style="margin-bottom:0;">KOMPOSISI &amp; KARAKTER RASA</span>
+            <span class="section-kicker" style="margin-bottom:0;" data-i18n="tasteProfileLbl">DESKRIPSI RASA</span>
             <span class="detail-cup-std" id="detailCupInfo">Standar Cup</span>
           </div>
           <p id="detailKomposisi" class="detail-desc-text"></p>
+          <details class="detail-comp-panel hidden" id="detailCompPanel">
+            <summary data-i18n="viewCompositionBtn">Lihat Komposisi &amp; Takaran Bahan</summary>
+            <p id="detailCompText" class="detail-comp-body"></p>
+          </details>
         </div>
 
         <div class="customizer-section" id="detailCustomizerBox">
@@ -6229,6 +6540,11 @@
             <span id="detailAddonLabel">Tambahan</span>
             <div class="option-grid-3" id="detailAddonGroup"></div>
           </div>
+
+          <label class="field-group">
+            <span data-i18n="customNoteLbl">Request / Catatan Khusus (Opsional)</span>
+            <input type="text" id="detailCustomNote" class="form-input" placeholder="Contoh: Es dipisah, ekstra hangat, tanpa sedotan..." maxlength="120">
+          </label>
         </div>
 
         <div class="detail-bottom-bar">
@@ -6659,6 +6975,16 @@
       navAbout: 'Tentang',
       navReviews: 'Ulasan',
       quickOrder: 'Pesan Sekarang',
+      heroExplore: 'Jelajahi Menu',
+      heroStory: 'Kisah Kami',
+      sigKicker: 'SIGNATURE VIDEO SPOTLIGHT',
+      sigTitle: 'Racikan Andalan Barista',
+      sigViewAll: 'Lihat Papan Menu',
+      sigOrderBtn: 'Racik Menu Ini',
+      sigPause: 'Jeda Video',
+      sigPlay: 'Putar Reel',
+      catKicker: 'PAPAN MENU LENGKAP',
+      catTitle: 'Pilih Racikan Favorit Anda',
       addCart: '+ Keranjang',
       soldOut: 'Stok Habis',
       soldOutBadge: 'HABIS',
@@ -6669,6 +6995,20 @@
       favMenu: 'Favorit',
       sizeLbl: 'Size',
       porsiLbl: 'Porsi',
+      profileKicker: 'PROFIL COFFEE SHOP',
+      profileHoursLbl: 'Jam Buka:',
+      profileAddrLbl: 'Lokasi:',
+      openMapsBtn: 'Buka di Google Maps \u2192',
+      tasteProfileLbl: 'DESKRIPSI RASA',
+      viewCompositionBtn: 'Lihat Komposisi & Takaran Bahan',
+      customNoteLbl: 'Request / Catatan Khusus (Opsional)',
+      customNotePh: 'Contoh: Es dipisah, ekstra hangat, tanpa sedotan...',
+      rateMenuHint: 'Ketuk bintang untuk beri rating',
+      rateThanks: 'Terima kasih! Rating {star}\u2605 Anda tercatat untuk {name}.',
+      addDetailBtn: 'Tambah ke Keranjang',
+      cartTitle: 'Keranjang Pesanan',
+      cartSubLbl: 'Total Sementara',
+      cartCheckoutBtn: 'Lanjut ke Checkout',
       checkoutPayLabel: 'Metode Pembayaran *',
       stage4Ready: '4. Siap',
       stage4Delivery: '4. Diantar',
@@ -6684,6 +7024,16 @@
       navAbout: 'About',
       navReviews: 'Reviews',
       quickOrder: 'Order Now',
+      heroExplore: 'Explore Menu',
+      heroStory: 'Our Story',
+      sigKicker: 'SIGNATURE VIDEO SPOTLIGHT',
+      sigTitle: 'Barista Signature Creations',
+      sigViewAll: 'View Full Menu',
+      sigOrderBtn: 'Customize This',
+      sigPause: 'Pause Reel',
+      sigPlay: 'Play Reel',
+      catKicker: 'COMPLETE MENU BOARD',
+      catTitle: 'Choose Your Favorite Craft',
       addCart: '+ Add to Cart',
       soldOut: 'Sold Out',
       soldOutBadge: 'SOLD OUT',
@@ -6694,6 +7044,20 @@
       favMenu: 'Favorites',
       sizeLbl: 'Size',
       porsiLbl: 'Portion',
+      profileKicker: 'COFFEE SHOP PROFILE',
+      profileHoursLbl: 'Open Hours:',
+      profileAddrLbl: 'Location:',
+      openMapsBtn: 'Open in Google Maps \u2192',
+      tasteProfileLbl: 'TASTE PROFILE',
+      viewCompositionBtn: 'View Ingredients & Measurements',
+      customNoteLbl: 'Special Request / Notes (Optional)',
+      customNotePh: 'e.g., Separate ice, extra hot, no straw...',
+      rateMenuHint: 'Tap a star to rate this item',
+      rateThanks: 'Thank you! Your {star}\u2605 rating was saved for {name}.',
+      addDetailBtn: 'Add to Cart',
+      cartTitle: 'Your Order Cart',
+      cartSubLbl: 'Subtotal',
+      cartCheckoutBtn: 'Proceed to Checkout',
       checkoutPayLabel: 'Payment Method *',
       stage4Ready: '4. Ready',
       stage4Delivery: '4. On Delivery',
@@ -6702,6 +7066,15 @@
       takeawayBadge: 'TAKEAWAY \u2022 SELF PICKUP'
     }
   };
+
+  function splitMenuDescAndComp(rawText) {
+    var txt = String(rawText || '').trim();
+    var m = txt.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+    if (m && m[1] && m[2]) {
+      return { desc: m[1].trim(), comp: m[2].trim() };
+    }
+    return { desc: txt || 'Racikan spesial dari bahan berkualitas tinggi.', comp: '' };
+  }
 
   function tr(key, vars) {
     var dict = I18N[state.lang] || I18N.id;
@@ -6736,6 +7109,42 @@
     }
     if ($('btnQuickOrder')) $('btnQuickOrder').textContent = tr('quickOrder');
     if ($('menuSearchInput')) $('menuSearchInput').placeholder = tr('searchPh');
+    if ($('detailCustomNote')) $('detailCustomNote').placeholder = tr('customNotePh');
+
+    // Translate key storefront controls & headings when switching ID <-> EN
+    var heroExploreSpan = document.querySelector('#heroSection a[href="#menuSection"] span');
+    if (heroExploreSpan) heroExploreSpan.textContent = tr('heroExplore');
+    var heroStorySpan = document.querySelector('#btnWatchStory > span:last-child');
+    if (heroStorySpan) heroStorySpan.textContent = tr('heroStory');
+    var sigViewAllSpan = document.querySelector('#popularSection a[href="#menuSection"] span');
+    if (sigViewAllSpan) sigViewAllSpan.textContent = tr('sigViewAll');
+    if ($('btnSigVideoOrder')) $('btnSigVideoOrder').textContent = tr('sigOrderBtn');
+    if ($('signatureKicker')) $('signatureKicker').textContent = isEn ? tr('sigKicker') : ((state.settings && state.settings.SIGNATURE_KICKER) || tr('sigKicker'));
+    if ($('signatureTitle')) $('signatureTitle').textContent = isEn ? tr('sigTitle') : ((state.settings && state.settings.SIGNATURE_TITLE) || tr('sigTitle'));
+    if ($('catalogKicker')) $('catalogKicker').textContent = isEn ? tr('catKicker') : ((state.settings && state.settings.CATALOG_KICKER) || tr('catKicker'));
+    if ($('catalogTitle')) $('catalogTitle').textContent = isEn ? tr('catTitle') : ((state.settings && state.settings.CATALOG_TITLE) || tr('catTitle'));
+    if ($('heroSubtitleDisplay') && isEn) {
+      $('heroSubtitleDisplay').textContent = 'Coffee is more than a drink — it is a craft. Enjoy every freshly roasted cup from bean to table.';
+    } else if ($('heroSubtitleDisplay') && state.settings && state.settings.SUBJUDUL_HERO) {
+      $('heroSubtitleDisplay').textContent = state.settings.SUBJUDUL_HERO;
+    }
+    var cartH3 = document.querySelector('#cartDrawer .drawer-header h3');
+    if (cartH3) cartH3.textContent = tr('cartTitle');
+    var cartSubSpan = document.querySelector('#cartDrawer .cart-total-row span');
+    if (cartSubSpan) cartSubSpan.textContent = tr('cartSubLbl');
+    if ($('btnProceedCheckout')) $('btnProceedCheckout').textContent = tr('cartCheckoutBtn');
+    if ($('btnOpenReviewModal')) $('btnOpenReviewModal').textContent = isEn ? 'Write a Review' : 'Tulis Ulasan';
+    if ($('ctaBtnLabel')) $('ctaBtnLabel').textContent = isEn ? tr('quickOrder') : ((state.settings && state.settings.CTA_BUTTON) || tr('quickOrder'));
+    var aboutBrand = (state.settings && state.settings.NAMA_TOKO) || 'Roast & Brew Coffee';
+    if ($('aboutBrandHeading')) {
+      $('aboutBrandHeading').textContent = isEn ? ('About ' + aboutBrand) : ((state.settings && state.settings.PHILOSOPHY_TITLE) || ('Tentang ' + aboutBrand));
+    }
+
+    var allPill = document.querySelector('#categoryPills [data-category="Semua"] span');
+    if (allPill) allPill.textContent = tr('allMenu');
+    var favPill = document.querySelector('#categoryPills [data-category="__FAVORIT__"] span:first-of-type');
+    if (favPill) favPill.textContent = tr('favMenu');
+
     var i18nNodes = document.querySelectorAll('[data-i18n]');
     for (var j = 0; j < i18nNodes.length; j++) {
       var k = i18nNodes[j].getAttribute('data-i18n');
@@ -7039,23 +7448,24 @@
     if ($('footerMonogram')) $('footerMonogram').textContent = monogram;
     if ($('rcptLogoCrest')) $('rcptLogoCrest').textContent = monogram;
 
-    var customLogo = isValidMediaSource(s.LOGO_URL) ? s.LOGO_URL.trim() : DEFAULT_BRAND_LOGO_URL;
-    if (customLogo) {
+    var rawLogo = isValidMediaSource(s.LOGO_URL) ? s.LOGO_URL.trim() : '';
+    var useCustomUploadedLogo = Boolean(rawLogo && rawLogo !== DEFAULT_BRAND_LOGO_URL);
+    if (useCustomUploadedLogo) {
       if ($('brandCrestSvgNav')) $('brandCrestSvgNav').classList.add('hidden');
       if ($('footerCrestSvg')) $('footerCrestSvg').classList.add('hidden');
       if ($('rcptLogoCrest')) $('rcptLogoCrest').classList.add('hidden');
       if ($('brandLogoNav')) {
-        $('brandLogoNav').src = customLogo;
+        $('brandLogoNav').src = rawLogo;
         $('brandLogoNav').alt = 'Logo ' + brand;
         $('brandLogoNav').classList.remove('hidden');
       }
       if ($('footerLogoImg')) {
-        $('footerLogoImg').src = customLogo;
+        $('footerLogoImg').src = rawLogo;
         $('footerLogoImg').alt = 'Logo ' + brand;
         $('footerLogoImg').classList.remove('hidden');
       }
       if ($('rcptLogoImg')) {
-        $('rcptLogoImg').src = customLogo;
+        $('rcptLogoImg').src = rawLogo;
         $('rcptLogoImg').alt = 'Logo ' + brand;
         $('rcptLogoImg').classList.remove('hidden');
       }
@@ -7073,7 +7483,29 @@
     if ($('brandSubNav')) $('brandSubNav').textContent = subBrand;
     $('footerBrandName').textContent = brand;
     if ($('footerBrandSub')) $('footerBrandSub').textContent = subBrand;
-    $('aboutBrandHeading').textContent = 'Tentang ' + brand;
+    $('aboutBrandHeading').textContent = s.PHILOSOPHY_TITLE || ('Tentang ' + brand);
+    if ($('philosophyKicker') && s.PHILOSOPHY_KICKER) $('philosophyKicker').textContent = s.PHILOSOPHY_KICKER;
+    if ($('aboutDescText') && s.PHILOSOPHY_DESC) $('aboutDescText').textContent = s.PHILOSOPHY_DESC;
+    if ($('aboutProfilKisah') && s.PROFIL_KISAH) $('aboutProfilKisah').textContent = s.PROFIL_KISAH;
+    if ($('aboutProfilTahun')) $('aboutProfilTahun').textContent = (state.lang === 'en' ? 'Since ' : 'Sejak ') + (s.TAHUN_BERDIRI || '2016');
+    if ($('aboutProfilJam')) $('aboutProfilJam').textContent = jamBuka;
+    if ($('aboutProfilAlamat')) $('aboutProfilAlamat').textContent = s.ALAMAT_TOKO || '';
+    if ($('aboutProfilMapsLink')) {
+      var mapsHref = String(s.LINK_MAPS || '').trim();
+      if (mapsHref) {
+        $('aboutProfilMapsLink').href = mapsHref;
+        $('aboutProfilMapsLink').classList.remove('hidden');
+      } else {
+        $('aboutProfilMapsLink').classList.add('hidden');
+      }
+    }
+    if ($('aboutProfilFasilitas')) {
+      var facRaw = String(s.PROFIL_FASILITAS || 'Wi-Fi Cepat, Stopkontak Tiap Meja, Indoor AC & Outdoor, Parkir Luas');
+      var facItems = facRaw.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+      $('aboutProfilFasilitas').innerHTML = facItems.map(function (f) {
+        return '<span class="facility-chip">' + escapeHtml(f) + '</span>';
+      }).join('');
+    }
     $('rcptBrandName').textContent = brand;
     $('footerAddress').textContent = s.ALAMAT_TOKO || '';
     $('rcptAddress').textContent = s.ALAMAT_TOKO || '';
@@ -7083,22 +7515,26 @@
     $('footerCopyright').textContent = '\u00A9 2026 ' + brand + '. All Rights Reserved.';
     $('heroSubtitleDisplay').textContent = s.SUBJUDUL_HERO || '';
 
-    if (CLIENT_BRAND.eyebrow && $('heroEyebrowText')) $('heroEyebrowText').textContent = CLIENT_BRAND.eyebrow;
+    var eyebrowTxt = s.HERO_EYEBROW || CLIENT_BRAND.eyebrow;
+    if (eyebrowTxt && $('heroEyebrowText')) $('heroEyebrowText').textContent = eyebrowTxt;
     if (CLIENT_BRAND.sealText && $('heroSealTextPath')) $('heroSealTextPath').textContent = CLIENT_BRAND.sealText;
-    if (CLIENT_LABELS.signatureKicker && $('signatureKicker')) $('signatureKicker').textContent = CLIENT_LABELS.signatureKicker;
-    if (CLIENT_LABELS.signatureTitle && $('signatureTitle')) $('signatureTitle').textContent = CLIENT_LABELS.signatureTitle;
+    if ($('signatureKicker')) $('signatureKicker').textContent = s.SIGNATURE_KICKER || CLIENT_LABELS.signatureKicker || tr('sigKicker');
+    if ($('signatureTitle')) $('signatureTitle').textContent = s.SIGNATURE_TITLE || CLIENT_LABELS.signatureTitle || tr('sigTitle');
     if (CLIENT_LABELS.ribbonText && $('artisanRibbonText')) $('artisanRibbonText').textContent = CLIENT_LABELS.ribbonText;
-    if (CLIENT_LABELS.catalogKicker && $('catalogKicker')) $('catalogKicker').textContent = CLIENT_LABELS.catalogKicker;
-    if (CLIENT_LABELS.catalogTitle && $('catalogTitle')) $('catalogTitle').textContent = CLIENT_LABELS.catalogTitle;
+    if ($('catalogKicker')) $('catalogKicker').textContent = s.CATALOG_KICKER || CLIENT_LABELS.catalogKicker || tr('catKicker');
+    if ($('catalogTitle')) $('catalogTitle').textContent = s.CATALOG_TITLE || CLIENT_LABELS.catalogTitle || tr('catTitle');
     if (CLIENT_LABELS.searchPlaceholder && $('menuSearchInput')) $('menuSearchInput').placeholder = CLIENT_LABELS.searchPlaceholder;
     if (CLIENT_LABELS.aboutBadge && $('aboutBadgeText')) $('aboutBadgeText').textContent = CLIENT_LABELS.aboutBadge;
-    if (CLIENT_LABELS.loungeKicker && $('loungeKicker')) $('loungeKicker').textContent = CLIENT_LABELS.loungeKicker;
-    if (CLIENT_LABELS.loungeTitle && $('loungeTitle')) $('loungeTitle').textContent = CLIENT_LABELS.loungeTitle;
-    if (CLIENT_LABELS.ctaKicker && $('ctaKicker')) $('ctaKicker').textContent = CLIENT_LABELS.ctaKicker;
-    if (CLIENT_LABELS.ctaTitle && $('ctaTitle')) $('ctaTitle').textContent = CLIENT_LABELS.ctaTitle;
-    if (CLIENT_LABELS.ctaDesc && $('ctaDesc')) $('ctaDesc').textContent = CLIENT_LABELS.ctaDesc;
+    if ($('loungeKicker') && (s.LOUNGE_KICKER || CLIENT_LABELS.loungeKicker)) $('loungeKicker').textContent = s.LOUNGE_KICKER || CLIENT_LABELS.loungeKicker;
+    if ($('loungeTitle') && (s.LOUNGE_TITLE || CLIENT_LABELS.loungeTitle)) $('loungeTitle').textContent = s.LOUNGE_TITLE || CLIENT_LABELS.loungeTitle;
+    if ($('ctaKicker') && (s.CTA_KICKER || CLIENT_LABELS.ctaKicker)) $('ctaKicker').textContent = s.CTA_KICKER || CLIENT_LABELS.ctaKicker;
+    if ($('ctaTitle') && (s.CTA_TITLE || CLIENT_LABELS.ctaTitle)) $('ctaTitle').textContent = s.CTA_TITLE || CLIENT_LABELS.ctaTitle;
+    if ($('ctaDesc') && (s.CTA_DESC || CLIENT_LABELS.ctaDesc)) $('ctaDesc').textContent = s.CTA_DESC || CLIENT_LABELS.ctaDesc;
     if (CLIENT_LABELS.ctaTag && $('ctaArtTag')) $('ctaArtTag').textContent = CLIENT_LABELS.ctaTag;
-    if (CLIENT_LABELS.ctaButton && $('ctaBtnLabel')) $('ctaBtnLabel').textContent = CLIENT_LABELS.ctaButton;
+    if ($('ctaBtnLabel') && (s.CTA_BUTTON || CLIENT_LABELS.ctaButton)) $('ctaBtnLabel').textContent = s.CTA_BUTTON || CLIENT_LABELS.ctaButton;
+    if (isValidMediaSource(s.FOTO_BG_MENU) && $('menuBoardBgImg')) {
+      $('menuBoardBgImg').src = s.FOTO_BG_MENU;
+    }
 
     var rawTagline = s.TAGLINE_HERO || 'Unlock a Superior Taste in Every Sip!';
     if (rawTagline.indexOf('Superior Taste') !== -1) {
@@ -7582,7 +8018,7 @@
       '<h3>' + escapeHtml(item.nama) + '</h3>' +
       '<span class="menu-card-price">' + formatRupiah(basePrice) + '</span>' +
       '</div>' +
-      '<p class="menu-card-desc">' + escapeHtml(item.komposisi) + '</p>' +
+      '<p class="menu-card-desc">' + escapeHtml(splitMenuDescAndComp(item.komposisi).desc) + '</p>' +
       '<div class="menu-card-size-row">' +
       '<span class="menu-card-size-label">' + escapeHtml(sizeTitle) + '</span>' +
       '<div class="menu-card-sizes">' +
@@ -7629,10 +8065,12 @@
         ? activeItem.urlGambar
         : ((state.settings && state.settings.FOTO_HERO) || CLIENT_CFG.assets.heroPhoto);
       var slideTitle = activeItem ? activeItem.nama : ((state.settings && state.settings.NAMA_TOKO) || 'Signature Collection');
-      var slideSub = activeItem ? (activeItem.komposisi + ' \u2022 ' + formatRupiah(activeItem.harga)) : 'Racikan khas terbaik pilihan hari ini';
+      var cleanSub = activeItem ? splitMenuDescAndComp(activeItem.komposisi).desc : 'Racikan khas terbaik pilihan hari ini';
+      var slideSub = activeItem ? (cleanSub + ' \u2022 ' + formatRupiah(activeItem.harga)) : cleanSub;
 
       slot.innerHTML =
-        '<div class="sig-motion-frame">' +
+        '<div class="sig-motion-frame' + (state.sigVideoPlaying ? '' : ' is-paused') + '">' +
+        '<div class="sig-motion-progress"><div class="sig-motion-progress-bar"></div></div>' +
         '<img src="' + escapeHtml(slideImg) + '" alt="' + escapeHtml(slideTitle) + '" referrerpolicy="no-referrer">' +
         '<div class="sig-motion-overlay"></div>' +
         '<div class="sig-motion-badge">&#9679; SIGNATURE SPOTLIGHT ' + (safeIdx + 1) + '/' + Math.max(1, list.length) + '</div>' +
@@ -7646,7 +8084,7 @@
         state.sigVideoTimer = setInterval(function () {
           state.sigVideoIdx = (state.sigVideoIdx || 0) + 1;
           renderSignatureVideoSlot();
-        }, 4200);
+        }, 4800);
       }
     }
 
@@ -8135,13 +8573,15 @@
     var addon = options.addon || defaultAddon;
     var addonFee = Number(options.addonFee) || 0;
     var addQty = Math.max(1, parseInt(options.qty, 10) || 1);
+    var customNote = String(options.customNote || '').trim().slice(0, 120);
 
     var vParts = [size];
     if (sugar !== defaultSugar) vParts.push(sugar);
     if (addon !== defaultAddon) vParts.push(addon);
+    if (customNote) vParts.push('Req: ' + customNote);
     var variantLabel = vParts.join(' \u2022 ');
 
-    var cartKey = menu.id + '|' + size + '|' + sugar + '|' + addon;
+    var cartKey = menu.id + '|' + size + '|' + sugar + '|' + addon + '|' + customNote;
     var unitPrice = (Number(menu.harga) || 0) + sizeFee + addonFee;
 
     var existing = null;
@@ -8251,15 +8691,20 @@
     $('detailRatingBadge').innerHTML = '&#9829; ' + Number(menu.rating || 4.8).toFixed(1);
     $('detailNama').textContent = menu.nama;
     $('detailBasePrice').textContent = formatRupiah(menu.harga);
-    $('detailKomposisi').textContent = menu.komposisi || 'Racikan spesial dari bahan berkualitas tinggi.';
-
-    var starCount = Math.max(1, Math.min(5, Math.round(Number(menu.rating) || 5)));
-    var starSvg = '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
-    var starsHtml = '';
-    for (var s = 0; s < starCount; s++) {
-      starsHtml += starSvg;
+    var parsedInfo = splitMenuDescAndComp(menu.komposisi);
+    $('detailKomposisi').textContent = parsedInfo.desc;
+    if ($('detailCompPanel') && $('detailCompText')) {
+      if (parsedInfo.comp) {
+        $('detailCompText').textContent = parsedInfo.comp;
+        $('detailCompPanel').classList.remove('hidden');
+        $('detailCompPanel').removeAttribute('open');
+      } else {
+        $('detailCompPanel').classList.add('hidden');
+      }
     }
-    $('detailStarsRow').innerHTML = starsHtml;
+    if ($('detailCustomNote')) $('detailCustomNote').value = '';
+
+    renderInteractiveDetailStars(menu.id, Math.max(1, Math.min(5, Math.round(Number(menu.rating) || 5))));
     updateMenuDetailFavBtn(menu.id);
 
     var mediaSlot = $('detailMediaSlot');
@@ -8277,6 +8722,37 @@
     var cardEl = modalEl.querySelector('.modal-detail-card');
     if (cardEl) cardEl.scrollTop = 0;
     syncModalBodyLock();
+  }
+
+  function renderInteractiveDetailStars(menuId, activeStars) {
+    var row = $('detailStarsRow');
+    if (!row) return;
+    var starSvg = '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+    var html = '';
+    for (var s = 1; s <= 5; s++) {
+      html += '<button type="button" class="star-rate-btn' + (s <= activeStars ? ' is-lit' : '') + '" data-rate-star="' + s + '" data-rate-menu="' + escapeHtml(menuId) + '" title="' + s + ' Bintang" aria-label="Beri ' + s + ' bintang">' + starSvg + '</button>';
+    }
+    row.innerHTML = html;
+  }
+
+  function submitMenuStarRating(menuId, star) {
+    var menu = findMenuById(menuId);
+    if (!menu) return;
+    renderInteractiveDetailStars(menuId, star);
+    var localNext = Math.round(((Number(menu.rating || 4.8) * 4 + star) / 5) * 10) / 10;
+    menu.rating = localNext;
+    if ($('detailRatingBadge')) $('detailRatingBadge').innerHTML = '&#9829; ' + localNext.toFixed(1);
+    showToast(tr('rateThanks', { star: star, name: menu.nama }), 'success');
+    if (hasGasBridge()) {
+      runGas('rateMenu', [menuId, star], function (res) {
+        if (res && res.success && res.rating) {
+          menu.rating = res.rating;
+          if ($('detailRatingBadge')) $('detailRatingBadge').innerHTML = '&#9829; ' + Number(res.rating).toFixed(1);
+        }
+      }, function () {
+        // Tetap tampilkan rating lokal jika backend belum v5
+      });
+    }
   }
 
   function closeMenuDetailModal() {
@@ -8303,19 +8779,21 @@
 
     $('detailQtyVal').textContent = String(dm.qty);
     var unitPrice = (Number(dm.menu.harga) || 0) + (Number(dm.sizeFee) || 0) + (Number(dm.addonFee) || 0);
-    $('btnDetailAddToCart').textContent = 'Tambah ke Keranjang \u2022 ' + formatRupiah(unitPrice * dm.qty);
+    $('btnDetailAddToCart').textContent = tr('addDetailBtn') + ' \u2022 ' + formatRupiah(unitPrice * dm.qty);
   }
 
   function confirmDetailAddToCart() {
     var dm = state.detailModal;
     if (!dm || !dm.menu) return;
+    var customNote = $('detailCustomNote') ? $('detailCustomNote').value.trim() : '';
     addToCart(dm.menu.id, {
       size: dm.size,
       sizeFee: dm.sizeFee,
       sugar: dm.sugar,
       addon: dm.addon,
       addonFee: dm.addonFee,
-      qty: dm.qty
+      qty: dm.qty,
+      customNote: customNote
     });
     closeMenuDetailModal();
   }
@@ -11698,6 +12176,16 @@
     if ($('analyticsRangeSelect')) {
       $('analyticsRangeSelect').addEventListener('change', function () {
         loadAdminAnalytics(true);
+      });
+    }
+
+    if ($('detailStarsRow')) {
+      $('detailStarsRow').addEventListener('click', function (e) {
+        var starBtn = e.target.closest('[data-rate-star]');
+        if (!starBtn) return;
+        var starVal = parseInt(starBtn.getAttribute('data-rate-star'), 10) || 5;
+        var mId = starBtn.getAttribute('data-rate-menu');
+        if (mId) submitMenuStarRating(mId, starVal);
       });
     }
 

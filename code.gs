@@ -115,6 +115,7 @@ function doPost(e) {
       getInitialStorefrontData: getInitialStorefrontData,
       getMenus: getMenus,
       getReviews: getReviews,
+      rateMenu: rateMenu,
       validatePromoCode: validatePromoCode,
       createOrder: createOrder,
       confirmOrderPayment: confirmOrderPayment,
@@ -391,7 +392,25 @@ function getSettingsMap_() {
     WARNA_LATAR: '#0E0A08',
     JAM_OPERASIONAL: 'Setiap Hari, 08:00 - 22:00 WIB',
     TAGLINE_HERO: 'Unlock a Superior Taste in Every Sip!',
+    HERO_EYEBROW: 'ARTISAN ROASTERY • FRESHLY BREWED',
     SUBJUDUL_HERO: 'Kopi bukan sekadar minuman, melainkan seni. Kami mengundang Anda menikmati perjalanan rasa dari biji pilihan hingga cangkir sempurna.',
+    SIGNATURE_KICKER: 'SIGNATURE VIDEO SPOTLIGHT',
+    SIGNATURE_TITLE: 'Racikan Andalan Barista',
+    CATALOG_KICKER: 'PAPAN MENU LENGKAP',
+    CATALOG_TITLE: 'Pilih Racikan Favorit Anda',
+    FOTO_BG_MENU: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg',
+    PHILOSOPHY_KICKER: 'OUR PHILOSOPHY',
+    PHILOSOPHY_TITLE: 'Tentang Roast & Brew Coffee',
+    PHILOSOPHY_DESC: 'Kami percaya secangkir kopi mempertemukan banyak cerita. Baik saat pagi yang tenang maupun berbincang hangat bersama sahabat, setiap seduhan dari biji pilihan kami hadir untuk menemani momen terbaik Anda.',
+    PROFIL_KISAH: 'Berdiri sejak 2016 sebagai rumah sangrai kecil dengan fokus pada biji Arabika Nusantara petik merah dan pelayanan hangat bergaya modern.',
+    PROFIL_FASILITAS: 'Wi-Fi Cepat, Stopkontak Tiap Meja, Indoor AC & Outdoor, Parkir Luas, Ruang Meeting',
+    LINK_MAPS: 'https://maps.google.com/?q=Senopati+Jakarta+Selatan',
+    LOUNGE_KICKER: 'COZY LOUNGE & STORY REEL',
+    LOUNGE_TITLE: 'A Cozy Dark-Luxury Lounge for Coffee Lovers',
+    CTA_KICKER: 'RACIKAN SPESIAL HARI INI • QRIS & STRUK INSTAN',
+    CTA_TITLE: 'Siap Menikmati Kopi Sempurna Hari Ini?',
+    CTA_DESC: 'Pilih racikan kopi, teh, atau pendamping hangat untuk Dine-In, Takeaway, maupun Delivery dengan pembayaran QRIS real & pelacakan langsung.',
+    CTA_BUTTON: 'Pesan Sekarang',
     ALAMAT_TOKO: 'Jl. Senopati Artisan No. 88, Jakarta Selatan',
     NO_WHATSAPP: '0812-8800-9911',
     INFO_TRANSFER: 'BCA 8820-1145-99 a/n Roast & Brew Coffee',
@@ -858,6 +877,39 @@ function getOrderStatusPublic(orderId) {
 /**
  * Mengambil ulasan pelanggan dengan pagination backend
  */
+/**
+ * Pelanggan memberikan rating bintang (1-5) langsung pada sebuah menu di MenuKopi
+ */
+function rateMenu(menuId, starInput) {
+  var idClean = sanitizeText_(menuId, 40);
+  var star = parseInt(starInput, 10);
+  if (!idClean || isNaN(star) || star < 1 || star > 5) {
+    throw new Error('Rating harus antara 1 sampai 5 bintang.');
+  }
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName('MenuKopi');
+    if (!sheet || sheet.getLastRow() <= 1) throw new Error('Menu tidak ditemukan.');
+    var ids = sheet.getRange(2, COL_MENU.ID + 1, sheet.getLastRow() - 1, 1).getDisplayValues();
+    for (var i = 0; i < ids.length; i++) {
+      if (String(ids[i][0]).trim() === idClean) {
+        var rowNum = i + 2;
+        var curRating = parseRatingSafe_(sheet.getRange(rowNum, COL_MENU.RATING + 1).getDisplayValue());
+        var nextRating = Math.round(((curRating * 4 + star) / 5) * 10) / 10;
+        nextRating = Math.max(1.0, Math.min(5.0, nextRating));
+        sheet.getRange(rowNum, COL_MENU.RATING + 1).setValue(nextRating);
+        SpreadsheetApp.flush();
+        return { success: true, id: idClean, rating: nextRating, userStar: star };
+      }
+    }
+    throw new Error('Menu tidak ditemukan.');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function getReviews(params) {
   params = params || {};
   var includeHidden = Boolean(params.includeHidden);
@@ -999,7 +1051,58 @@ function isWeakPin_(pin) {
   return false;
 }
 
+function ensureAdminAccountSheet_(ss) {
+  var sheet = ss.getSheetByName('AkunAdmin');
+  if (!sheet) {
+    sheet = ss.insertSheet('AkunAdmin');
+    sheet.getRange(1, 1, 1, 4).setValues([['User ID', 'Password / PIN', 'Terakhir Diubah', 'Keterangan']]);
+    sheet.getRange(1, 1, 1, 4).setFontWeight('bold').setBackground('#1A1411').setFontColor('#D6A87C');
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function readAdminAccountFromSheet_() {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (!ss) return null;
+    var sheet = ss.getSheetByName('AkunAdmin');
+    if (!sheet || sheet.getLastRow() < 2) return null;
+    var row = sheet.getRange(2, 1, 1, 2).getDisplayValues()[0];
+    var uid = String(row[0] || '').trim().toLowerCase();
+    var pin = String(row[1] || '').trim();
+    if (pin && pin.length >= 6) {
+      return { userId: uid || 'admin', pin: pin };
+    }
+  } catch (e) {
+    // Abaikan jika sheet belum siap
+  }
+  return null;
+}
+
+function writeAdminAccountToSheet_(uid, plainPin) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (!ss) return;
+    var sheet = ensureAdminAccountSheet_(ss);
+    var safeUid = sanitizeText_(uid || 'admin', 40).toLowerCase();
+    var existingRow = sheet.getLastRow() >= 2 ? sheet.getRange(2, 1, 1, 2).getDisplayValues()[0] : ['', ''];
+    var pinToWrite = (plainPin && String(plainPin).trim().length >= 6) ? String(plainPin).trim() : String(existingRow[1] || '').trim();
+    sheet.getRange(2, 1, 1, 4).setValues([[
+      safeUid,
+      pinToWrite,
+      nowWib_(),
+      'Sinkron otomatis 2-arah dengan Web App (jaga Google Sheets tetap Privat)'
+    ]]);
+    SpreadsheetApp.flush();
+  } catch (e) {
+    // Abaikan error penulisan sekunder
+  }
+}
+
 function isAdminPinConfigured_() {
+  var sheetAcc = readAdminAccountFromSheet_();
+  if (sheetAcc && sheetAcc.pin) return true;
   var props = PropertiesService.getScriptProperties();
   var hash = props.getProperty('ADMIN_PIN_HASH');
   var salt = props.getProperty('ADMIN_PIN_SALT');
@@ -1009,6 +1112,8 @@ function isAdminPinConfigured_() {
 }
 
 function getAdminUserId_() {
+  var sheetAcc = readAdminAccountFromSheet_();
+  if (sheetAcc && sheetAcc.userId) return sheetAcc.userId;
   var props = PropertiesService.getScriptProperties();
   var uid = String(props.getProperty('ADMIN_USER_ID') || '').trim();
   return uid || 'admin';
@@ -1020,12 +1125,12 @@ function storeHashedAdminPin_(newPin, newUserId) {
   var hash = hashPinWithSalt_(newPin, salt);
   props.setProperty('ADMIN_PIN_SALT', salt);
   props.setProperty('ADMIN_PIN_HASH', hash);
-  if (newUserId && String(newUserId).trim().length >= 3) {
-    props.setProperty('ADMIN_USER_ID', sanitizeText_(newUserId, 40).toLowerCase());
-  } else if (!props.getProperty('ADMIN_USER_ID')) {
-    props.setProperty('ADMIN_USER_ID', 'admin');
-  }
+  var finalUid = (newUserId && String(newUserId).trim().length >= 3)
+    ? sanitizeText_(newUserId, 40).toLowerCase()
+    : (props.getProperty('ADMIN_USER_ID') || 'admin');
+  props.setProperty('ADMIN_USER_ID', finalUid);
   props.deleteProperty('ADMIN_PIN');
+  writeAdminAccountToSheet_(finalUid, newPin);
 }
 
 function getAdminSecurityStatus() {
@@ -1096,13 +1201,25 @@ function verifyAdminPin(pinInput, userIdInput) {
     }
   }
 
+  var sheetAcc = readAdminAccountFromSheet_();
   var props = PropertiesService.getScriptProperties();
   var storedHash = props.getProperty('ADMIN_PIN_HASH');
   var storedSalt = props.getProperty('ADMIN_PIN_SALT');
   var matched = false;
 
-  if (storedHash && storedSalt) {
+  if (sheetAcc && sheetAcc.pin) {
+    matched = (pin === sheetAcc.pin);
+    if (matched && (!storedHash || !storedSalt || hashPinWithSalt_(pin, storedSalt) !== storedHash)) {
+      var syncSalt = Utilities.getUuid();
+      props.setProperty('ADMIN_PIN_SALT', syncSalt);
+      props.setProperty('ADMIN_PIN_HASH', hashPinWithSalt_(pin, syncSalt));
+      props.setProperty('ADMIN_USER_ID', sheetAcc.userId);
+    }
+  } else if (storedHash && storedSalt) {
     matched = (hashPinWithSalt_(pin, storedSalt) === storedHash);
+    if (matched) {
+      writeAdminAccountToSheet_(expectedUserId, pin);
+    }
   } else {
     var legacyPin = props.getProperty('ADMIN_PIN');
     if (legacyPin && legacyPin !== '1234' && pin === legacyPin) {
@@ -1564,15 +1681,18 @@ function saveStoreSettings(pinInput, settingsPayload, newPin, newUserId) {
 
     var allowedKeys = [
       'NAMA_TOKO', 'BRAND_SUBTITLE', 'LOGO_URL', 'WARNA_UTAMA', 'WARNA_AKSEN', 'WARNA_LATAR',
-      'JAM_OPERASIONAL', 'TAGLINE_HERO', 'SUBJUDUL_HERO', 'ALAMAT_TOKO', 'NO_WHATSAPP',
-      'INFO_TRANSFER', 'KURS_USD', 'GLOBAL_PAY_LABEL', 'GLOBAL_PAY_LINK',
+      'JAM_OPERASIONAL', 'HERO_EYEBROW', 'TAGLINE_HERO', 'SUBJUDUL_HERO',
+      'SIGNATURE_KICKER', 'SIGNATURE_TITLE', 'CATALOG_KICKER', 'CATALOG_TITLE', 'FOTO_BG_MENU',
+      'PHILOSOPHY_KICKER', 'PHILOSOPHY_TITLE', 'PHILOSOPHY_DESC', 'PROFIL_KISAH', 'PROFIL_FASILITAS', 'LINK_MAPS',
+      'LOUNGE_KICKER', 'LOUNGE_TITLE', 'CTA_KICKER', 'CTA_TITLE', 'CTA_DESC', 'CTA_BUTTON',
+      'ALAMAT_TOKO', 'NO_WHATSAPP', 'INFO_TRANSFER', 'KURS_USD', 'GLOBAL_PAY_LABEL', 'GLOBAL_PAY_LINK',
       'QRIS_PAYLOAD', 'QRIS_IMAGE_URL', 'TAHUN_BERDIRI', 'STAT_PENGALAMAN',
       'STAT_VARIETAS', 'STAT_PELANGGAN', 'STAT_RATING', 'FOTO_BG_HERO', 'FOTO_HERO',
       'FOTO_ABOUT', 'FOTO_INTERIOR', 'FOTO_LOUNGE_2', 'FOTO_LOUNGE_3', 'FOTO_CTA',
       'URL_VIDEO_SIGNATURE', 'URL_VIDEO_PROMO', 'URL_WEBAPP', 'SOSMED_IG', 'SOSMED_TIKTOK', 'SOSMED_FB', 'SOSMED_YT'
     ];
     var mediaKeys = [
-      'LOGO_URL', 'QRIS_IMAGE_URL', 'FOTO_BG_HERO', 'FOTO_HERO',
+      'LOGO_URL', 'QRIS_IMAGE_URL', 'FOTO_BG_HERO', 'FOTO_BG_MENU', 'FOTO_HERO',
       'FOTO_ABOUT', 'FOTO_INTERIOR', 'FOTO_LOUNGE_2', 'FOTO_LOUNGE_3', 'FOTO_CTA'
     ];
     allowedKeys.forEach(function (key) {
@@ -1602,6 +1722,7 @@ function saveStoreSettings(pinInput, settingsPayload, newPin, newUserId) {
     var trimmedUser = sanitizeText_(newUserId || '', 40).toLowerCase();
     if (trimmedUser && trimmedUser.length >= 3) {
       PropertiesService.getScriptProperties().setProperty('ADMIN_USER_ID', trimmedUser);
+      writeAdminAccountToSheet_(trimmedUser, '');
     }
 
     if (newPin && String(newPin).trim().length > 0) {

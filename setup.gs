@@ -9,7 +9,8 @@ var SHEET_NAMES = {
   REVIEW: 'UlasanPelanggan',
   NEWSLETTER: 'NewsletterPelanggan',
   SETTING: 'PengaturanToko',
-  PROMO: 'PromoKopi'
+  PROMO: 'PromoKopi',
+  ADMIN: 'AkunAdmin'
 };
 
 var SHEET_SCHEMAS = {
@@ -72,42 +73,49 @@ var SHEET_SCHEMAS = {
     'Kunci',
     'Nilai',
     'Keterangan'
+  ],
+  AkunAdmin: [
+    'User ID',
+    'Password / PIN',
+    'Terakhir Diubah',
+    'Keterangan'
   ]
 };
 
 var WALLPAPER_ASSET_BASE = 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/';
 
 function getRecommendedMenusSeed_(ym, nowWib) {
+  var crop43 = '?auto=format&fit=crop&w=720&h=540&crop=center&q=85';
   return [
-    // 1. Coffee Based (4 Menu Inti • Hot Cup 8 oz / 240 ml)
-    ['MNU-' + ym + '-001', 'Americano', 'Coffee Based', 'Kopi hitam rasa ringan & clean (Espresso 30 ml + Air 120 ml • Cup 8 oz)', 20000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-002', 'Café Latte', 'Coffee Based', 'Kopi espresso dengan susu creamy & lembut (Espresso 30 ml + Susu 150 ml • Cup 8 oz)', 25000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-003', 'Cappuccino', 'Coffee Based', 'Perpaduan susu steamed & foam tebal (Espresso 30 ml + Susu 120 ml + Foam • Cup 8 oz)', 25000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-004', 'Mocha', 'Coffee Based', 'Perpaduan kopi, cokelat & susu creamy (Espresso 30 ml + Chocolate 20 ml + Susu 150 ml)', 28000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80', nowWib],
+    // 1. Coffee Based (4 Menu Inti • 45° Café Shot 4:3)
+    ['MNU-' + ym + '-001', 'Americano', 'Coffee Based', 'Kopi hitam rasa ringan & clean (Espresso 30 ml + Air 120 ml • Cup 8 oz)', 20000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd' + crop43, nowWib],
+    ['MNU-' + ym + '-002', 'Café Latte', 'Coffee Based', 'Kopi espresso dengan susu creamy & lembut (Espresso 30 ml + Susu 150 ml • Cup 8 oz)', 25000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1541167760496-1628856ab772' + crop43, nowWib],
+    ['MNU-' + ym + '-003', 'Cappuccino', 'Coffee Based', 'Perpaduan susu steamed & foam tebal (Espresso 30 ml + Susu 120 ml + Foam • Cup 8 oz)', 25000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1534778101976-62847782c213' + crop43, nowWib],
+    ['MNU-' + ym + '-004', 'Mocha', 'Coffee Based', 'Perpaduan kopi, cokelat & susu creamy (Espresso 30 ml + Chocolate 20 ml + Susu 150 ml)', 28000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04' + crop43, nowWib],
 
-    // 2. Signature Iced (4 Menu Inti • Iced 12–16 oz)
-    ['MNU-' + ym + '-005', 'Iced Vanilla Latte', 'Signature Iced', 'Latte dingin aroma vanilla lembut (Espresso 30 ml + Susu 150 ml + Vanilla Syrup 25 ml + Es)', 28000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-006', 'Iced Caramel Latte', 'Signature Iced', 'Kopi susu aroma caramel manis & creamy (Espresso 30 ml + Susu 150 ml + Caramel 20 ml + Es)', 30000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-007', 'Brown Sugar Coffee', 'Signature Iced', 'Kopi susu manis khas brown sugar (Espresso 30 ml + Susu 150 ml + Brown Sugar 25 ml + Es)', 28000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-008', 'Aren Latte', 'Signature Iced', 'Kopi susu manis gula aren Nusantara (Espresso 30 ml + Susu 150 ml + Gula Aren 25 ml + Es)', 27000, 5.0, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80', nowWib],
+    // 2. Signature Iced (4 Menu Inti • 45° Café Shot 4:3)
+    ['MNU-' + ym + '-005', 'Iced Vanilla Latte', 'Signature Iced', 'Latte dingin aroma vanilla lembut (Espresso 30 ml + Susu 150 ml + Vanilla Syrup 25 ml + Es)', 28000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735' + crop43, nowWib],
+    ['MNU-' + ym + '-006', 'Iced Caramel Latte', 'Signature Iced', 'Kopi susu aroma caramel manis & creamy (Espresso 30 ml + Susu 150 ml + Caramel 20 ml + Es)', 30000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5' + crop43, nowWib],
+    ['MNU-' + ym + '-007', 'Brown Sugar Coffee', 'Signature Iced', 'Kopi susu manis khas brown sugar (Espresso 30 ml + Susu 150 ml + Brown Sugar 25 ml + Es)', 28000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1572442388796-11668a67e53d' + crop43, nowWib],
+    ['MNU-' + ym + '-008', 'Aren Latte', 'Signature Iced', 'Kopi susu manis gula aren Nusantara (Espresso 30 ml + Susu 150 ml + Gula Aren 25 ml + Es)', 27000, 5.0, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1553909489-cd47e0907980' + crop43, nowWib],
 
-    // 3. Non-Coffee (4 Menu Inti • 16 oz / 473 ml)
-    ['MNU-' + ym + '-009', 'Classic Chocolate', 'Non-Coffee', 'Cokelat susu rasa klasik lembut (Chocolate Powder 25 g + Susu 180 ml + Gula 10 g)', 25000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-010', 'Dark Chocolate', 'Non-Coffee', 'Cokelat rasa lebih pekat & autentik (Dark Chocolate Powder 30 g + Susu 180 ml)', 28000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-011', 'Matcha Latte', 'Non-Coffee', 'Matcha creamy berpadu susu segar (Matcha Powder 4 g + Susu 180 ml + Gula 15 ml)', 30000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1560148196-df61132466ce?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-012', 'Taro Latte', 'Non-Coffee', 'Minuman creamy aroma taro lembut (Taro Powder 25 g + Susu 180 ml • Cup 16 oz)', 27000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80', nowWib],
+    // 3. Non-Coffee (4 Menu Inti • 45° Café Shot 4:3)
+    ['MNU-' + ym + '-009', 'Classic Chocolate', 'Non-Coffee', 'Cokelat susu rasa klasik lembut (Chocolate Powder 25 g + Susu 180 ml + Gula 10 g)', 25000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed' + crop43, nowWib],
+    ['MNU-' + ym + '-010', 'Dark Chocolate', 'Non-Coffee', 'Cokelat rasa lebih pekat & autentik (Dark Chocolate Powder 30 g + Susu 180 ml)', 28000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1517578239113-b03992dcdd25' + crop43, nowWib],
+    ['MNU-' + ym + '-011', 'Matcha Latte', 'Non-Coffee', 'Matcha creamy berpadu susu segar (Matcha Powder 4 g + Susu 180 ml + Gula 15 ml)', 30000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1560148196-df61132466ce' + crop43, nowWib],
+    ['MNU-' + ym + '-012', 'Taro Latte', 'Non-Coffee', 'Minuman creamy aroma taro lembut (Taro Powder 25 g + Susu 180 ml • Cup 16 oz)', 27000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f' + crop43, nowWib],
 
-    // 4. Tea & Refresher (4 Menu Inti • 12–16 oz)
-    ['MNU-' + ym + '-013', 'Lemon Tea', 'Tea & Refresher', 'Teh hitam segar dengan perasan lemon (Black Tea 150 ml + Lemon Syrup 20 ml + Es)', 20000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-014', 'Lychee Tea', 'Tea & Refresher', 'Teh manis aroma leci dengan buah leci (Black Tea 150 ml + Lychee Syrup 20 ml + Buah Leci)', 23000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-015', 'Lemon Soda', 'Tea & Refresher', 'Minuman soda dingin rasa lemon segar (Soda 180 ml + Lemon Syrup 20 ml + Es)', 22000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-016', 'Lychee Mojito', 'Tea & Refresher', 'Soda segar dengan leci, lime & daun mint (Soda 180 ml + Lychee 20 ml + Lime + Mint)', 25000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80', nowWib],
+    // 4. Tea & Refresher (4 Menu Inti • 45° Café Shot 4:3)
+    ['MNU-' + ym + '-013', 'Lemon Tea', 'Tea & Refresher', 'Teh hitam segar dengan perasan lemon (Black Tea 150 ml + Lemon Syrup 20 ml + Es)', 20000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1556679343-c7306c1976bc' + crop43, nowWib],
+    ['MNU-' + ym + '-014', 'Lychee Tea', 'Tea & Refresher', 'Teh manis aroma leci dengan buah leci (Black Tea 150 ml + Lychee Syrup 20 ml + Buah Leci)', 23000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1544145945-f90425340c7e' + crop43, nowWib],
+    ['MNU-' + ym + '-015', 'Lemon Soda', 'Tea & Refresher', 'Minuman soda dingin rasa lemon segar (Soda 180 ml + Lemon Syrup 20 ml + Es)', 22000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd' + crop43, nowWib],
+    ['MNU-' + ym + '-016', 'Lychee Mojito', 'Tea & Refresher', 'Soda segar dengan leci, lime & daun mint (Soda 180 ml + Lychee 20 ml + Lime + Mint)', 25000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1551024709-8f23befc6f87' + crop43, nowWib],
 
-    // 5. Food & Snack (4 Menu Inti • Pendamping Kopi)
-    ['MNU-' + ym + '-017', 'French Fries', 'Food & Snack', 'Kentang goreng renyah gurih (Kentang 150 g + Seasoning + Saus Cocol)', 22000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-018', 'Chicken Nugget', 'Food & Snack', 'Nugget ayam goreng renyah dengan saus (Nugget 5-6 pcs + Saus)', 25000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-019', 'Croissant', 'Food & Snack', 'Pastry berlapis renyah dan buttery panggang harian (Croissant 1 pcs)', 22000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80', nowWib],
-    ['MNU-' + ym + '-020', 'Beef Burger', 'Food & Snack', 'Burger daging sapi juicy & saus khas (Bun + Beef Patty + Cheese + Lettuce + Sauce)', 35000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80', nowWib]
+    // 5. Food & Snack (4 Menu Inti • 45° Café Shot 4:3)
+    ['MNU-' + ym + '-017', 'French Fries', 'Food & Snack', 'Kentang goreng renyah gurih (Kentang 150 g + Seasoning + Saus Cocol)', 22000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1576107232684-1279f390859f' + crop43, nowWib],
+    ['MNU-' + ym + '-018', 'Chicken Nugget', 'Food & Snack', 'Nugget ayam goreng renyah dengan saus (Nugget 5-6 pcs + Saus)', 25000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1562967914-608f82629710' + crop43, nowWib],
+    ['MNU-' + ym + '-019', 'Croissant', 'Food & Snack', 'Pastry berlapis renyah dan buttery panggang harian (Croissant 1 pcs)', 22000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1555507036-ab1f4038808a' + crop43, nowWib],
+    ['MNU-' + ym + '-020', 'Beef Burger', 'Food & Snack', 'Burger daging sapi juicy & saus khas (Bun + Beef Patty + Cheese + Lettuce + Sauce)', 35000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd' + crop43, nowWib]
   ];
 }
 
@@ -160,7 +168,25 @@ function setupDatabase() {
     ['WARNA_LATAR', '#0E0A08', 'Warna dasar latar belakang website (Format Hex, contoh #0E0A08)'],
     ['JAM_OPERASIONAL', 'Setiap Hari, 08:00 - 22:00 WIB', 'Jam buka kedai kopi pada footer dan informasi kontak'],
     ['TAGLINE_HERO', 'Unlock a Superior Taste in Every Sip!', 'Judul utama pada bagian hero halaman depan'],
+    ['HERO_EYEBROW', 'ARTISAN ROASTERY • FRESHLY BREWED', 'Label atas kecil pada Hero section'],
     ['SUBJUDUL_HERO', 'Kopi bukan sekadar minuman, melainkan seni. Kami mengundang Anda menikmati perjalanan rasa dari biji pilihan hingga cangkir sempurna.', 'Deskripsi singkat pada hero section'],
+    ['SIGNATURE_KICKER', 'SIGNATURE VIDEO SPOTLIGHT', 'Subjudul atas bagian Signature'],
+    ['SIGNATURE_TITLE', 'Racikan Andalan Barista', 'Judul utama bagian Signature'],
+    ['CATALOG_KICKER', 'PAPAN MENU LENGKAP', 'Subjudul atas bagian Katalog Menu'],
+    ['CATALOG_TITLE', 'Pilih Racikan Favorit Anda', 'Judul utama bagian Katalog Menu'],
+    ['FOTO_BG_MENU', WALLPAPER_ASSET_BASE + 'lounge-bar-counter.jpg', 'Foto latar belakang atmosferik pada Papan Menu Lengkap'],
+    ['PHILOSOPHY_KICKER', 'OUR PHILOSOPHY', 'Subjudul atas bagian Tentang Kami'],
+    ['PHILOSOPHY_TITLE', 'Tentang Roast & Brew Coffee', 'Judul utama bagian Tentang Kami'],
+    ['PHILOSOPHY_DESC', 'Kami percaya secangkir kopi mempertemukan banyak cerita. Baik saat pagi yang tenang maupun berbincang hangat bersama sahabat, setiap seduhan dari biji pilihan kami hadir untuk menemani momen terbaik Anda.', 'Paragraf deskripsi Filosofi / Tentang Kami'],
+    ['PROFIL_KISAH', 'Berdiri sejak 2016 sebagai rumah sangrai kecil dengan fokus pada biji Arabika Nusantara petik merah dan pelayanan hangat bergaya modern.', 'Profil singkat Coffee Shop pada bagian Tentang Kami'],
+    ['PROFIL_FASILITAS', 'Wi-Fi Cepat, Stopkontak Tiap Meja, Indoor AC & Outdoor, Parkir Luas, Ruang Meeting', 'Daftar fasilitas Coffee Shop (pisahkan dengan koma)'],
+    ['LINK_MAPS', 'https://maps.google.com/?q=Senopati+Jakarta+Selatan', 'Link Google Maps lokasi Coffee Shop'],
+    ['LOUNGE_KICKER', 'COZY LOUNGE & STORY REEL', 'Subjudul atas bagian Cozy Lounge'],
+    ['LOUNGE_TITLE', 'A Cozy Dark-Luxury Lounge for Coffee Lovers', 'Judul utama bagian Cozy Lounge'],
+    ['CTA_KICKER', 'RACIKAN SPESIAL HARI INI • QRIS & STRUK INSTAN', 'Subjudul atas Banner CTA bawah'],
+    ['CTA_TITLE', 'Siap Menikmati Kopi Sempurna Hari Ini?', 'Judul utama Banner CTA bawah'],
+    ['CTA_DESC', 'Pilih racikan kopi, teh, atau pendamping hangat untuk Dine-In, Takeaway, maupun Delivery dengan pembayaran QRIS real & pelacakan langsung.', 'Deskripsi Banner CTA bawah'],
+    ['CTA_BUTTON', 'Pesan Sekarang', 'Teks tombol pada Banner CTA bawah'],
     ['ALAMAT_TOKO', 'Jl. Senopati Artisan No. 88, Jakarta Selatan', 'Alamat kedai untuk struk dan footer'],
     ['NO_WHATSAPP', '0812-8800-9911', 'Nomor kontak resmi kedai kopi'],
     ['INFO_TRANSFER', 'BCA 8820-1145-99 a/n Roast & Brew Coffee', 'Rekening simulasi untuk metode bayar Transfer Bank'],
