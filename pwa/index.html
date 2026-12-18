@@ -341,23 +341,35 @@
   }
 
   .brand-crest {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     overflow: hidden;
-    border: 1.5px solid rgba(214, 168, 124, 0.52);
-    background: #0E0A08;
+    border: 1.5px solid rgba(214, 168, 124, 0.68);
+    background: #FAF3EA;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 4px 14px rgba(214, 168, 124, 0.24);
+    box-shadow: 0 4px 16px rgba(214, 168, 124, 0.28);
+    transition: var(--transition);
+  }
+
+  .brand-logo:hover .brand-crest {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 18px rgba(214, 168, 124, 0.45);
+    transform: scale(1.04);
+  }
+
+  .brand-crest-medallion {
+    padding: 2px;
   }
 
   .brand-emblem-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: 50%;
     display: block;
   }
 
@@ -464,10 +476,21 @@
     color: var(--gold);
   }
 
+  /* Storefront Ambient Wallpaper Layer */
+  .storefront-with-wallpaper {
+    position: relative;
+    background-image:
+      linear-gradient(180deg, rgba(14, 10, 8, 0.94) 0%, rgba(14, 10, 8, 0.96) 55%, rgba(14, 10, 8, 0.98) 100%),
+      url('https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-dark-amber.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
+  }
+
   /* Hero Section & Atmospheric Background */
   .hero-section {
     position: relative;
-    padding: 68px 0 76px;
+    padding: 68px 0 80px;
     overflow: hidden;
   }
 
@@ -482,16 +505,80 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.34;
-    filter: contrast(1.1) saturate(0.75) sepia(0.22);
+    object-position: center 45%;
+    opacity: 0.46;
+    filter: contrast(1.08) saturate(0.92) sepia(0.14);
   }
 
   .hero-bg-overlay {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgba(14, 10, 8, 0.94) 0%, rgba(14, 10, 8, 0.78) 55%, rgba(14, 10, 8, 0.64) 100%),
-      linear-gradient(180deg, rgba(14, 10, 8, 0.55) 0%, transparent 35%, rgba(14, 10, 8, 0.95) 100%);
+      linear-gradient(95deg, rgba(14, 10, 8, 0.92) 0%, rgba(14, 10, 8, 0.72) 52%, rgba(14, 10, 8, 0.42) 100%),
+      linear-gradient(180deg, rgba(14, 10, 8, 0.52) 0%, rgba(14, 10, 8, 0.14) 42%, rgba(14, 10, 8, 0.94) 100%);
+  }
+
+  .btn-hero-coffee {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-hero-coffee::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+    transform: translateX(-110%);
+    transition: transform 0.55s ease;
+  }
+
+  .btn-hero-coffee:hover::after {
+    transform: translateX(110%);
+  }
+
+  .btn-arrow-shift {
+    transition: transform 0.22s ease;
+  }
+
+  .btn-hero-coffee:hover .btn-arrow-shift {
+    transform: translateX(4px);
+  }
+
+  .btn-refresh-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: rgba(26, 20, 17, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(214, 168, 124, 0.28);
+    color: var(--gold-bright);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-refresh-pill:hover {
+    border-color: var(--gold);
+    background: rgba(214, 168, 124, 0.16);
+    transform: translateY(-1px);
+  }
+
+  .btn-refresh-pill:hover .refresh-spin-icon {
+    transform: rotate(180deg);
+  }
+
+  .refresh-spin-icon {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.45s ease;
+  }
+
+  .badge-top-right {
+    top: 18px;
+    right: -4px;
   }
 
   .hero-grid {
@@ -1190,14 +1277,21 @@
   .cards-grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    gap: 24px;
+  }
+
+  .cards-grid-4,
+  .signature-carousel {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
   }
 
   .drink-card {
-    background: var(--bg-card);
+    background: linear-gradient(180deg, rgba(33, 25, 21, 0.96) 0%, rgba(22, 16, 13, 0.98) 100%);
     border: 1px solid var(--border-soft);
     border-radius: var(--radius-lg);
-    padding: 20px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1207,10 +1301,33 @@
   }
 
   .drink-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
     background: var(--bg-card-hover);
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-soft);
+    border-color: var(--gold);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(214, 168, 124, 0.18);
+  }
+
+  .drink-tap-hint {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(14, 10, 8, 0.84);
+    border: 1px solid rgba(214, 168, 124, 0.32);
+    color: var(--gold-bright);
+    font-size: 0.68rem;
+    font-weight: 600;
+    opacity: 0.88;
+    transition: var(--transition);
+  }
+
+  .drink-card:hover .drink-tap-hint {
+    background: var(--terracotta);
+    border-color: transparent;
+    color: #FFF9F4;
+    opacity: 1;
   }
 
   .drink-media {
@@ -1383,30 +1500,42 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 28px;
+    margin-bottom: 30px;
   }
 
   .pill-btn {
-    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
     border-radius: 999px;
     background: var(--bg-surface);
     border: 1px solid var(--border-soft);
     color: var(--text-sand);
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     font-weight: 600;
     cursor: pointer;
     transition: var(--transition);
   }
 
+  .pill-cat-ico {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+
   .pill-btn:hover {
     border-color: var(--gold);
     color: var(--text-ivory);
+    transform: translateY(-1px);
   }
 
   .pill-btn.active {
     background: var(--gold);
     border-color: var(--gold);
     color: #120D0A;
+    box-shadow: 0 6px 16px rgba(214, 168, 124, 0.28);
   }
 
   .load-more-wrap {
@@ -1536,12 +1665,30 @@
     pointer-events: none;
   }
 
+  .about-badge-pill {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 3;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(14, 10, 8, 0.86);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-strong);
+    color: var(--gold-bright);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: var(--shadow-soft);
+  }
+
   .about-photo {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 45%;
     display: block;
-    filter: contrast(1.08) saturate(0.86) brightness(0.86) sepia(0.16);
+    filter: contrast(1.06) saturate(0.92) brightness(0.9) sepia(0.12);
   }
 
   .about-text {
@@ -1558,23 +1705,44 @@
   }
 
   .stat-box {
-    background: var(--bg-card);
+    background: linear-gradient(180deg, rgba(33, 25, 21, 0.95) 0%, rgba(22, 16, 13, 0.98) 100%);
     border: 1px solid var(--border-soft);
+    border-top: 2px solid rgba(214, 168, 124, 0.55);
     border-radius: var(--radius-md);
-    padding: 14px 10px;
+    padding: 15px 10px;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    transition: var(--transition);
+  }
+
+  .stat-box:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+  }
+
+  .stat-mini-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    opacity: 0.85;
+    font-weight: 700;
   }
 
   .stat-box strong {
     display: block;
-    font-size: 1.55rem;
-    color: var(--gold);
+    font-size: 1.62rem;
+    line-height: 1.1;
+    color: var(--gold-bright);
     font-family: 'Cormorant Garamond', Georgia, serif;
   }
 
-  .stat-box span {
+  .stat-box span:last-child {
     font-size: 0.74rem;
     color: var(--text-sand);
+    line-height: 1.25;
   }
 
   /* Reviews */
@@ -1628,43 +1796,85 @@
 
   /* CTA Banner */
   .cta-banner {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(125deg, #1E1510 0%, #2C1E15 100%);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
-    padding: 36px;
+    padding: 40px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 32px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .cta-bg-ambient {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 55% 45%, rgba(214, 168, 124, 0.16), transparent 55%),
+      linear-gradient(95deg, rgba(24, 16, 12, 0.94) 0%, rgba(24, 16, 12, 0.82) 60%, rgba(24, 16, 12, 0.88) 100%),
+      url('https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-dark-amber.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cta-text,
+  .cta-art {
+    position: relative;
+    z-index: 1;
   }
 
   .cta-text h2 {
-    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-size: clamp(1.55rem, 2.7vw, 2.15rem);
     margin-bottom: 10px;
   }
 
   .cta-text p {
     color: var(--text-sand);
-    margin-bottom: 20px;
-    max-width: 520px;
+    margin-bottom: 22px;
+    max-width: 560px;
+  }
+
+  .cta-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .cta-art {
-    position: relative;
     flex-shrink: 0;
-    width: 240px;
-    height: 165px;
-    border-radius: var(--radius-md);
+    width: 300px;
+    height: 205px;
+    border-radius: 18px;
     overflow: hidden;
+    border: 1.5px solid rgba(214, 168, 124, 0.45);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+  }
+
+  .cta-art-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(14, 10, 8, 0.84);
     border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow-soft);
+    color: var(--gold-bright);
+    font-size: 0.7rem;
+    font-weight: 700;
   }
 
   .cta-art::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, transparent 35%, rgba(14, 10, 8, 0.68) 100%);
+    background: radial-gradient(circle at center, transparent 42%, rgba(14, 10, 8, 0.62) 100%);
     pointer-events: none;
   }
 
@@ -1673,7 +1883,7 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    filter: contrast(1.08) saturate(0.86) brightness(0.86) sepia(0.16);
+    filter: contrast(1.06) saturate(0.95) brightness(0.92);
   }
 
   /* Footer */
@@ -2512,11 +2722,30 @@
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-soft);
     border-radius: var(--radius-md);
-    padding: 12px 14px;
+    padding: 14px 16px;
+  }
+
+  .detail-flavor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .detail-cup-std {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(214, 168, 124, 0.14);
+    border: 1px solid rgba(214, 168, 124, 0.3);
+    color: var(--gold-bright);
+    font-size: 0.7rem;
+    font-weight: 600;
   }
 
   .detail-desc-text {
-    font-size: 0.85rem;
+    font-size: 0.87rem;
     color: var(--text-sand);
     line-height: 1.55;
   }
@@ -2524,35 +2753,45 @@
   .customizer-section {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
+    margin-top: 2px;
   }
 
   .option-grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 12px;
+  }
+
+  .option-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .option-pill {
-    padding: 8px 6px;
-    border-radius: 999px;
+    padding: 11px 10px;
+    min-height: 52px;
+    border-radius: 12px;
     background: var(--bg-main);
     border: 1px solid var(--border-soft);
     color: var(--text-sand);
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
     text-align: center;
     transition: var(--transition);
-    line-height: 1.2;
+    line-height: 1.25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
 
   .option-pill small {
     display: block;
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     font-weight: 500;
-    opacity: 0.78;
-    margin-top: 2px;
+    opacity: 0.8;
+    margin-top: 3px;
   }
 
   .option-pill:hover {
@@ -2702,6 +2941,24 @@
       flex-direction: column;
       text-align: center;
       padding: 26px 20px;
+    }
+
+    .cta-btn-group {
+      justify-content: center;
+    }
+
+    .cta-art {
+      width: 100%;
+      max-width: 300px;
+      height: 185px;
+    }
+
+    .badge-top-right {
+      display: none;
+    }
+
+    .storefront-with-wallpaper {
+      background-attachment: scroll;
     }
 
     .floating-badge {
@@ -3347,8 +3604,8 @@
   <header class="navbar" id="topNavbar">
     <div class="container navbar-inner">
       <a href="#heroSection" class="brand-logo" data-action="go-storefront">
-        <span class="brand-crest brand-crest-exclusive" aria-hidden="true">
-          <svg id="brandCrestSvgNav" class="brand-crest-svg" viewBox="0 0 64 64" fill="none">
+        <span class="brand-crest brand-crest-exclusive brand-crest-medallion" aria-hidden="true">
+          <svg id="brandCrestSvgNav" class="brand-crest-svg hidden" viewBox="0 0 64 64" fill="none">
             <circle cx="32" cy="32" r="29" stroke="var(--gold)" stroke-opacity="0.72" stroke-width="1.3"></circle>
             <polygon points="32,5 56,18 56,46 32,59 8,46 8,18" stroke="var(--gold)" stroke-opacity="0.35" stroke-width="1" fill="rgba(214,168,124,0.06)"></polygon>
             <path d="M24 14 C26 11, 29 11, 30 14 M34 13 C36 10, 39 10, 40 13" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.85"></path>
@@ -3357,7 +3614,7 @@
             <text id="brandMonogramNav" x="32" y="37" text-anchor="middle" fill="#FAF3EA" font-family="Cormorant Garamond, Georgia, serif" font-size="20" font-weight="700" letter-spacing="1">RB</text>
             <path d="M22 47 H42" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round"></path>
           </svg>
-          <img id="brandLogoNav" class="brand-emblem-img hidden" alt="Logo Kedai Kopi">
+          <img id="brandLogoNav" class="brand-emblem-img" src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg" alt="Logo Roast &amp; Brew Coffee">
         </span>
         <span class="brand-stack">
           <span class="brand-text" id="brandTitleNav">Roast &amp; Brew</span>
@@ -3425,16 +3682,15 @@
   </header>
 
   <!-- STOREFRONT VIEW -->
-  <main id="storefrontView">
+  <main id="storefrontView" class="storefront-with-wallpaper">
     <!-- HERO SECTION WITH ATMOSPHERIC BACKGROUND -->
     <section class="hero-section" id="heroSection">
       <div class="hero-bg-layer" aria-hidden="true">
         <img
           id="heroBgImg"
           class="hero-bg-img"
-          src="https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=1600&q=80"
+          src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-barista-brew.jpg"
           alt=""
-          referrerpolicy="no-referrer"
         >
         <div class="hero-bg-overlay"></div>
       </div>
@@ -3443,7 +3699,7 @@
         <div class="hero-content">
           <div class="eyebrow-pill">
             <span class="dot-gold"></span>
-            <span>PREMIUM COFFEE EXPERIENCE</span>
+            <span>ARTISAN ROASTERY &bull; FRESHLY BREWED</span>
           </div>
           <h1 class="hero-title" id="heroTitleDisplay">
             Unlock a <span class="text-gold-foil">Superior Taste</span> in Every Sip!
@@ -3452,9 +3708,14 @@
             Kopi bukan sekadar minuman, melainkan seni. Kami mengundang Anda menikmati perjalanan rasa dari biji pilihan hingga cangkir sempurna.
           </p>
           <div class="hero-cta-row">
-            <a href="#menuSection" class="btn btn-terracotta btn-lg">
+            <a href="#menuSection" class="btn btn-terracotta btn-lg btn-hero-coffee">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                <path d="M6 2v3M10 2v3"></path>
+              </svg>
               <span>Jelajahi Menu</span>
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="icon-sm btn-arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
@@ -3467,11 +3728,13 @@
               </span>
               <span>Kisah Kami</span>
             </button>
-            <button type="button" class="icon-btn" id="btnHeroRefresh" title="Sinkronkan Data Terbaru" aria-label="Refresh Menu">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <button type="button" class="btn-refresh-pill" id="btnHeroRefresh" title="Segarkan Katalog Kopi Terbaru dari Google Sheets" aria-label="Segarkan Menu Terbaru">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <svg class="icon-sm refresh-spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                 <polyline points="23 4 23 10 17 10"></polyline>
                 <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
               </svg>
+              <span>Live Menu</span>
             </button>
           </div>
         </div>
@@ -3487,6 +3750,17 @@
             <div>
               <strong>Dine-In &amp; Delivery</strong>
               <span>Checkout Instan</span>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-top-right">
+            <svg class="icon-sm text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2C7 2 4 6.5 4 11.5S7.5 22 12 22s8-5 8-10.5S17 2 12 2Z"></path>
+              <path d="M12 2c-1.5 4-1.5 8 0 10s1.5 6 0 10"></path>
+            </svg>
+            <div>
+              <strong>100% Biji Pilihan</strong>
+              <span>Fresh Roast Daily</span>
             </div>
           </div>
 
@@ -3513,9 +3787,8 @@
             <img
               id="heroPhotoImg"
               class="hero-photo"
-              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85"
+              src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg"
               alt="Penyajian Kopi Spesialti Roast &amp; Brew Coffee"
-              referrerpolicy="no-referrer"
             >
             <div class="hero-photo-vignette" aria-hidden="true"></div>
           </div>
@@ -3654,11 +3927,49 @@
         </div>
 
         <div class="category-pills" id="categoryPills">
-          <button type="button" class="pill-btn active" data-category="Semua">Semua</button>
-          <button type="button" class="pill-btn" data-category="Hot Coffee">Hot Coffee</button>
-          <button type="button" class="pill-btn" data-category="Iced Coffee">Iced Coffee</button>
-          <button type="button" class="pill-btn" data-category="Non-Coffee">Non-Coffee</button>
-          <button type="button" class="pill-btn" data-category="Pastry &amp; Snack">Pastry &amp; Snack</button>
+          <button type="button" class="pill-btn active" data-category="Semua">
+            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Semua Menu</span>
+          </button>
+          <button type="button" class="pill-btn" data-category="Coffee Based">
+            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+            </svg>
+            <span>Coffee Based</span>
+          </button>
+          <button type="button" class="pill-btn" data-category="Signature Iced">
+            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M7 8h10l-1.2 12a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 8Z"></path>
+              <path d="M5 8h14M12 2l2 6"></path>
+            </svg>
+            <span>Signature Iced</span>
+          </button>
+          <button type="button" class="pill-btn" data-category="Non-Coffee">
+            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3a7 7 0 0 1 7 7c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 7-7Z"></path>
+            </svg>
+            <span>Non-Coffee</span>
+          </button>
+          <button type="button" class="pill-btn" data-category="Tea &amp; Refresher">
+            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="7"></circle>
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span>Tea &amp; Refresher</span>
+          </button>
+          <button type="button" class="pill-btn" data-category="Food &amp; Snack">
+            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 15c0-4 3.6-7 8-7s8 3 8 7"></path>
+              <path d="M3 15h18v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2Z"></path>
+            </svg>
+            <span>Food &amp; Snack</span>
+          </button>
           <button type="button" class="pill-btn pill-fav" data-category="__FAVORIT__">
             <span>&#9829; Favorit</span>
             <span class="fav-count-pill" id="favCountBadge">0</span>
@@ -3690,26 +4001,34 @@
 
           <div class="stats-grid-4">
             <div class="stat-box">
+              <span class="stat-mini-label">PENGALAMAN</span>
               <strong id="statExperience">10+</strong>
-              <span>Tahun Pengalaman</span>
+              <span>Tahun Meracik</span>
             </div>
             <div class="stat-box">
-              <strong id="statVarieties">25+</strong>
-              <span>Varietas Kopi</span>
+              <span class="stat-mini-label">REKOMENDASI</span>
+              <strong id="statVarieties">20+</strong>
+              <span>Menu &amp; Varietas</span>
             </div>
             <div class="stat-box">
+              <span class="stat-mini-label">KOMUNITAS</span>
               <strong id="statCustomers">50K+</strong>
               <span>Pelanggan Puas</span>
             </div>
             <div class="stat-box">
+              <span class="stat-mini-label">ULASAN NYATA</span>
               <strong id="statRating">4.9</strong>
               <span>Rating Pelanggan</span>
             </div>
           </div>
 
-          <a href="#menuSection" class="btn btn-terracotta">
+          <a href="#menuSection" class="btn btn-terracotta btn-hero-coffee">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+            </svg>
             <span>Jelajahi Racikan Kami</span>
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="icon-sm btn-arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
@@ -3723,14 +4042,14 @@
             <path d="M54 66 C34 58, 22 44, 18 28 C36 32, 50 44, 54 66 Z" stroke="#D6A87C" stroke-opacity="0.4" stroke-width="1.2"></path>
             <path d="M62 72 C74 52, 92 42, 108 44 C98 62, 82 72, 62 72 Z" stroke="#D6A87C" stroke-opacity="0.35" stroke-width="1.2"></path>
           </svg>
+          <div class="about-badge-pill">100% Arabika Pilihan</div>
           <div class="about-visual-card organic-pebble-frame">
             <img
               id="aboutPhotoImg"
               class="about-photo"
-              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
+              src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg"
               alt="Barista menyiapkan latte art kopi spesialti"
               loading="lazy"
-              referrerpolicy="no-referrer"
             >
           </div>
         </div>
@@ -3838,10 +4157,9 @@
               <img
                 id="interiorPhotoImg"
                 class="ambience-photo"
-                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80"
+                src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-dark-amber.jpg"
                 alt="Suasana Cozy Lounge Roast &amp; Brew Coffee"
                 loading="lazy"
-                referrerpolicy="no-referrer"
               >
               <div class="lounge-badge-row">
                 <span class="lounge-chip">High-Speed Wi-Fi</span>
@@ -3912,25 +4230,34 @@
     <section class="section-pad cta-section">
       <div class="container">
         <div class="cta-banner">
+          <div class="cta-bg-ambient" aria-hidden="true"></div>
           <div class="cta-text">
+            <span class="section-kicker">RACIKAN SPESIAL HARI INI &bull; QRIS &amp; STRUK INSTAN</span>
             <h2>Siap Menikmati Kopi Sempurna Hari Ini?</h2>
-            <p>Pesan langsung untuk Dine-In, Takeaway, atau Delivery dan dapatkan struk digital seketika.</p>
-            <button type="button" class="btn btn-gold btn-lg" id="btnBannerOrder">
-              <span>Pesan Sekarang</span>
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
+            <p>Pilih racikan kopi, teh, atau pendamping hangat untuk Dine-In, Takeaway, maupun Delivery dengan pembayaran QRIS real &amp; pelacakan langsung.</p>
+            <div class="cta-btn-group">
+              <button type="button" class="btn btn-gold btn-lg btn-hero-coffee" id="btnBannerOrder">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                </svg>
+                <span>Pesan Sekarang</span>
+                <svg class="icon-sm btn-arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" id="btnBannerPromoShare">Lihat Promo &amp; QR</button>
+            </div>
           </div>
           <div class="cta-art">
+            <span class="cta-art-tag">Ready in 5 Mins</span>
             <img
               id="ctaPhotoImg"
               class="cta-photo"
-              src="https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=900&q=85"
-              alt="Secangkir kopi hangat dan biji kopi pilihan"
+              src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg"
+              alt="Secangkir latte art hangat dan croissant segar"
               loading="lazy"
-              referrerpolicy="no-referrer"
             >
           </div>
         </div>
@@ -3942,15 +4269,15 @@
       <div class="container footer-grid">
         <div class="footer-brand">
           <div class="brand-logo">
-            <span class="brand-crest brand-crest-exclusive" aria-hidden="true">
-              <svg id="footerCrestSvg" class="brand-crest-svg" viewBox="0 0 64 64" fill="none">
+            <span class="brand-crest brand-crest-exclusive brand-crest-medallion" aria-hidden="true">
+              <svg id="footerCrestSvg" class="brand-crest-svg hidden" viewBox="0 0 64 64" fill="none">
                 <circle cx="32" cy="32" r="29" stroke="var(--gold)" stroke-opacity="0.72" stroke-width="1.3"></circle>
                 <polygon points="32,5 56,18 56,46 32,59 8,46 8,18" stroke="var(--gold)" stroke-opacity="0.35" stroke-width="1" fill="rgba(214,168,124,0.06)"></polygon>
                 <path d="M24 14 C26 11, 29 11, 30 14 M34 13 C36 10, 39 10, 40 13" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.85"></path>
                 <text id="footerMonogram" x="32" y="37" text-anchor="middle" fill="#FAF3EA" font-family="Cormorant Garamond, Georgia, serif" font-size="20" font-weight="700" letter-spacing="1">RB</text>
                 <path d="M22 47 H42" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round"></path>
               </svg>
-              <img id="footerLogoImg" class="brand-emblem-img hidden" alt="Logo Kedai Kopi">
+              <img id="footerLogoImg" class="brand-emblem-img" src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg" alt="Logo Roast &amp; Brew Coffee">
             </span>
             <span class="brand-stack">
               <span class="brand-text" id="footerBrandName">Roast &amp; Brew Coffee</span>
@@ -3976,10 +4303,11 @@
         <div>
           <h4>Kategori Menu</h4>
           <ul class="footer-list">
-            <li><a href="#menuSection" data-footer-cat="Hot Coffee">Hot Coffee</a></li>
-            <li><a href="#menuSection" data-footer-cat="Iced Coffee">Iced Coffee</a></li>
+            <li><a href="#menuSection" data-footer-cat="Coffee Based">Coffee Based</a></li>
+            <li><a href="#menuSection" data-footer-cat="Signature Iced">Signature Iced</a></li>
             <li><a href="#menuSection" data-footer-cat="Non-Coffee">Non-Coffee</a></li>
-            <li><a href="#menuSection" data-footer-cat="Pastry &amp; Snack">Pastry &amp; Snack</a></li>
+            <li><a href="#menuSection" data-footer-cat="Tea &amp; Refresher">Tea &amp; Refresher</a></li>
+            <li><a href="#menuSection" data-footer-cat="Food &amp; Snack">Food &amp; Snack</a></li>
           </ul>
         </div>
 
@@ -4027,7 +4355,7 @@
       <!-- Peringatan Otomatis Jika Backend GAS Belum Di-Deploy ke Versi Terbaru -->
       <div id="adminBackendMismatchBanner" class="admin-sync-alert hidden" role="alert">
         <strong>Backend Google Apps Script masih menjalankan versi lama!</strong>
-        <span>Foto JPG penuh, QRIS, &amp; Pelacakan Order belum bisa tersimpan karena endpoint <code id="adminGasEndpointEcho">/exec</code> belum menjalankan versi terbaru (<code>2026.12.18-v4</code>). Salin ulang <code>code.gs</code>, lalu di Apps Script klik <strong>Terapkan &gt; Kelola penerapan &gt; Edit (pensil) &gt; Versi: Versi baru &gt; Terapkan</strong>.</span>
+        <span>Foto JPG penuh, QRIS, &amp; sinkronisasi 20 menu baru bisa tersimpan ke Google Sheets setelah Anda menyalin ulang <code>code.gs</code> &amp; <code>setup.gs</code> terbaru ke Apps Script lalu memilih <strong>Terapkan &gt; Kelola penerapan &gt; Edit (pensil) &gt; Versi: Versi baru &gt; Terapkan</strong> (target <code>2026.12.18-v5</code> di <code id="adminGasEndpointEcho">/exec</code>).</span>
         <div class="admin-sync-tools">
           <input type="url" id="adminCustomGasUrlInput" class="form-input" placeholder="Atau tempel URL /exec baru jika Anda membuat Deployment Baru">
           <button type="button" class="btn btn-gold btn-sm" id="btnSaveCustomGasUrl">Simpan &amp; Uji URL</button>
@@ -4186,19 +4514,23 @@
             </div>
             <select id="adminMenuCatFilter" class="form-select">
               <option value="Semua">Semua Kategori</option>
-              <option value="Hot Coffee">Hot Coffee</option>
-              <option value="Iced Coffee">Iced Coffee</option>
+              <option value="Coffee Based">Coffee Based</option>
+              <option value="Signature Iced">Signature Iced</option>
               <option value="Non-Coffee">Non-Coffee</option>
-              <option value="Pastry &amp; Snack">Pastry &amp; Snack</option>
+              <option value="Tea &amp; Refresher">Tea &amp; Refresher</option>
+              <option value="Food &amp; Snack">Food &amp; Snack</option>
             </select>
           </div>
-          <button type="button" class="btn btn-gold btn-sm" id="btnAddNewMenu">
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            <span>Tambah Menu Baru</span>
-          </button>
+          <div class="table-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btnSync20Menus" title="Perbarui daftar MenuKopi menjadi 20 menu rekomendasi standar café modern">Terapkan 20 Menu Rekomendasi</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btnAddNewMenu">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Tambah Menu Baru</span>
+            </button>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -4723,8 +5055,8 @@
         <div id="receiptLiveTracker" class="live-tracker-box no-print"></div>
         <div class="receipt-paper" id="receiptPrintable">
           <div class="receipt-head">
-            <div id="rcptLogoCrest" class="receipt-crest-badge">RB</div>
-            <img id="rcptLogoImg" class="receipt-emblem-img hidden" alt="Logo Struk">
+            <div id="rcptLogoCrest" class="receipt-crest-badge hidden">RB</div>
+            <img id="rcptLogoImg" class="receipt-emblem-img" src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg" alt="Logo Struk">
             <h4 id="rcptBrandName">Roast &amp; Brew Coffee</h4>
             <p id="rcptAddress">Jl. Senopati Artisan No. 88, Jakarta Selatan</p>
             <p id="rcptHours" class="muted-note" style="font-size:0.75rem;"></p>
@@ -4778,10 +5110,11 @@
           <label class="field-group">
             <span>Kategori *</span>
             <select id="mnuKategori" class="form-select">
-              <option value="Hot Coffee">Hot Coffee</option>
-              <option value="Iced Coffee">Iced Coffee</option>
+              <option value="Coffee Based">Coffee Based</option>
+              <option value="Signature Iced">Signature Iced</option>
               <option value="Non-Coffee">Non-Coffee</option>
-              <option value="Pastry &amp; Snack">Pastry &amp; Snack</option>
+              <option value="Tea &amp; Refresher">Tea &amp; Refresher</option>
+              <option value="Food &amp; Snack">Food &amp; Snack</option>
             </select>
           </label>
           <label class="field-group">
@@ -4886,38 +5219,27 @@
         </div>
 
         <div class="detail-flavor-box">
-          <span class="section-kicker" style="margin-bottom:4px;">DESKRIPSI &amp; KARAKTER RASA</span>
+          <div class="detail-flavor-head">
+            <span class="section-kicker" style="margin-bottom:0;">KOMPOSISI &amp; KARAKTER RASA</span>
+            <span class="detail-cup-std" id="detailCupInfo">Standar Cup</span>
+          </div>
           <p id="detailKomposisi" class="detail-desc-text"></p>
         </div>
 
         <div class="customizer-section" id="detailCustomizerBox">
           <div class="field-group">
-            <span>Coffee Size</span>
-            <div class="option-grid-3" id="detailSizeGroup">
-              <button type="button" class="option-pill active" data-size="Small" data-fee="0">Small<small>+Rp 0</small></button>
-              <button type="button" class="option-pill" data-size="Medium" data-fee="3000">Medium<small>+Rp 3.000</small></button>
-              <button type="button" class="option-pill" data-size="Large" data-fee="6000">Large<small>+Rp 6.000</small></button>
-            </div>
+            <span id="detailSizeLabel">Ukuran Cup</span>
+            <div class="option-grid-3" id="detailSizeGroup"></div>
           </div>
 
-          <div class="two-col-row">
-            <div class="field-group">
-              <span>Level Gula</span>
-              <div class="option-grid-3" id="detailSugarGroup">
-                <button type="button" class="option-pill active" data-sugar="Normal">Normal</button>
-                <button type="button" class="option-pill" data-sugar="Less Sugar">Less</button>
-                <button type="button" class="option-pill" data-sugar="No Sugar">No Sugar</button>
-              </div>
-            </div>
+          <div class="field-group">
+            <span id="detailSugarLabel">Level Gula</span>
+            <div class="option-grid-3" id="detailSugarGroup"></div>
+          </div>
 
-            <div class="field-group">
-              <span>Tambahan</span>
-              <div class="option-grid-3" id="detailAddonGroup">
-                <button type="button" class="option-pill active" data-addon="Standar" data-fee="0">Standar</button>
-                <button type="button" class="option-pill" data-addon="Extra Shot" data-fee="6000">+Shot<small>+6rb</small></button>
-                <button type="button" class="option-pill" data-addon="Oat Milk" data-fee="7000">Oat<small>+7rb</small></button>
-              </div>
-            </div>
+          <div class="field-group">
+            <span id="detailAddonLabel">Tambahan</span>
+            <div class="option-grid-3" id="detailAddonGroup"></div>
           </div>
         </div>
 
@@ -5135,14 +5457,16 @@
 (function () {
   'use strict';
 
-  var PAGE_LIMIT_MENU = 12;
+  var PAGE_LIMIT_MENU = 20;
   var PAGE_LIMIT_ORDER = 10;
+  var DEFAULT_WALLPAPER_BASE = 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/';
+  var DEFAULT_BRAND_LOGO_URL = DEFAULT_WALLPAPER_BASE + 'logo-coffee-shop.jpg';
 
   var state = {
     settings: {
       NAMA_TOKO: 'Roast & Brew Coffee',
       BRAND_SUBTITLE: 'ARTISAN ROASTERY & ESPRESSO BAR',
-      LOGO_URL: '',
+      LOGO_URL: DEFAULT_BRAND_LOGO_URL,
       WARNA_UTAMA: '#D6A87C',
       WARNA_AKSEN: '#C96E42',
       WARNA_LATAR: '#0E0A08',
@@ -5156,16 +5480,16 @@
       QRIS_IMAGE_URL: '',
       TAHUN_BERDIRI: '2016',
       STAT_PENGALAMAN: '10+',
-      STAT_VARIETAS: '25+',
+      STAT_VARIETAS: '20+',
       STAT_PELANGGAN: '50K+',
       STAT_RATING: '4.9',
-      FOTO_BG_HERO: 'https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=1600&q=80',
-      FOTO_HERO: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85',
-      FOTO_ABOUT: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85',
-      FOTO_INTERIOR: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80',
-      FOTO_LOUNGE_2: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80',
-      FOTO_LOUNGE_3: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80',
-      FOTO_CTA: 'https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=900&q=85',
+      FOTO_BG_HERO: DEFAULT_WALLPAPER_BASE + 'hero-barista-brew.jpg',
+      FOTO_HERO: DEFAULT_WALLPAPER_BASE + 'hero-latte-croissant.jpg',
+      FOTO_ABOUT: DEFAULT_WALLPAPER_BASE + 'lounge-bar-counter.jpg',
+      FOTO_INTERIOR: DEFAULT_WALLPAPER_BASE + 'lounge-dark-amber.jpg',
+      FOTO_LOUNGE_2: DEFAULT_WALLPAPER_BASE + 'lounge-bar-counter.jpg',
+      FOTO_LOUNGE_3: DEFAULT_WALLPAPER_BASE + 'lounge-velvet-sofa.jpg',
+      FOTO_CTA: DEFAULT_WALLPAPER_BASE + 'hero-latte-croissant.jpg',
       URL_VIDEO_PROMO: '',
       URL_WEBAPP: '',
       SOSMED_IG: 'https://instagram.com/roastandbrew.coffee',
@@ -5532,7 +5856,7 @@
     if ($('footerMonogram')) $('footerMonogram').textContent = monogram;
     if ($('rcptLogoCrest')) $('rcptLogoCrest').textContent = monogram;
 
-    var customLogo = isValidMediaSource(s.LOGO_URL) ? s.LOGO_URL.trim() : '';
+    var customLogo = isValidMediaSource(s.LOGO_URL) ? s.LOGO_URL.trim() : DEFAULT_BRAND_LOGO_URL;
     if (customLogo) {
       if ($('brandCrestSvgNav')) $('brandCrestSvgNav').classList.add('hidden');
       if ($('footerCrestSvg')) $('footerCrestSvg').classList.add('hidden');
@@ -5658,35 +5982,35 @@
       list = [
         {
           id: 'PREVIEW-1',
-          nama: 'Caramel Velvet Cappuccino',
-          kategori: 'Hot Coffee',
-          komposisi: '20% espresso arabika pilihan, 40% steamed milk lembut, dan 40% micro-foam karamel.',
-          harga: 32000,
-          urlGambar: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80'
+          nama: 'Americano',
+          kategori: 'Coffee Based',
+          komposisi: 'Kopi hitam rasa ringan & clean (Espresso 30 ml + Air 120 ml • Cup 8 oz).',
+          harga: 20000,
+          urlGambar: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80'
         },
         {
           id: 'PREVIEW-2',
-          nama: 'Dark Belgian Mocha',
-          kategori: 'Hot Coffee',
-          komposisi: '30% espresso arabika, 60% cokelat hitam Belgia pekat, dan 10% steamed milk.',
-          harga: 36000,
-          urlGambar: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80'
+          nama: 'Café Latte',
+          kategori: 'Coffee Based',
+          komposisi: 'Kopi espresso dengan susu creamy & lembut (Espresso 30 ml + Susu 150 ml • Cup 8 oz).',
+          harga: 25000,
+          urlGambar: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80'
         },
         {
           id: 'PREVIEW-3',
-          nama: 'Uji Ceremonial Matcha Latte',
-          kategori: 'Non-Coffee',
-          komposisi: 'Pure matcha Uji grade A dipadu susu segar dingin dan krim lembut.',
-          harga: 37000,
-          urlGambar: 'https://images.unsplash.com/photo-1560148196-df61132466ce?auto=format&fit=crop&w=700&q=80'
+          nama: 'Aren Latte',
+          kategori: 'Signature Iced',
+          komposisi: 'Kopi susu manis gula aren Nusantara (Espresso 30 ml + Susu 150 ml + Gula Aren 25 ml).',
+          harga: 27000,
+          urlGambar: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80'
         },
         {
           id: 'PREVIEW-4',
-          nama: 'Iced Brown Sugar Espresso',
-          kategori: 'Iced Coffee',
-          komposisi: 'Double shot espresso, gula aren organik, dan susu segar dingin.',
-          harga: 34000,
-          urlGambar: 'https://images.unsplash.com/photo-1544517175-98e4cc2b461b?auto=format&fit=crop&w=700&q=80'
+          nama: 'Matcha Latte',
+          kategori: 'Non-Coffee',
+          komposisi: 'Matcha creamy berpadu susu segar (Matcha Powder 4 g + Susu 180 ml + Gula 15 ml).',
+          harga: 30000,
+          urlGambar: 'https://images.unsplash.com/photo-1560148196-df61132466ce?auto=format&fit=crop&w=700&q=80'
         }
       ];
       state.showcaseMenus = list;
@@ -5694,7 +6018,7 @@
 
     if (state.activeShowcaseIdx >= list.length) state.activeShowcaseIdx = 0;
     var activeItem = list[state.activeShowcaseIdx];
-    var fallbackImg = 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80';
+    var fallbackImg = DEFAULT_WALLPAPER_BASE + 'hero-latte-croissant.jpg';
     if ($('showcaseMainImg')) {
       $('showcaseMainImg').src = isValidMediaSource(activeItem.urlGambar) ? activeItem.urlGambar : fallbackImg;
     }
@@ -5724,18 +6048,18 @@
     var zones = [
       {
         title: 'Warm & Cozy Velvet Lounge',
-        desc: 'Sudut sofa kulit & velvet bernuansa lampu amber hangat untuk bekerja, meeting santai, dan berbincang akrab.',
-        img: isValidMediaSource(state.settings.FOTO_INTERIOR) ? state.settings.FOTO_INTERIOR : 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80'
+        desc: 'Sudut lampu amber gantung hangat & bar La Marzocco untuk bekerja santai, meeting privat, dan menikmati seduhan.',
+        img: isValidMediaSource(state.settings.FOTO_INTERIOR) ? state.settings.FOTO_INTERIOR : (DEFAULT_WALLPAPER_BASE + 'lounge-dark-amber.jpg')
       },
       {
         title: 'Artisan Espresso & Slow Bar',
-        desc: 'Nikmati aroma ekstraksi espresso segar dan manual brew V60 langsung di bar bernuansa marmer gelap.',
-        img: isValidMediaSource(state.settings.FOTO_LOUNGE_2) ? state.settings.FOTO_LOUNGE_2 : 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80'
+        desc: 'Nikmati aroma ekstraksi espresso segar, etalase croissant hangat, dan interaksi langsung di meja bar modern.',
+        img: isValidMediaSource(state.settings.FOTO_LOUNGE_2) ? state.settings.FOTO_LOUNGE_2 : (DEFAULT_WALLPAPER_BASE + 'lounge-bar-counter.jpg')
       },
       {
-        title: 'Quiet Roasting & Work Corner',
-        desc: 'Meja tenang dilengkapi stop kontak dan Wi-Fi kencang untuk fokus berkarya sambil ditemani kopi spesialti.',
-        img: isValidMediaSource(state.settings.FOTO_LOUNGE_3) ? state.settings.FOTO_LOUNGE_3 : 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80'
+        title: 'Quiet Leather & Coffee Corner',
+        desc: 'Sofa kulit hangat di bawah pencahayaan lembut untuk fokus berkarya sambil ditemani kopi spesialti.',
+        img: isValidMediaSource(state.settings.FOTO_LOUNGE_3) ? state.settings.FOTO_LOUNGE_3 : (DEFAULT_WALLPAPER_BASE + 'lounge-velvet-sofa.jpg')
       }
     ];
     var idx = Math.max(0, Math.min(zones.length - 1, state.activeLoungeIdx || 0));
@@ -5784,29 +6108,29 @@
 
     var slides = [
       {
-        img: isValidMediaSource(state.settings.FOTO_BG_HERO) ? state.settings.FOTO_BG_HERO : 'https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=1200&q=80',
-        title: '01 • Origin Single Beans',
-        sub: 'Biji arabika petik merah dari dataran tinggi Nusantara'
+        img: isValidMediaSource(state.settings.FOTO_BG_HERO) ? state.settings.FOTO_BG_HERO : (DEFAULT_WALLPAPER_BASE + 'hero-barista-brew.jpg'),
+        title: '01 • Precision Espresso Pull',
+        sub: 'Ekstraksi 30 ml espresso arabika kaya crema keemasan'
       },
       {
-        img: isValidMediaSource(state.settings.FOTO_CTA) ? state.settings.FOTO_CTA : 'https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=900&q=85',
-        title: '02 • Small-Batch Roasting',
-        sub: 'Dipanggang harian untuk aroma karamel & cokelat gelap'
+        img: isValidMediaSource(state.settings.FOTO_CTA) ? state.settings.FOTO_CTA : (DEFAULT_WALLPAPER_BASE + 'hero-latte-croissant.jpg'),
+        title: '02 • Latte Art & Fresh Pastry',
+        sub: 'Perpaduan micro-foam lembut dengan croissant panggang harian'
       },
       {
-        img: isValidMediaSource(state.settings.FOTO_LOUNGE_2) ? state.settings.FOTO_LOUNGE_2 : 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80',
-        title: '03 • Golden Crema Extraction',
-        sub: 'Ekstraksi presisi menghasilkan crema lembut kaya rasa'
+        img: isValidMediaSource(state.settings.FOTO_LOUNGE_2) ? state.settings.FOTO_LOUNGE_2 : (DEFAULT_WALLPAPER_BASE + 'lounge-bar-counter.jpg'),
+        title: '03 • Modern Espresso Counter',
+        sub: 'Racikan 20 menu rekomendasi café siap saji tanpa antre'
       },
       {
-        img: isValidMediaSource(state.settings.FOTO_ABOUT) ? state.settings.FOTO_ABOUT : 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85',
-        title: '04 • Velvet Micro-Foam Pour',
-        sub: 'Tuangan seni latte art oleh barista berpengalaman'
+        img: isValidMediaSource(state.settings.FOTO_INTERIOR) ? state.settings.FOTO_INTERIOR : (DEFAULT_WALLPAPER_BASE + 'lounge-dark-amber.jpg'),
+        title: '04 • Warm Amber Atmosphere',
+        sub: 'Pencahayaan lembut untuk momen santai maupun bekerja produktif'
       },
       {
-        img: isValidMediaSource(state.settings.FOTO_INTERIOR) ? state.settings.FOTO_INTERIOR : 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80',
-        title: '05 • Cozy Lounge & Fast Order',
-        sub: 'Nikmati langsung di lounge nyaman atau pesan via QRIS real'
+        img: isValidMediaSource(state.settings.FOTO_LOUNGE_3) ? state.settings.FOTO_LOUNGE_3 : (DEFAULT_WALLPAPER_BASE + 'lounge-velvet-sofa.jpg'),
+        title: '05 • Order Easily via QRIS Real',
+        sub: 'Pesan dari meja atau delivery dengan pelacakan langsung'
       }
     ];
 
@@ -5851,13 +6175,16 @@
   function buildCupFallbackSvg(kategori) {
     var cupColor = '#2A1D16';
     var accentColor = '#D6A87C';
-    if (kategori === 'Iced Coffee') {
+    if (kategori === 'Signature Iced' || kategori === 'Iced Coffee') {
       cupColor = '#1E2528';
       accentColor = '#8CC4D8';
     } else if (kategori === 'Non-Coffee') {
       cupColor = '#1D2920';
       accentColor = '#86C48D';
-    } else if (kategori === 'Pastry & Snack') {
+    } else if (kategori === 'Tea & Refresher') {
+      cupColor = '#25261A';
+      accentColor = '#E2C96B';
+    } else if (kategori === 'Food & Snack' || kategori === 'Pastry & Snack') {
       cupColor = '#332214';
       accentColor = '#E6B27A';
     }
@@ -5946,6 +6273,7 @@
       imgHtml +
       '<span class="cat-chip">' + escapeHtml(item.kategori) + '</span>' +
       '<span class="rating-badge">' + starIcon + ' ' + Number(item.rating || 4.8).toFixed(1) + '</span>' +
+      '<span class="drink-tap-hint">Ketuk untuk Racik</span>' +
       '<button type="button" class="card-fav-btn' + (isFav ? ' is-fav' : '') + '" data-action="toggle-fav" data-id="' + escapeHtml(item.id) + '" title="Simpan Favorit" aria-label="Favorit ' + escapeHtml(item.nama) + '">' +
       heartIcon +
       '</button>' +
@@ -6216,6 +6544,108 @@
    * CART & CHECKOUT SIMULATION
    * ========================================================= */
 
+  function getCustomizerSchemaForCategory(kategori, nama) {
+    var kat = String(kategori || '').trim();
+    var nm = String(nama || '').toLowerCase();
+
+    if (kat === 'Food & Snack' || kat === 'Pastry & Snack') {
+      return {
+        cupStd: 'Sajian Hangat & Segar',
+        sizeLabel: 'Porsi / Penyajian',
+        sizes: [
+          { value: 'Reguler', label: 'Reguler', sub: 'Porsi Standar', fee: 0 },
+          { value: 'Upsize', label: 'Upsize / Extra', sub: '+Rp 6.000', fee: 6000 }
+        ],
+        sugarLabel: 'Pilihan Rasa / Saus',
+        sugars: [
+          { value: 'Original', label: 'Original' },
+          { value: 'Sambal / Mayo', label: 'Sambal / Mayo' },
+          { value: 'Pedas Mantap', label: 'Pedas Mantap' }
+        ],
+        addonLabel: 'Tambahan Spesial',
+        addons: [
+          { value: 'Standar', label: 'Tanpa Extra', sub: '+Rp 0', fee: 0 },
+          { value: 'Extra Keju', label: 'Extra Keju', sub: '+Rp 4.000', fee: 4000 }
+        ]
+      };
+    }
+
+    if (kat === 'Tea & Refresher') {
+      return {
+        cupStd: 'Cup 12–16 oz (350–473 ml)',
+        sizeLabel: 'Ukuran Cup',
+        sizes: [
+          { value: 'Regular', label: 'Regular', sub: '12 oz • +Rp 0', fee: 0 },
+          { value: 'Large 16 oz', label: 'Large', sub: '16 oz • +Rp 4.000', fee: 4000 }
+        ],
+        sugarLabel: 'Level Gula & Es',
+        sugars: [
+          { value: 'Normal', label: 'Normal' },
+          { value: 'Less Sugar', label: 'Less Sugar' },
+          { value: 'Less Ice', label: 'Less Ice' }
+        ],
+        addonLabel: 'Tambahan Segar',
+        addons: [
+          { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
+          { value: 'Extra Buah', label: 'Extra Buah', sub: '+Rp 3.000', fee: 3000 },
+          { value: 'Mint & Lime', label: 'Mint & Lime', sub: '+Rp 3.000', fee: 3000 }
+        ]
+      };
+    }
+
+    if (kat === 'Non-Coffee') {
+      return {
+        cupStd: 'Cup 16 oz / 473 ml',
+        sizeLabel: 'Ukuran Cup',
+        sizes: [
+          { value: 'Regular', label: 'Regular', sub: '12 oz • +Rp 0', fee: 0 },
+          { value: 'Large 16 oz', label: 'Large', sub: '16 oz • +Rp 4.000', fee: 4000 }
+        ],
+        sugarLabel: 'Level Gula',
+        sugars: [
+          { value: 'Normal', label: 'Normal' },
+          { value: 'Less Sugar', label: 'Less Sugar' },
+          { value: 'No Sugar', label: 'No Sugar' }
+        ],
+        addonLabel: 'Tambahan Creamy',
+        addons: [
+          { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
+          { value: 'Oat Milk', label: 'Oat Milk', sub: '+Rp 6.000', fee: 6000 },
+          { value: 'Salted Cream', label: 'Salted Cream', sub: '+Rp 5.000', fee: 5000 }
+        ]
+      };
+    }
+
+    var coffeeCup = 'Hot Cup 8 oz / 240 ml';
+    if (kat === 'Signature Iced' || kat === 'Iced Coffee' || nm.indexOf('iced') !== -1 || nm.indexOf('cold') !== -1) {
+      coffeeCup = 'Iced Cup 12–16 oz';
+    } else if (nm.indexOf('espresso') !== -1) {
+      coffeeCup = 'Espresso Cup 60–90 ml';
+    }
+
+    return {
+      cupStd: coffeeCup,
+      sizeLabel: 'Ukuran Cup',
+      sizes: [
+        { value: 'Regular', label: 'Regular', sub: '8–12 oz • +Rp 0', fee: 0 },
+        { value: 'Medium', label: 'Medium', sub: '12 oz • +Rp 3.000', fee: 3000 },
+        { value: 'Large', label: 'Large', sub: '16 oz • +Rp 5.000', fee: 5000 }
+      ],
+      sugarLabel: 'Level Gula',
+      sugars: [
+        { value: 'Normal', label: 'Normal' },
+        { value: 'Less Sugar', label: 'Less Sugar' },
+        { value: 'No Sugar', label: 'No Sugar' }
+      ],
+      addonLabel: 'Tambahan Racikan',
+      addons: [
+        { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
+        { value: 'Extra Espresso', label: '+Espresso Shot', sub: '+Rp 5.000', fee: 5000 },
+        { value: 'Oat Milk', label: 'Oat Milk', sub: '+Rp 6.000', fee: 6000 }
+      ]
+    };
+  }
+
   function syncCartWithLiveMenus() {
     if (!state.cart || !state.cart.length) return;
     var allLive = (state.popularMenus || []).concat(state.catalogMenus || []).concat(state.adminMenus || []);
@@ -6224,8 +6654,8 @@
     for (var i = 0; i < allLive.length; i++) {
       map[allLive[i].id] = allLive[i];
     }
-    var sizeFees = { Small: 0, Regular: 0, Medium: 3000, Large: 6000 };
-    var addonFees = { Standar: 0, 'Extra Shot': 6000, 'Oat Milk': 7000 };
+    var sizeFees = { Regular: 0, Small: 0, Reguler: 0, Medium: 3000, Large: 5000, 'Large 16 oz': 4000, Upsize: 6000 };
+    var addonFees = { Standar: 0, 'Saus Sambal / Mayo': 0, 'Extra Espresso': 5000, 'Extra Shot': 6000, 'Oat Milk': 6000, 'Salted Cream': 5000, 'Extra Buah': 3000, 'Mint & Lime': 3000, 'Extra Keju': 4000 };
     var changed = false;
     var nextCart = [];
     for (var j = 0; j < state.cart.length; j++) {
@@ -6235,9 +6665,8 @@
         changed = true;
         continue;
       }
-      var isDrink = m.kategori !== 'Pastry & Snack';
-      var sFee = isDrink ? (sizeFees[c.size] || 0) : 0;
-      var aFee = isDrink ? (addonFees[c.addon] || 0) : 0;
+      var sFee = sizeFees[c.size] || 0;
+      var aFee = addonFees[c.addon] || 0;
       var latestPrice = (Number(m.harga) || 0) + sFee + aFee;
       if (c.harga !== latestPrice || c.nama !== m.nama) {
         c.harga = latestPrice;
@@ -6265,21 +6694,22 @@
     if (!menu) return;
     options = options || {};
 
-    var isDrink = menu.kategori !== 'Pastry & Snack';
-    var size = isDrink ? (options.size || 'Small') : 'Small';
-    var sizeFee = isDrink ? (Number(options.sizeFee) || 0) : 0;
-    var sugar = isDrink ? (options.sugar || 'Normal') : 'Normal';
-    var addon = isDrink ? (options.addon || 'Standar') : 'Standar';
-    var addonFee = isDrink ? (Number(options.addonFee) || 0) : 0;
+    var schema = getCustomizerSchemaForCategory(menu.kategori, menu.nama);
+    var defaultSize = schema.sizes[0].value;
+    var defaultSugar = schema.sugars[0].value;
+    var defaultAddon = schema.addons[0].value;
+
+    var size = options.size || defaultSize;
+    var sizeFee = Number(options.sizeFee) || 0;
+    var sugar = options.sugar || defaultSugar;
+    var addon = options.addon || defaultAddon;
+    var addonFee = Number(options.addonFee) || 0;
     var addQty = Math.max(1, parseInt(options.qty, 10) || 1);
 
-    var variantLabel = '';
-    if (isDrink) {
-      var vParts = [size];
-      if (sugar !== 'Normal') vParts.push(sugar);
-      if (addon !== 'Standar') vParts.push(addon);
-      variantLabel = vParts.join(' \u2022 ');
-    }
+    var vParts = [size];
+    if (sugar !== defaultSugar) vParts.push(sugar);
+    if (addon !== defaultAddon) vParts.push(addon);
+    var variantLabel = vParts.join(' \u2022 ');
 
     var cartKey = menu.id + '|' + size + '|' + sugar + '|' + addon;
     var unitPrice = (Number(menu.harga) || 0) + sizeFee + addonFee;
@@ -6324,16 +6754,61 @@
     renderCart();
   }
 
+  function renderDetailCustomizerGroups(schema) {
+    if ($('detailCupInfo')) $('detailCupInfo').textContent = schema.cupStd;
+    if ($('detailSizeLabel')) $('detailSizeLabel').textContent = schema.sizeLabel;
+    if ($('detailSugarLabel')) $('detailSugarLabel').textContent = schema.sugarLabel;
+    if ($('detailAddonLabel')) $('detailAddonLabel').textContent = schema.addonLabel;
+
+    var sizeWrap = $('detailSizeGroup');
+    if (sizeWrap) {
+      sizeWrap.classList.toggle('option-grid-2', schema.sizes.length === 2);
+      var sh = '';
+      for (var i = 0; i < schema.sizes.length; i++) {
+        var sz = schema.sizes[i];
+        sh += '<button type="button" class="option-pill' + (i === 0 ? ' active' : '') + '" data-size="' + escapeHtml(sz.value) + '" data-fee="' + sz.fee + '">' +
+          escapeHtml(sz.label) + '<small>' + escapeHtml(sz.sub) + '</small></button>';
+      }
+      sizeWrap.innerHTML = sh;
+    }
+
+    var sugarWrap = $('detailSugarGroup');
+    if (sugarWrap) {
+      sugarWrap.classList.toggle('option-grid-2', schema.sugars.length === 2);
+      var gh = '';
+      for (var j = 0; j < schema.sugars.length; j++) {
+        var sg = schema.sugars[j];
+        gh += '<button type="button" class="option-pill' + (j === 0 ? ' active' : '') + '" data-sugar="' + escapeHtml(sg.value) + '">' +
+          escapeHtml(sg.label) + '</button>';
+      }
+      sugarWrap.innerHTML = gh;
+    }
+
+    var addonWrap = $('detailAddonGroup');
+    if (addonWrap) {
+      addonWrap.classList.toggle('option-grid-2', schema.addons.length === 2);
+      var ah = '';
+      for (var k = 0; k < schema.addons.length; k++) {
+        var ad = schema.addons[k];
+        ah += '<button type="button" class="option-pill' + (k === 0 ? ' active' : '') + '" data-addon="' + escapeHtml(ad.value) + '" data-fee="' + ad.fee + '">' +
+          escapeHtml(ad.label) + '<small>' + escapeHtml(ad.sub) + '</small></button>';
+      }
+      addonWrap.innerHTML = ah;
+    }
+  }
+
   function openMenuDetailModal(menuId) {
     var menu = findMenuById(menuId);
     if (!menu) return;
+    var schema = getCustomizerSchemaForCategory(menu.kategori, menu.nama);
     state.detailModal = {
       menu: menu,
-      size: 'Small',
-      sizeFee: 0,
-      sugar: 'Normal',
-      addon: 'Standar',
-      addonFee: 0,
+      schema: schema,
+      size: schema.sizes[0].value,
+      sizeFee: schema.sizes[0].fee,
+      sugar: schema.sugars[0].value,
+      addon: schema.addons[0].value,
+      addonFee: schema.addons[0].fee,
       qty: 1
     };
 
@@ -6360,8 +6835,8 @@
       mediaSlot.innerHTML = buildCupFallbackSvg(menu.kategori);
     }
 
-    var isDrink = menu.kategori !== 'Pastry & Snack';
-    $('detailCustomizerBox').classList.toggle('hidden', !isDrink);
+    renderDetailCustomizerGroups(schema);
+    $('detailCustomizerBox').classList.remove('hidden');
     updateMenuDetailUi();
     var modalEl = $('menuDetailModal');
     modalEl.classList.remove('hidden');
@@ -6393,8 +6868,7 @@
     }
 
     $('detailQtyVal').textContent = String(dm.qty);
-    var isDrink = dm.menu.kategori !== 'Pastry & Snack';
-    var unitPrice = (Number(dm.menu.harga) || 0) + (isDrink ? (dm.sizeFee + dm.addonFee) : 0);
+    var unitPrice = (Number(dm.menu.harga) || 0) + (Number(dm.sizeFee) || 0) + (Number(dm.addonFee) || 0);
     $('btnDetailAddToCart').textContent = 'Tambah ke Keranjang \u2022 ' + formatRupiah(unitPrice * dm.qty);
   }
 
@@ -7365,7 +7839,7 @@
     var banner = $('adminBackendMismatchBanner');
     if (!banner || !hasGasBridge() || !res) return;
     if (res.apiVersion !== undefined) state.backendApiVersion = res.apiVersion;
-    var ok = res.apiVersion === '2026.12.18-v4';
+    var ok = res.apiVersion === '2026.12.18-v5';
     banner.classList.toggle('hidden', ok);
     if ($('adminGasEndpointEcho') && getGasHttpEndpoint()) {
       $('adminGasEndpointEcho').textContent = getGasHttpEndpoint();
@@ -7602,6 +8076,38 @@
         showToast(err.message, 'error');
       });
     });
+  }
+
+  function syncRecommendedMenusAdmin() {
+    showConfirm(
+      'Terapkan 20 Menu Rekomendasi',
+      'Daftar MenuKopi akan diperbarui menjadi 20 menu rekomendasi café modern (5 kategori presisi x 4 menu). Riwayat pesanan tetap aman. Lanjutkan?',
+      function () {
+        var btn = $('btnSync20Menus');
+        if (btn) setBtnLoading(btn, true, 'Menyinkronkan...');
+        runGas('syncRecommendedMenus', [state.adminPin], function (res) {
+          if (btn) setBtnLoading(btn, false);
+          if (res && res.success && res.menus && res.menus.items) {
+            state.adminMenus = res.menus.items;
+            state.popularMenus = state.adminMenus.filter(function (x) {
+              return x.status === 'Tersedia' && x.populer === 'Ya';
+            });
+            state.catalogMenus = state.adminMenus.filter(function (x) {
+              return x.status === 'Tersedia';
+            });
+            state.showcaseMenus = state.popularMenus.length ? state.popularMenus.slice(0, 4) : state.catalogMenus.slice(0, 4);
+            syncCartWithLiveMenus();
+            state.cache.storefrontLoaded = false;
+            state.cache.menuQueries = {};
+            renderAdminMenus();
+            showToast('Berhasil menerapkan ' + state.adminMenus.length + ' menu rekomendasi utama!', 'success');
+          }
+        }, function (err) {
+          if (btn) setBtnLoading(btn, false);
+          showToast(err.message, 'error');
+        });
+      }
+    );
   }
 
   function loadReportData(forceRefresh) {
@@ -7929,10 +8435,10 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (btnEl) setBtnLoading(btnEl, false);
-        if (d && d.apiVersion === '2026.12.18-v4') {
+        if (d && d.apiVersion === '2026.12.18-v5') {
           state.backendApiVersion = d.apiVersion;
           checkAdminBackendVersionAlert(d);
-          showToast('Koneksi GAS v2026.12.18-v4 AKTIF! Foto & QRIS siap disimpan.', 'success');
+          showToast('Koneksi GAS v2026.12.18-v5 AKTIF! Foto, QRIS & 20 Menu siap dipakai.', 'success');
           loadAdminOverview(true);
         } else {
           showToast('Server /exec masih versi lama (apiVersion: ' + ((d && d.apiVersion) || 'tidak ada') + '). Wajib Deploy New Version di Apps Script!', 'error');
@@ -8305,6 +8811,11 @@
         $('menuSection').scrollIntoView({ behavior: 'smooth' });
       }
     });
+    if ($('btnBannerPromoShare')) {
+      $('btnBannerPromoShare').addEventListener('click', function () {
+        openSharePromoModal('');
+      });
+    }
 
     $('btnHeroRefresh').addEventListener('click', function () {
       state.cache.storefrontLoaded = false;
@@ -8832,6 +9343,9 @@
       }
     });
 
+    if ($('btnSync20Menus')) {
+      $('btnSync20Menus').addEventListener('click', syncRecommendedMenusAdmin);
+    }
     $('btnAddNewMenu').addEventListener('click', function () {
       openMenuFormModal(null);
     });

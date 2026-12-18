@@ -82,7 +82,7 @@ function doGet(e) {
   var params = (e && e.parameter) ? e.parameter : {};
 
   if (params.api === 'ping') {
-    return jsonResponse_({ ok: true, service: 'Roast & Brew Coffee API', apiVersion: '2026.12.18-v4', timestamp: nowWib_() });
+    return jsonResponse_({ ok: true, service: 'Roast & Brew Coffee API', apiVersion: '2026.12.18-v5', timestamp: nowWib_() });
   }
   if (params.api === 'storefront') {
     var initPromo = sanitizeText_(params.promo || '', 40).toUpperCase();
@@ -129,6 +129,7 @@ function doPost(e) {
       updateOrderStatus: updateOrderStatus,
       saveMenu: saveMenu,
       deleteMenu: deleteMenu,
+      syncRecommendedMenus: syncRecommendedMenus,
       getReportData: getReportData,
       getAdminEngagementData: getAdminEngagementData,
       toggleReviewVisibility: toggleReviewVisibility,
@@ -383,7 +384,7 @@ function getSettingsMap_() {
   var result = {
     NAMA_TOKO: 'Roast & Brew Coffee',
     BRAND_SUBTITLE: 'ARTISAN ROASTERY & ESPRESSO BAR',
-    LOGO_URL: '',
+    LOGO_URL: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg',
     WARNA_UTAMA: '#D6A87C',
     WARNA_AKSEN: '#C96E42',
     WARNA_LATAR: '#0E0A08',
@@ -397,16 +398,16 @@ function getSettingsMap_() {
     QRIS_IMAGE_URL: '',
     TAHUN_BERDIRI: '2016',
     STAT_PENGALAMAN: '10+',
-    STAT_VARIETAS: '25+',
+    STAT_VARIETAS: '20+',
     STAT_PELANGGAN: '50K+',
     STAT_RATING: '4.9',
-    FOTO_BG_HERO: 'https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=1600&q=80',
-    FOTO_HERO: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85',
-    FOTO_ABOUT: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85',
-    FOTO_INTERIOR: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80',
-    FOTO_LOUNGE_2: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80',
-    FOTO_LOUNGE_3: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80',
-    FOTO_CTA: 'https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=900&q=85',
+    FOTO_BG_HERO: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-barista-brew.jpg',
+    FOTO_HERO: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg',
+    FOTO_ABOUT: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg',
+    FOTO_INTERIOR: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-dark-amber.jpg',
+    FOTO_LOUNGE_2: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg',
+    FOTO_LOUNGE_3: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-velvet-sofa.jpg',
+    FOTO_CTA: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg',
     URL_VIDEO_PROMO: '',
     URL_WEBAPP: '',
     SOSMED_IG: 'https://instagram.com/roastandbrew.coffee',
@@ -415,12 +416,31 @@ function getSettingsMap_() {
     SOSMED_YT: ''
   };
 
+  var legacyUnsplashUrls = {
+    'https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=1600&q=80': 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-barista-brew.jpg',
+    'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85': 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg',
+    'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85': 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg',
+    'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80': 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-dark-amber.jpg',
+    'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80': 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg',
+    'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80': 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-velvet-sofa.jpg',
+    'https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=900&q=85': 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg'
+  };
+
   if (sheet && sheet.getLastRow() > 1) {
     var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 3).getDisplayValues();
     rows.forEach(function (row) {
       var key = String(row[COL_SETTING.KUNCI] || '').trim();
+      var val = String(row[COL_SETTING.NILAI] || '').trim();
       if (key) {
-        result[key] = row[COL_SETTING.NILAI];
+        if (key === 'LOGO_URL' && !val) {
+          result[key] = result.LOGO_URL;
+        } else if (key.indexOf('FOTO_') === 0 && legacyUnsplashUrls[val]) {
+          result[key] = legacyUnsplashUrls[val];
+        } else if (key.indexOf('FOTO_') === 0 && !val) {
+          result[key] = result[key] || '';
+        } else {
+          result[key] = row[COL_SETTING.NILAI];
+        }
       }
     });
   }
@@ -443,7 +463,7 @@ function getInitialStorefrontData(initialPromoCode) {
   ensureInitializedLight_();
   var settings = getSettingsMap_();
   var popularResult = getMenus({ category: 'Semua', popularOnly: true, page: 1, limit: 12, includeUnavailable: false });
-  var menuResult = getMenus({ category: 'Semua', query: '', page: 1, limit: 12, includeUnavailable: false });
+  var menuResult = getMenus({ category: 'Semua', query: '', page: 1, limit: 20, includeUnavailable: false });
   var reviewResult = getReviews({ page: 1, limit: 6, includeHidden: false });
   var activePromo = null;
 
@@ -456,7 +476,7 @@ function getInitialStorefrontData(initialPromoCode) {
 
   return {
     success: true,
-    apiVersion: '2026.12.18-v4',
+    apiVersion: '2026.12.18-v5',
     settings: settings,
     popularMenus: popularResult.items,
     menus: menuResult,
@@ -582,9 +602,27 @@ function createOrder(payload) {
       }
     }
 
-    var sizeSurchargeMap = { Small: 0, Regular: 0, Medium: 3000, Large: 6000 };
-    var allowedSugars = ['Normal', 'Less Sugar', 'No Sugar'];
-    var addonSurchargeMap = { Standar: 0, 'Extra Shot': 6000, 'Oat Milk': 7000 };
+    var sizeSurchargeMap = {
+      Regular: 0,
+      Small: 0,
+      Reguler: 0,
+      Medium: 3000,
+      Large: 5000,
+      'Large 16 oz': 4000,
+      Upsize: 6000
+    };
+    var allowedSugars = ['Normal', 'Less Sugar', 'No Sugar', 'Less Ice', 'Original', 'Sambal / Mayo', 'Pedas Mantap'];
+    var addonSurchargeMap = {
+      Standar: 0,
+      'Saus Sambal / Mayo': 0,
+      'Extra Espresso': 5000,
+      'Extra Shot': 6000,
+      'Oat Milk': 6000,
+      'Salted Cream': 5000,
+      'Extra Buah': 3000,
+      'Mint & Lime': 3000,
+      'Extra Keju': 4000
+    };
 
     var verifiedItems = [];
     var summaryParts = [];
@@ -604,24 +642,23 @@ function createOrder(payload) {
         throw new Error('Maaf, menu "' + dbMenu.nama + '" sedang habis.');
       }
 
-      var isDrink = dbMenu.kategori !== 'Pastry & Snack';
-      var size = isDrink && sizeSurchargeMap.hasOwnProperty(reqItem.size) ? String(reqItem.size) : 'Small';
-      var sugar = isDrink && allowedSugars.indexOf(reqItem.sugar) !== -1 ? String(reqItem.sugar) : 'Normal';
-      var addon = isDrink && addonSurchargeMap.hasOwnProperty(reqItem.addon) ? String(reqItem.addon) : 'Standar';
+      var isFood = dbMenu.kategori === 'Food & Snack' || dbMenu.kategori === 'Pastry & Snack';
+      var defaultSize = isFood ? 'Reguler' : 'Regular';
+      var defaultSugar = isFood ? 'Original' : 'Normal';
+      var size = sizeSurchargeMap.hasOwnProperty(reqItem.size) ? String(reqItem.size) : defaultSize;
+      var sugar = allowedSugars.indexOf(reqItem.sugar) !== -1 ? String(reqItem.sugar) : defaultSugar;
+      var addon = addonSurchargeMap.hasOwnProperty(reqItem.addon) ? String(reqItem.addon) : 'Standar';
 
-      var sizeFee = isDrink ? sizeSurchargeMap[size] : 0;
-      var addonFee = isDrink ? addonSurchargeMap[addon] : 0;
+      var sizeFee = sizeSurchargeMap[size] || 0;
+      var addonFee = addonSurchargeMap[addon] || 0;
       var unitPrice = dbMenu.harga + sizeFee + addonFee;
       var subtotal = unitPrice * qty;
       totalHarga += subtotal;
 
-      var variantLabel = '';
-      if (isDrink) {
-        var vParts = [size];
-        if (sugar !== 'Normal') vParts.push(sugar);
-        if (addon !== 'Standar') vParts.push(addon);
-        variantLabel = vParts.join(' • ');
-      }
+      var vParts = [size];
+      if (sugar !== defaultSugar) vParts.push(sugar);
+      if (addon !== 'Standar') vParts.push(addon);
+      var variantLabel = vParts.join(' • ');
 
       var displayName = variantLabel ? (dbMenu.nama + ' [' + variantLabel + ']') : dbMenu.nama;
       verifiedItems.push({
@@ -1114,7 +1151,7 @@ function getAdminOverview(pinInput) {
 
   return {
     success: true,
-    apiVersion: '2026.12.18-v4',
+    apiVersion: '2026.12.18-v5',
     metrics: {
       omzetHariIni: omzetHariIni,
       pesananHariIni: pesananHariIni,
@@ -1315,6 +1352,35 @@ function deleteMenu(pinInput, menuId) {
 }
 
 /**
+ * Terapkan 20 Menu Rekomendasi Utama secara bersih di sheet MenuKopi (Admin)
+ */
+function syncRecommendedMenus(pinInput) {
+  assertAdminPin_(pinInput);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ensureSheetAndHeaders_(ss, 'MenuKopi', SHEET_SCHEMAS.MenuKopi);
+    var ym = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyyMM');
+    var nowWib = nowWib_();
+    var rows = getRecommendedMenusSeed_(ym, nowWib);
+    if (sheet.getLastRow() > 1) {
+      sheet.getRange(2, 1, sheet.getLastRow() - 1, 10).clearContent();
+    }
+    sheet.getRange(2, 1, rows.length, rows[0].length).setValues(rows);
+    SpreadsheetApp.flush();
+    return {
+      success: true,
+      apiVersion: '2026.12.18-v5',
+      total: rows.length,
+      menus: getMenus({ page: 1, limit: 100, includeUnavailable: true, category: 'Semua' })
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
  * Laporan Penjualan & Data Export CSV (Admin)
  */
 function getReportData(pinInput, startDate, endDate) {
@@ -1480,7 +1546,7 @@ function saveStoreSettings(pinInput, settingsPayload, newPin) {
     SpreadsheetApp.flush();
     return {
       success: true,
-      apiVersion: '2026.12.18-v4',
+      apiVersion: '2026.12.18-v5',
       settings: getSettingsMap_()
     };
   } finally {

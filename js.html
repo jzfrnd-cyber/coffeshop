@@ -2,14 +2,16 @@
 (function () {
   'use strict';
 
-  var PAGE_LIMIT_MENU = 12;
+  var PAGE_LIMIT_MENU = 20;
   var PAGE_LIMIT_ORDER = 10;
+  var DEFAULT_WALLPAPER_BASE = 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/';
+  var DEFAULT_BRAND_LOGO_URL = DEFAULT_WALLPAPER_BASE + 'logo-coffee-shop.jpg';
 
   var state = {
     settings: {
       NAMA_TOKO: 'Roast & Brew Coffee',
       BRAND_SUBTITLE: 'ARTISAN ROASTERY & ESPRESSO BAR',
-      LOGO_URL: '',
+      LOGO_URL: DEFAULT_BRAND_LOGO_URL,
       WARNA_UTAMA: '#D6A87C',
       WARNA_AKSEN: '#C96E42',
       WARNA_LATAR: '#0E0A08',
@@ -23,16 +25,16 @@
       QRIS_IMAGE_URL: '',
       TAHUN_BERDIRI: '2016',
       STAT_PENGALAMAN: '10+',
-      STAT_VARIETAS: '25+',
+      STAT_VARIETAS: '20+',
       STAT_PELANGGAN: '50K+',
       STAT_RATING: '4.9',
-      FOTO_BG_HERO: 'https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=1600&q=80',
-      FOTO_HERO: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85',
-      FOTO_ABOUT: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85',
-      FOTO_INTERIOR: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80',
-      FOTO_LOUNGE_2: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80',
-      FOTO_LOUNGE_3: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80',
-      FOTO_CTA: 'https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=900&q=85',
+      FOTO_BG_HERO: DEFAULT_WALLPAPER_BASE + 'hero-barista-brew.jpg',
+      FOTO_HERO: DEFAULT_WALLPAPER_BASE + 'hero-latte-croissant.jpg',
+      FOTO_ABOUT: DEFAULT_WALLPAPER_BASE + 'lounge-bar-counter.jpg',
+      FOTO_INTERIOR: DEFAULT_WALLPAPER_BASE + 'lounge-dark-amber.jpg',
+      FOTO_LOUNGE_2: DEFAULT_WALLPAPER_BASE + 'lounge-bar-counter.jpg',
+      FOTO_LOUNGE_3: DEFAULT_WALLPAPER_BASE + 'lounge-velvet-sofa.jpg',
+      FOTO_CTA: DEFAULT_WALLPAPER_BASE + 'hero-latte-croissant.jpg',
       URL_VIDEO_PROMO: '',
       URL_WEBAPP: '',
       SOSMED_IG: 'https://instagram.com/roastandbrew.coffee',
@@ -399,7 +401,7 @@
     if ($('footerMonogram')) $('footerMonogram').textContent = monogram;
     if ($('rcptLogoCrest')) $('rcptLogoCrest').textContent = monogram;
 
-    var customLogo = isValidMediaSource(s.LOGO_URL) ? s.LOGO_URL.trim() : '';
+    var customLogo = isValidMediaSource(s.LOGO_URL) ? s.LOGO_URL.trim() : DEFAULT_BRAND_LOGO_URL;
     if (customLogo) {
       if ($('brandCrestSvgNav')) $('brandCrestSvgNav').classList.add('hidden');
       if ($('footerCrestSvg')) $('footerCrestSvg').classList.add('hidden');
@@ -525,35 +527,35 @@
       list = [
         {
           id: 'PREVIEW-1',
-          nama: 'Caramel Velvet Cappuccino',
-          kategori: 'Hot Coffee',
-          komposisi: '20% espresso arabika pilihan, 40% steamed milk lembut, dan 40% micro-foam karamel.',
-          harga: 32000,
-          urlGambar: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80'
+          nama: 'Americano',
+          kategori: 'Coffee Based',
+          komposisi: 'Kopi hitam rasa ringan & clean (Espresso 30 ml + Air 120 ml • Cup 8 oz).',
+          harga: 20000,
+          urlGambar: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80'
         },
         {
           id: 'PREVIEW-2',
-          nama: 'Dark Belgian Mocha',
-          kategori: 'Hot Coffee',
-          komposisi: '30% espresso arabika, 60% cokelat hitam Belgia pekat, dan 10% steamed milk.',
-          harga: 36000,
-          urlGambar: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80'
+          nama: 'Café Latte',
+          kategori: 'Coffee Based',
+          komposisi: 'Kopi espresso dengan susu creamy & lembut (Espresso 30 ml + Susu 150 ml • Cup 8 oz).',
+          harga: 25000,
+          urlGambar: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80'
         },
         {
           id: 'PREVIEW-3',
-          nama: 'Uji Ceremonial Matcha Latte',
-          kategori: 'Non-Coffee',
-          komposisi: 'Pure matcha Uji grade A dipadu susu segar dingin dan krim lembut.',
-          harga: 37000,
-          urlGambar: 'https://images.unsplash.com/photo-1560148196-df61132466ce?auto=format&fit=crop&w=700&q=80'
+          nama: 'Aren Latte',
+          kategori: 'Signature Iced',
+          komposisi: 'Kopi susu manis gula aren Nusantara (Espresso 30 ml + Susu 150 ml + Gula Aren 25 ml).',
+          harga: 27000,
+          urlGambar: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80'
         },
         {
           id: 'PREVIEW-4',
-          nama: 'Iced Brown Sugar Espresso',
-          kategori: 'Iced Coffee',
-          komposisi: 'Double shot espresso, gula aren organik, dan susu segar dingin.',
-          harga: 34000,
-          urlGambar: 'https://images.unsplash.com/photo-1544517175-98e4cc2b461b?auto=format&fit=crop&w=700&q=80'
+          nama: 'Matcha Latte',
+          kategori: 'Non-Coffee',
+          komposisi: 'Matcha creamy berpadu susu segar (Matcha Powder 4 g + Susu 180 ml + Gula 15 ml).',
+          harga: 30000,
+          urlGambar: 'https://images.unsplash.com/photo-1560148196-df61132466ce?auto=format&fit=crop&w=700&q=80'
         }
       ];
       state.showcaseMenus = list;
@@ -561,7 +563,7 @@
 
     if (state.activeShowcaseIdx >= list.length) state.activeShowcaseIdx = 0;
     var activeItem = list[state.activeShowcaseIdx];
-    var fallbackImg = 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80';
+    var fallbackImg = DEFAULT_WALLPAPER_BASE + 'hero-latte-croissant.jpg';
     if ($('showcaseMainImg')) {
       $('showcaseMainImg').src = isValidMediaSource(activeItem.urlGambar) ? activeItem.urlGambar : fallbackImg;
     }
@@ -591,18 +593,18 @@
     var zones = [
       {
         title: 'Warm & Cozy Velvet Lounge',
-        desc: 'Sudut sofa kulit & velvet bernuansa lampu amber hangat untuk bekerja, meeting santai, dan berbincang akrab.',
-        img: isValidMediaSource(state.settings.FOTO_INTERIOR) ? state.settings.FOTO_INTERIOR : 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80'
+        desc: 'Sudut lampu amber gantung hangat & bar La Marzocco untuk bekerja santai, meeting privat, dan menikmati seduhan.',
+        img: isValidMediaSource(state.settings.FOTO_INTERIOR) ? state.settings.FOTO_INTERIOR : (DEFAULT_WALLPAPER_BASE + 'lounge-dark-amber.jpg')
       },
       {
         title: 'Artisan Espresso & Slow Bar',
-        desc: 'Nikmati aroma ekstraksi espresso segar dan manual brew V60 langsung di bar bernuansa marmer gelap.',
-        img: isValidMediaSource(state.settings.FOTO_LOUNGE_2) ? state.settings.FOTO_LOUNGE_2 : 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80'
+        desc: 'Nikmati aroma ekstraksi espresso segar, etalase croissant hangat, dan interaksi langsung di meja bar modern.',
+        img: isValidMediaSource(state.settings.FOTO_LOUNGE_2) ? state.settings.FOTO_LOUNGE_2 : (DEFAULT_WALLPAPER_BASE + 'lounge-bar-counter.jpg')
       },
       {
-        title: 'Quiet Roasting & Work Corner',
-        desc: 'Meja tenang dilengkapi stop kontak dan Wi-Fi kencang untuk fokus berkarya sambil ditemani kopi spesialti.',
-        img: isValidMediaSource(state.settings.FOTO_LOUNGE_3) ? state.settings.FOTO_LOUNGE_3 : 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80'
+        title: 'Quiet Leather & Coffee Corner',
+        desc: 'Sofa kulit hangat di bawah pencahayaan lembut untuk fokus berkarya sambil ditemani kopi spesialti.',
+        img: isValidMediaSource(state.settings.FOTO_LOUNGE_3) ? state.settings.FOTO_LOUNGE_3 : (DEFAULT_WALLPAPER_BASE + 'lounge-velvet-sofa.jpg')
       }
     ];
     var idx = Math.max(0, Math.min(zones.length - 1, state.activeLoungeIdx || 0));
@@ -651,29 +653,29 @@
 
     var slides = [
       {
-        img: isValidMediaSource(state.settings.FOTO_BG_HERO) ? state.settings.FOTO_BG_HERO : 'https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=1200&q=80',
-        title: '01 • Origin Single Beans',
-        sub: 'Biji arabika petik merah dari dataran tinggi Nusantara'
+        img: isValidMediaSource(state.settings.FOTO_BG_HERO) ? state.settings.FOTO_BG_HERO : (DEFAULT_WALLPAPER_BASE + 'hero-barista-brew.jpg'),
+        title: '01 • Precision Espresso Pull',
+        sub: 'Ekstraksi 30 ml espresso arabika kaya crema keemasan'
       },
       {
-        img: isValidMediaSource(state.settings.FOTO_CTA) ? state.settings.FOTO_CTA : 'https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=900&q=85',
-        title: '02 • Small-Batch Roasting',
-        sub: 'Dipanggang harian untuk aroma karamel & cokelat gelap'
+        img: isValidMediaSource(state.settings.FOTO_CTA) ? state.settings.FOTO_CTA : (DEFAULT_WALLPAPER_BASE + 'hero-latte-croissant.jpg'),
+        title: '02 • Latte Art & Fresh Pastry',
+        sub: 'Perpaduan micro-foam lembut dengan croissant panggang harian'
       },
       {
-        img: isValidMediaSource(state.settings.FOTO_LOUNGE_2) ? state.settings.FOTO_LOUNGE_2 : 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80',
-        title: '03 • Golden Crema Extraction',
-        sub: 'Ekstraksi presisi menghasilkan crema lembut kaya rasa'
+        img: isValidMediaSource(state.settings.FOTO_LOUNGE_2) ? state.settings.FOTO_LOUNGE_2 : (DEFAULT_WALLPAPER_BASE + 'lounge-bar-counter.jpg'),
+        title: '03 • Modern Espresso Counter',
+        sub: 'Racikan 20 menu rekomendasi café siap saji tanpa antre'
       },
       {
-        img: isValidMediaSource(state.settings.FOTO_ABOUT) ? state.settings.FOTO_ABOUT : 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85',
-        title: '04 • Velvet Micro-Foam Pour',
-        sub: 'Tuangan seni latte art oleh barista berpengalaman'
+        img: isValidMediaSource(state.settings.FOTO_INTERIOR) ? state.settings.FOTO_INTERIOR : (DEFAULT_WALLPAPER_BASE + 'lounge-dark-amber.jpg'),
+        title: '04 • Warm Amber Atmosphere',
+        sub: 'Pencahayaan lembut untuk momen santai maupun bekerja produktif'
       },
       {
-        img: isValidMediaSource(state.settings.FOTO_INTERIOR) ? state.settings.FOTO_INTERIOR : 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80',
-        title: '05 • Cozy Lounge & Fast Order',
-        sub: 'Nikmati langsung di lounge nyaman atau pesan via QRIS real'
+        img: isValidMediaSource(state.settings.FOTO_LOUNGE_3) ? state.settings.FOTO_LOUNGE_3 : (DEFAULT_WALLPAPER_BASE + 'lounge-velvet-sofa.jpg'),
+        title: '05 • Order Easily via QRIS Real',
+        sub: 'Pesan dari meja atau delivery dengan pelacakan langsung'
       }
     ];
 
@@ -718,13 +720,16 @@
   function buildCupFallbackSvg(kategori) {
     var cupColor = '#2A1D16';
     var accentColor = '#D6A87C';
-    if (kategori === 'Iced Coffee') {
+    if (kategori === 'Signature Iced' || kategori === 'Iced Coffee') {
       cupColor = '#1E2528';
       accentColor = '#8CC4D8';
     } else if (kategori === 'Non-Coffee') {
       cupColor = '#1D2920';
       accentColor = '#86C48D';
-    } else if (kategori === 'Pastry & Snack') {
+    } else if (kategori === 'Tea & Refresher') {
+      cupColor = '#25261A';
+      accentColor = '#E2C96B';
+    } else if (kategori === 'Food & Snack' || kategori === 'Pastry & Snack') {
       cupColor = '#332214';
       accentColor = '#E6B27A';
     }
@@ -813,6 +818,7 @@
       imgHtml +
       '<span class="cat-chip">' + escapeHtml(item.kategori) + '</span>' +
       '<span class="rating-badge">' + starIcon + ' ' + Number(item.rating || 4.8).toFixed(1) + '</span>' +
+      '<span class="drink-tap-hint">Ketuk untuk Racik</span>' +
       '<button type="button" class="card-fav-btn' + (isFav ? ' is-fav' : '') + '" data-action="toggle-fav" data-id="' + escapeHtml(item.id) + '" title="Simpan Favorit" aria-label="Favorit ' + escapeHtml(item.nama) + '">' +
       heartIcon +
       '</button>' +
@@ -1083,6 +1089,108 @@
    * CART & CHECKOUT SIMULATION
    * ========================================================= */
 
+  function getCustomizerSchemaForCategory(kategori, nama) {
+    var kat = String(kategori || '').trim();
+    var nm = String(nama || '').toLowerCase();
+
+    if (kat === 'Food & Snack' || kat === 'Pastry & Snack') {
+      return {
+        cupStd: 'Sajian Hangat & Segar',
+        sizeLabel: 'Porsi / Penyajian',
+        sizes: [
+          { value: 'Reguler', label: 'Reguler', sub: 'Porsi Standar', fee: 0 },
+          { value: 'Upsize', label: 'Upsize / Extra', sub: '+Rp 6.000', fee: 6000 }
+        ],
+        sugarLabel: 'Pilihan Rasa / Saus',
+        sugars: [
+          { value: 'Original', label: 'Original' },
+          { value: 'Sambal / Mayo', label: 'Sambal / Mayo' },
+          { value: 'Pedas Mantap', label: 'Pedas Mantap' }
+        ],
+        addonLabel: 'Tambahan Spesial',
+        addons: [
+          { value: 'Standar', label: 'Tanpa Extra', sub: '+Rp 0', fee: 0 },
+          { value: 'Extra Keju', label: 'Extra Keju', sub: '+Rp 4.000', fee: 4000 }
+        ]
+      };
+    }
+
+    if (kat === 'Tea & Refresher') {
+      return {
+        cupStd: 'Cup 12–16 oz (350–473 ml)',
+        sizeLabel: 'Ukuran Cup',
+        sizes: [
+          { value: 'Regular', label: 'Regular', sub: '12 oz • +Rp 0', fee: 0 },
+          { value: 'Large 16 oz', label: 'Large', sub: '16 oz • +Rp 4.000', fee: 4000 }
+        ],
+        sugarLabel: 'Level Gula & Es',
+        sugars: [
+          { value: 'Normal', label: 'Normal' },
+          { value: 'Less Sugar', label: 'Less Sugar' },
+          { value: 'Less Ice', label: 'Less Ice' }
+        ],
+        addonLabel: 'Tambahan Segar',
+        addons: [
+          { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
+          { value: 'Extra Buah', label: 'Extra Buah', sub: '+Rp 3.000', fee: 3000 },
+          { value: 'Mint & Lime', label: 'Mint & Lime', sub: '+Rp 3.000', fee: 3000 }
+        ]
+      };
+    }
+
+    if (kat === 'Non-Coffee') {
+      return {
+        cupStd: 'Cup 16 oz / 473 ml',
+        sizeLabel: 'Ukuran Cup',
+        sizes: [
+          { value: 'Regular', label: 'Regular', sub: '12 oz • +Rp 0', fee: 0 },
+          { value: 'Large 16 oz', label: 'Large', sub: '16 oz • +Rp 4.000', fee: 4000 }
+        ],
+        sugarLabel: 'Level Gula',
+        sugars: [
+          { value: 'Normal', label: 'Normal' },
+          { value: 'Less Sugar', label: 'Less Sugar' },
+          { value: 'No Sugar', label: 'No Sugar' }
+        ],
+        addonLabel: 'Tambahan Creamy',
+        addons: [
+          { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
+          { value: 'Oat Milk', label: 'Oat Milk', sub: '+Rp 6.000', fee: 6000 },
+          { value: 'Salted Cream', label: 'Salted Cream', sub: '+Rp 5.000', fee: 5000 }
+        ]
+      };
+    }
+
+    var coffeeCup = 'Hot Cup 8 oz / 240 ml';
+    if (kat === 'Signature Iced' || kat === 'Iced Coffee' || nm.indexOf('iced') !== -1 || nm.indexOf('cold') !== -1) {
+      coffeeCup = 'Iced Cup 12–16 oz';
+    } else if (nm.indexOf('espresso') !== -1) {
+      coffeeCup = 'Espresso Cup 60–90 ml';
+    }
+
+    return {
+      cupStd: coffeeCup,
+      sizeLabel: 'Ukuran Cup',
+      sizes: [
+        { value: 'Regular', label: 'Regular', sub: '8–12 oz • +Rp 0', fee: 0 },
+        { value: 'Medium', label: 'Medium', sub: '12 oz • +Rp 3.000', fee: 3000 },
+        { value: 'Large', label: 'Large', sub: '16 oz • +Rp 5.000', fee: 5000 }
+      ],
+      sugarLabel: 'Level Gula',
+      sugars: [
+        { value: 'Normal', label: 'Normal' },
+        { value: 'Less Sugar', label: 'Less Sugar' },
+        { value: 'No Sugar', label: 'No Sugar' }
+      ],
+      addonLabel: 'Tambahan Racikan',
+      addons: [
+        { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
+        { value: 'Extra Espresso', label: '+Espresso Shot', sub: '+Rp 5.000', fee: 5000 },
+        { value: 'Oat Milk', label: 'Oat Milk', sub: '+Rp 6.000', fee: 6000 }
+      ]
+    };
+  }
+
   function syncCartWithLiveMenus() {
     if (!state.cart || !state.cart.length) return;
     var allLive = (state.popularMenus || []).concat(state.catalogMenus || []).concat(state.adminMenus || []);
@@ -1091,8 +1199,8 @@
     for (var i = 0; i < allLive.length; i++) {
       map[allLive[i].id] = allLive[i];
     }
-    var sizeFees = { Small: 0, Regular: 0, Medium: 3000, Large: 6000 };
-    var addonFees = { Standar: 0, 'Extra Shot': 6000, 'Oat Milk': 7000 };
+    var sizeFees = { Regular: 0, Small: 0, Reguler: 0, Medium: 3000, Large: 5000, 'Large 16 oz': 4000, Upsize: 6000 };
+    var addonFees = { Standar: 0, 'Saus Sambal / Mayo': 0, 'Extra Espresso': 5000, 'Extra Shot': 6000, 'Oat Milk': 6000, 'Salted Cream': 5000, 'Extra Buah': 3000, 'Mint & Lime': 3000, 'Extra Keju': 4000 };
     var changed = false;
     var nextCart = [];
     for (var j = 0; j < state.cart.length; j++) {
@@ -1102,9 +1210,8 @@
         changed = true;
         continue;
       }
-      var isDrink = m.kategori !== 'Pastry & Snack';
-      var sFee = isDrink ? (sizeFees[c.size] || 0) : 0;
-      var aFee = isDrink ? (addonFees[c.addon] || 0) : 0;
+      var sFee = sizeFees[c.size] || 0;
+      var aFee = addonFees[c.addon] || 0;
       var latestPrice = (Number(m.harga) || 0) + sFee + aFee;
       if (c.harga !== latestPrice || c.nama !== m.nama) {
         c.harga = latestPrice;
@@ -1132,21 +1239,22 @@
     if (!menu) return;
     options = options || {};
 
-    var isDrink = menu.kategori !== 'Pastry & Snack';
-    var size = isDrink ? (options.size || 'Small') : 'Small';
-    var sizeFee = isDrink ? (Number(options.sizeFee) || 0) : 0;
-    var sugar = isDrink ? (options.sugar || 'Normal') : 'Normal';
-    var addon = isDrink ? (options.addon || 'Standar') : 'Standar';
-    var addonFee = isDrink ? (Number(options.addonFee) || 0) : 0;
+    var schema = getCustomizerSchemaForCategory(menu.kategori, menu.nama);
+    var defaultSize = schema.sizes[0].value;
+    var defaultSugar = schema.sugars[0].value;
+    var defaultAddon = schema.addons[0].value;
+
+    var size = options.size || defaultSize;
+    var sizeFee = Number(options.sizeFee) || 0;
+    var sugar = options.sugar || defaultSugar;
+    var addon = options.addon || defaultAddon;
+    var addonFee = Number(options.addonFee) || 0;
     var addQty = Math.max(1, parseInt(options.qty, 10) || 1);
 
-    var variantLabel = '';
-    if (isDrink) {
-      var vParts = [size];
-      if (sugar !== 'Normal') vParts.push(sugar);
-      if (addon !== 'Standar') vParts.push(addon);
-      variantLabel = vParts.join(' \u2022 ');
-    }
+    var vParts = [size];
+    if (sugar !== defaultSugar) vParts.push(sugar);
+    if (addon !== defaultAddon) vParts.push(addon);
+    var variantLabel = vParts.join(' \u2022 ');
 
     var cartKey = menu.id + '|' + size + '|' + sugar + '|' + addon;
     var unitPrice = (Number(menu.harga) || 0) + sizeFee + addonFee;
@@ -1191,16 +1299,61 @@
     renderCart();
   }
 
+  function renderDetailCustomizerGroups(schema) {
+    if ($('detailCupInfo')) $('detailCupInfo').textContent = schema.cupStd;
+    if ($('detailSizeLabel')) $('detailSizeLabel').textContent = schema.sizeLabel;
+    if ($('detailSugarLabel')) $('detailSugarLabel').textContent = schema.sugarLabel;
+    if ($('detailAddonLabel')) $('detailAddonLabel').textContent = schema.addonLabel;
+
+    var sizeWrap = $('detailSizeGroup');
+    if (sizeWrap) {
+      sizeWrap.classList.toggle('option-grid-2', schema.sizes.length === 2);
+      var sh = '';
+      for (var i = 0; i < schema.sizes.length; i++) {
+        var sz = schema.sizes[i];
+        sh += '<button type="button" class="option-pill' + (i === 0 ? ' active' : '') + '" data-size="' + escapeHtml(sz.value) + '" data-fee="' + sz.fee + '">' +
+          escapeHtml(sz.label) + '<small>' + escapeHtml(sz.sub) + '</small></button>';
+      }
+      sizeWrap.innerHTML = sh;
+    }
+
+    var sugarWrap = $('detailSugarGroup');
+    if (sugarWrap) {
+      sugarWrap.classList.toggle('option-grid-2', schema.sugars.length === 2);
+      var gh = '';
+      for (var j = 0; j < schema.sugars.length; j++) {
+        var sg = schema.sugars[j];
+        gh += '<button type="button" class="option-pill' + (j === 0 ? ' active' : '') + '" data-sugar="' + escapeHtml(sg.value) + '">' +
+          escapeHtml(sg.label) + '</button>';
+      }
+      sugarWrap.innerHTML = gh;
+    }
+
+    var addonWrap = $('detailAddonGroup');
+    if (addonWrap) {
+      addonWrap.classList.toggle('option-grid-2', schema.addons.length === 2);
+      var ah = '';
+      for (var k = 0; k < schema.addons.length; k++) {
+        var ad = schema.addons[k];
+        ah += '<button type="button" class="option-pill' + (k === 0 ? ' active' : '') + '" data-addon="' + escapeHtml(ad.value) + '" data-fee="' + ad.fee + '">' +
+          escapeHtml(ad.label) + '<small>' + escapeHtml(ad.sub) + '</small></button>';
+      }
+      addonWrap.innerHTML = ah;
+    }
+  }
+
   function openMenuDetailModal(menuId) {
     var menu = findMenuById(menuId);
     if (!menu) return;
+    var schema = getCustomizerSchemaForCategory(menu.kategori, menu.nama);
     state.detailModal = {
       menu: menu,
-      size: 'Small',
-      sizeFee: 0,
-      sugar: 'Normal',
-      addon: 'Standar',
-      addonFee: 0,
+      schema: schema,
+      size: schema.sizes[0].value,
+      sizeFee: schema.sizes[0].fee,
+      sugar: schema.sugars[0].value,
+      addon: schema.addons[0].value,
+      addonFee: schema.addons[0].fee,
       qty: 1
     };
 
@@ -1227,8 +1380,8 @@
       mediaSlot.innerHTML = buildCupFallbackSvg(menu.kategori);
     }
 
-    var isDrink = menu.kategori !== 'Pastry & Snack';
-    $('detailCustomizerBox').classList.toggle('hidden', !isDrink);
+    renderDetailCustomizerGroups(schema);
+    $('detailCustomizerBox').classList.remove('hidden');
     updateMenuDetailUi();
     var modalEl = $('menuDetailModal');
     modalEl.classList.remove('hidden');
@@ -1260,8 +1413,7 @@
     }
 
     $('detailQtyVal').textContent = String(dm.qty);
-    var isDrink = dm.menu.kategori !== 'Pastry & Snack';
-    var unitPrice = (Number(dm.menu.harga) || 0) + (isDrink ? (dm.sizeFee + dm.addonFee) : 0);
+    var unitPrice = (Number(dm.menu.harga) || 0) + (Number(dm.sizeFee) || 0) + (Number(dm.addonFee) || 0);
     $('btnDetailAddToCart').textContent = 'Tambah ke Keranjang \u2022 ' + formatRupiah(unitPrice * dm.qty);
   }
 
@@ -2232,7 +2384,7 @@
     var banner = $('adminBackendMismatchBanner');
     if (!banner || !hasGasBridge() || !res) return;
     if (res.apiVersion !== undefined) state.backendApiVersion = res.apiVersion;
-    var ok = res.apiVersion === '2026.12.18-v4';
+    var ok = res.apiVersion === '2026.12.18-v5';
     banner.classList.toggle('hidden', ok);
     if ($('adminGasEndpointEcho') && getGasHttpEndpoint()) {
       $('adminGasEndpointEcho').textContent = getGasHttpEndpoint();
@@ -2469,6 +2621,38 @@
         showToast(err.message, 'error');
       });
     });
+  }
+
+  function syncRecommendedMenusAdmin() {
+    showConfirm(
+      'Terapkan 20 Menu Rekomendasi',
+      'Daftar MenuKopi akan diperbarui menjadi 20 menu rekomendasi café modern (5 kategori presisi x 4 menu). Riwayat pesanan tetap aman. Lanjutkan?',
+      function () {
+        var btn = $('btnSync20Menus');
+        if (btn) setBtnLoading(btn, true, 'Menyinkronkan...');
+        runGas('syncRecommendedMenus', [state.adminPin], function (res) {
+          if (btn) setBtnLoading(btn, false);
+          if (res && res.success && res.menus && res.menus.items) {
+            state.adminMenus = res.menus.items;
+            state.popularMenus = state.adminMenus.filter(function (x) {
+              return x.status === 'Tersedia' && x.populer === 'Ya';
+            });
+            state.catalogMenus = state.adminMenus.filter(function (x) {
+              return x.status === 'Tersedia';
+            });
+            state.showcaseMenus = state.popularMenus.length ? state.popularMenus.slice(0, 4) : state.catalogMenus.slice(0, 4);
+            syncCartWithLiveMenus();
+            state.cache.storefrontLoaded = false;
+            state.cache.menuQueries = {};
+            renderAdminMenus();
+            showToast('Berhasil menerapkan ' + state.adminMenus.length + ' menu rekomendasi utama!', 'success');
+          }
+        }, function (err) {
+          if (btn) setBtnLoading(btn, false);
+          showToast(err.message, 'error');
+        });
+      }
+    );
   }
 
   function loadReportData(forceRefresh) {
@@ -2796,10 +2980,10 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (btnEl) setBtnLoading(btnEl, false);
-        if (d && d.apiVersion === '2026.12.18-v4') {
+        if (d && d.apiVersion === '2026.12.18-v5') {
           state.backendApiVersion = d.apiVersion;
           checkAdminBackendVersionAlert(d);
-          showToast('Koneksi GAS v2026.12.18-v4 AKTIF! Foto & QRIS siap disimpan.', 'success');
+          showToast('Koneksi GAS v2026.12.18-v5 AKTIF! Foto, QRIS & 20 Menu siap dipakai.', 'success');
           loadAdminOverview(true);
         } else {
           showToast('Server /exec masih versi lama (apiVersion: ' + ((d && d.apiVersion) || 'tidak ada') + '). Wajib Deploy New Version di Apps Script!', 'error');
@@ -3172,6 +3356,11 @@
         $('menuSection').scrollIntoView({ behavior: 'smooth' });
       }
     });
+    if ($('btnBannerPromoShare')) {
+      $('btnBannerPromoShare').addEventListener('click', function () {
+        openSharePromoModal('');
+      });
+    }
 
     $('btnHeroRefresh').addEventListener('click', function () {
       state.cache.storefrontLoaded = false;
@@ -3699,6 +3888,9 @@
       }
     });
 
+    if ($('btnSync20Menus')) {
+      $('btnSync20Menus').addEventListener('click', syncRecommendedMenusAdmin);
+    }
     $('btnAddNewMenu').addEventListener('click', function () {
       openMenuFormModal(null);
     });

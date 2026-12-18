@@ -39,8 +39,8 @@
   <header class="navbar" id="topNavbar">
     <div class="container navbar-inner">
       <a href="#heroSection" class="brand-logo" data-action="go-storefront">
-        <span class="brand-crest brand-crest-exclusive" aria-hidden="true">
-          <svg id="brandCrestSvgNav" class="brand-crest-svg" viewBox="0 0 64 64" fill="none">
+        <span class="brand-crest brand-crest-exclusive brand-crest-medallion" aria-hidden="true">
+          <svg id="brandCrestSvgNav" class="brand-crest-svg hidden" viewBox="0 0 64 64" fill="none">
             <circle cx="32" cy="32" r="29" stroke="var(--gold)" stroke-opacity="0.72" stroke-width="1.3"></circle>
             <polygon points="32,5 56,18 56,46 32,59 8,46 8,18" stroke="var(--gold)" stroke-opacity="0.35" stroke-width="1" fill="rgba(214,168,124,0.06)"></polygon>
             <path d="M24 14 C26 11, 29 11, 30 14 M34 13 C36 10, 39 10, 40 13" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.85"></path>
@@ -49,7 +49,7 @@
             <text id="brandMonogramNav" x="32" y="37" text-anchor="middle" fill="#FAF3EA" font-family="Cormorant Garamond, Georgia, serif" font-size="20" font-weight="700" letter-spacing="1">RB</text>
             <path d="M22 47 H42" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round"></path>
           </svg>
-          <img id="brandLogoNav" class="brand-emblem-img hidden" alt="Logo Kedai Kopi">
+          <img id="brandLogoNav" class="brand-emblem-img" src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg" alt="Logo Roast &amp; Brew Coffee">
         </span>
         <span class="brand-stack">
           <span class="brand-text" id="brandTitleNav">Roast &amp; Brew</span>
@@ -117,16 +117,15 @@
   </header>
 
   <!-- STOREFRONT VIEW -->
-  <main id="storefrontView">
+  <main id="storefrontView" class="storefront-with-wallpaper">
     <!-- HERO SECTION WITH ATMOSPHERIC BACKGROUND -->
     <section class="hero-section" id="heroSection">
       <div class="hero-bg-layer" aria-hidden="true">
         <img
           id="heroBgImg"
           class="hero-bg-img"
-          src="https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=1600&q=80"
+          src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-barista-brew.jpg"
           alt=""
-          referrerpolicy="no-referrer"
         >
         <div class="hero-bg-overlay"></div>
       </div>
@@ -135,7 +134,7 @@
         <div class="hero-content">
           <div class="eyebrow-pill">
             <span class="dot-gold"></span>
-            <span>PREMIUM COFFEE EXPERIENCE</span>
+            <span>ARTISAN ROASTERY &bull; FRESHLY BREWED</span>
           </div>
           <h1 class="hero-title" id="heroTitleDisplay">
             Unlock a <span class="text-gold-foil">Superior Taste</span> in Every Sip!
@@ -144,9 +143,14 @@
             Kopi bukan sekadar minuman, melainkan seni. Kami mengundang Anda menikmati perjalanan rasa dari biji pilihan hingga cangkir sempurna.
           </p>
           <div class="hero-cta-row">
-            <a href="#menuSection" class="btn btn-terracotta btn-lg">
+            <a href="#menuSection" class="btn btn-terracotta btn-lg btn-hero-coffee">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                <path d="M6 2v3M10 2v3"></path>
+              </svg>
               <span>Jelajahi Menu</span>
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="icon-sm btn-arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
@@ -159,11 +163,13 @@
               </span>
               <span>Kisah Kami</span>
             </button>
-            <button type="button" class="icon-btn" id="btnHeroRefresh" title="Sinkronkan Data Terbaru" aria-label="Refresh Menu">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <button type="button" class="btn-refresh-pill" id="btnHeroRefresh" title="Segarkan Katalog Kopi Terbaru dari Google Sheets" aria-label="Segarkan Menu Terbaru">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <svg class="icon-sm refresh-spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                 <polyline points="23 4 23 10 17 10"></polyline>
                 <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
               </svg>
+              <span>Live Menu</span>
             </button>
           </div>
         </div>
@@ -179,6 +185,17 @@
             <div>
               <strong>Dine-In &amp; Delivery</strong>
               <span>Checkout Instan</span>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-top-right">
+            <svg class="icon-sm text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2C7 2 4 6.5 4 11.5S7.5 22 12 22s8-5 8-10.5S17 2 12 2Z"></path>
+              <path d="M12 2c-1.5 4-1.5 8 0 10s1.5 6 0 10"></path>
+            </svg>
+            <div>
+              <strong>100% Biji Pilihan</strong>
+              <span>Fresh Roast Daily</span>
             </div>
           </div>
 
@@ -205,9 +222,8 @@
             <img
               id="heroPhotoImg"
               class="hero-photo"
-              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85"
+              src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg"
               alt="Penyajian Kopi Spesialti Roast &amp; Brew Coffee"
-              referrerpolicy="no-referrer"
             >
             <div class="hero-photo-vignette" aria-hidden="true"></div>
           </div>
@@ -346,11 +362,49 @@
         </div>
 
         <div class="category-pills" id="categoryPills">
-          <button type="button" class="pill-btn active" data-category="Semua">Semua</button>
-          <button type="button" class="pill-btn" data-category="Hot Coffee">Hot Coffee</button>
-          <button type="button" class="pill-btn" data-category="Iced Coffee">Iced Coffee</button>
-          <button type="button" class="pill-btn" data-category="Non-Coffee">Non-Coffee</button>
-          <button type="button" class="pill-btn" data-category="Pastry &amp; Snack">Pastry &amp; Snack</button>
+          <button type="button" class="pill-btn active" data-category="Semua">
+            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Semua Menu</span>
+          </button>
+          <button type="button" class="pill-btn" data-category="Coffee Based">
+            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+            </svg>
+            <span>Coffee Based</span>
+          </button>
+          <button type="button" class="pill-btn" data-category="Signature Iced">
+            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M7 8h10l-1.2 12a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 8Z"></path>
+              <path d="M5 8h14M12 2l2 6"></path>
+            </svg>
+            <span>Signature Iced</span>
+          </button>
+          <button type="button" class="pill-btn" data-category="Non-Coffee">
+            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3a7 7 0 0 1 7 7c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 7-7Z"></path>
+            </svg>
+            <span>Non-Coffee</span>
+          </button>
+          <button type="button" class="pill-btn" data-category="Tea &amp; Refresher">
+            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="7"></circle>
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span>Tea &amp; Refresher</span>
+          </button>
+          <button type="button" class="pill-btn" data-category="Food &amp; Snack">
+            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 15c0-4 3.6-7 8-7s8 3 8 7"></path>
+              <path d="M3 15h18v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2Z"></path>
+            </svg>
+            <span>Food &amp; Snack</span>
+          </button>
           <button type="button" class="pill-btn pill-fav" data-category="__FAVORIT__">
             <span>&#9829; Favorit</span>
             <span class="fav-count-pill" id="favCountBadge">0</span>
@@ -382,26 +436,34 @@
 
           <div class="stats-grid-4">
             <div class="stat-box">
+              <span class="stat-mini-label">PENGALAMAN</span>
               <strong id="statExperience">10+</strong>
-              <span>Tahun Pengalaman</span>
+              <span>Tahun Meracik</span>
             </div>
             <div class="stat-box">
-              <strong id="statVarieties">25+</strong>
-              <span>Varietas Kopi</span>
+              <span class="stat-mini-label">REKOMENDASI</span>
+              <strong id="statVarieties">20+</strong>
+              <span>Menu &amp; Varietas</span>
             </div>
             <div class="stat-box">
+              <span class="stat-mini-label">KOMUNITAS</span>
               <strong id="statCustomers">50K+</strong>
               <span>Pelanggan Puas</span>
             </div>
             <div class="stat-box">
+              <span class="stat-mini-label">ULASAN NYATA</span>
               <strong id="statRating">4.9</strong>
               <span>Rating Pelanggan</span>
             </div>
           </div>
 
-          <a href="#menuSection" class="btn btn-terracotta">
+          <a href="#menuSection" class="btn btn-terracotta btn-hero-coffee">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+            </svg>
             <span>Jelajahi Racikan Kami</span>
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="icon-sm btn-arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
@@ -415,14 +477,14 @@
             <path d="M54 66 C34 58, 22 44, 18 28 C36 32, 50 44, 54 66 Z" stroke="#D6A87C" stroke-opacity="0.4" stroke-width="1.2"></path>
             <path d="M62 72 C74 52, 92 42, 108 44 C98 62, 82 72, 62 72 Z" stroke="#D6A87C" stroke-opacity="0.35" stroke-width="1.2"></path>
           </svg>
+          <div class="about-badge-pill">100% Arabika Pilihan</div>
           <div class="about-visual-card organic-pebble-frame">
             <img
               id="aboutPhotoImg"
               class="about-photo"
-              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
+              src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg"
               alt="Barista menyiapkan latte art kopi spesialti"
               loading="lazy"
-              referrerpolicy="no-referrer"
             >
           </div>
         </div>
@@ -530,10 +592,9 @@
               <img
                 id="interiorPhotoImg"
                 class="ambience-photo"
-                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80"
+                src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-dark-amber.jpg"
                 alt="Suasana Cozy Lounge Roast &amp; Brew Coffee"
                 loading="lazy"
-                referrerpolicy="no-referrer"
               >
               <div class="lounge-badge-row">
                 <span class="lounge-chip">High-Speed Wi-Fi</span>
@@ -604,25 +665,34 @@
     <section class="section-pad cta-section">
       <div class="container">
         <div class="cta-banner">
+          <div class="cta-bg-ambient" aria-hidden="true"></div>
           <div class="cta-text">
+            <span class="section-kicker">RACIKAN SPESIAL HARI INI &bull; QRIS &amp; STRUK INSTAN</span>
             <h2>Siap Menikmati Kopi Sempurna Hari Ini?</h2>
-            <p>Pesan langsung untuk Dine-In, Takeaway, atau Delivery dan dapatkan struk digital seketika.</p>
-            <button type="button" class="btn btn-gold btn-lg" id="btnBannerOrder">
-              <span>Pesan Sekarang</span>
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
+            <p>Pilih racikan kopi, teh, atau pendamping hangat untuk Dine-In, Takeaway, maupun Delivery dengan pembayaran QRIS real &amp; pelacakan langsung.</p>
+            <div class="cta-btn-group">
+              <button type="button" class="btn btn-gold btn-lg btn-hero-coffee" id="btnBannerOrder">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                </svg>
+                <span>Pesan Sekarang</span>
+                <svg class="icon-sm btn-arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" id="btnBannerPromoShare">Lihat Promo &amp; QR</button>
+            </div>
           </div>
           <div class="cta-art">
+            <span class="cta-art-tag">Ready in 5 Mins</span>
             <img
               id="ctaPhotoImg"
               class="cta-photo"
-              src="https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=900&q=85"
-              alt="Secangkir kopi hangat dan biji kopi pilihan"
+              src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg"
+              alt="Secangkir latte art hangat dan croissant segar"
               loading="lazy"
-              referrerpolicy="no-referrer"
             >
           </div>
         </div>
@@ -634,15 +704,15 @@
       <div class="container footer-grid">
         <div class="footer-brand">
           <div class="brand-logo">
-            <span class="brand-crest brand-crest-exclusive" aria-hidden="true">
-              <svg id="footerCrestSvg" class="brand-crest-svg" viewBox="0 0 64 64" fill="none">
+            <span class="brand-crest brand-crest-exclusive brand-crest-medallion" aria-hidden="true">
+              <svg id="footerCrestSvg" class="brand-crest-svg hidden" viewBox="0 0 64 64" fill="none">
                 <circle cx="32" cy="32" r="29" stroke="var(--gold)" stroke-opacity="0.72" stroke-width="1.3"></circle>
                 <polygon points="32,5 56,18 56,46 32,59 8,46 8,18" stroke="var(--gold)" stroke-opacity="0.35" stroke-width="1" fill="rgba(214,168,124,0.06)"></polygon>
                 <path d="M24 14 C26 11, 29 11, 30 14 M34 13 C36 10, 39 10, 40 13" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.85"></path>
                 <text id="footerMonogram" x="32" y="37" text-anchor="middle" fill="#FAF3EA" font-family="Cormorant Garamond, Georgia, serif" font-size="20" font-weight="700" letter-spacing="1">RB</text>
                 <path d="M22 47 H42" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round"></path>
               </svg>
-              <img id="footerLogoImg" class="brand-emblem-img hidden" alt="Logo Kedai Kopi">
+              <img id="footerLogoImg" class="brand-emblem-img" src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg" alt="Logo Roast &amp; Brew Coffee">
             </span>
             <span class="brand-stack">
               <span class="brand-text" id="footerBrandName">Roast &amp; Brew Coffee</span>
@@ -668,10 +738,11 @@
         <div>
           <h4>Kategori Menu</h4>
           <ul class="footer-list">
-            <li><a href="#menuSection" data-footer-cat="Hot Coffee">Hot Coffee</a></li>
-            <li><a href="#menuSection" data-footer-cat="Iced Coffee">Iced Coffee</a></li>
+            <li><a href="#menuSection" data-footer-cat="Coffee Based">Coffee Based</a></li>
+            <li><a href="#menuSection" data-footer-cat="Signature Iced">Signature Iced</a></li>
             <li><a href="#menuSection" data-footer-cat="Non-Coffee">Non-Coffee</a></li>
-            <li><a href="#menuSection" data-footer-cat="Pastry &amp; Snack">Pastry &amp; Snack</a></li>
+            <li><a href="#menuSection" data-footer-cat="Tea &amp; Refresher">Tea &amp; Refresher</a></li>
+            <li><a href="#menuSection" data-footer-cat="Food &amp; Snack">Food &amp; Snack</a></li>
           </ul>
         </div>
 
@@ -719,7 +790,7 @@
       <!-- Peringatan Otomatis Jika Backend GAS Belum Di-Deploy ke Versi Terbaru -->
       <div id="adminBackendMismatchBanner" class="admin-sync-alert hidden" role="alert">
         <strong>Backend Google Apps Script masih menjalankan versi lama!</strong>
-        <span>Foto JPG penuh, QRIS, &amp; Pelacakan Order belum bisa tersimpan karena endpoint <code id="adminGasEndpointEcho">/exec</code> belum menjalankan versi terbaru (<code>2026.12.18-v4</code>). Salin ulang <code>code.gs</code>, lalu di Apps Script klik <strong>Terapkan &gt; Kelola penerapan &gt; Edit (pensil) &gt; Versi: Versi baru &gt; Terapkan</strong>.</span>
+        <span>Foto JPG penuh, QRIS, &amp; sinkronisasi 20 menu baru bisa tersimpan ke Google Sheets setelah Anda menyalin ulang <code>code.gs</code> &amp; <code>setup.gs</code> terbaru ke Apps Script lalu memilih <strong>Terapkan &gt; Kelola penerapan &gt; Edit (pensil) &gt; Versi: Versi baru &gt; Terapkan</strong> (target <code>2026.12.18-v5</code> di <code id="adminGasEndpointEcho">/exec</code>).</span>
         <div class="admin-sync-tools">
           <input type="url" id="adminCustomGasUrlInput" class="form-input" placeholder="Atau tempel URL /exec baru jika Anda membuat Deployment Baru">
           <button type="button" class="btn btn-gold btn-sm" id="btnSaveCustomGasUrl">Simpan &amp; Uji URL</button>
@@ -878,19 +949,23 @@
             </div>
             <select id="adminMenuCatFilter" class="form-select">
               <option value="Semua">Semua Kategori</option>
-              <option value="Hot Coffee">Hot Coffee</option>
-              <option value="Iced Coffee">Iced Coffee</option>
+              <option value="Coffee Based">Coffee Based</option>
+              <option value="Signature Iced">Signature Iced</option>
               <option value="Non-Coffee">Non-Coffee</option>
-              <option value="Pastry &amp; Snack">Pastry &amp; Snack</option>
+              <option value="Tea &amp; Refresher">Tea &amp; Refresher</option>
+              <option value="Food &amp; Snack">Food &amp; Snack</option>
             </select>
           </div>
-          <button type="button" class="btn btn-gold btn-sm" id="btnAddNewMenu">
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            <span>Tambah Menu Baru</span>
-          </button>
+          <div class="table-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btnSync20Menus" title="Perbarui daftar MenuKopi menjadi 20 menu rekomendasi standar café modern">Terapkan 20 Menu Rekomendasi</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btnAddNewMenu">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Tambah Menu Baru</span>
+            </button>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -1415,8 +1490,8 @@
         <div id="receiptLiveTracker" class="live-tracker-box no-print"></div>
         <div class="receipt-paper" id="receiptPrintable">
           <div class="receipt-head">
-            <div id="rcptLogoCrest" class="receipt-crest-badge">RB</div>
-            <img id="rcptLogoImg" class="receipt-emblem-img hidden" alt="Logo Struk">
+            <div id="rcptLogoCrest" class="receipt-crest-badge hidden">RB</div>
+            <img id="rcptLogoImg" class="receipt-emblem-img" src="https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg" alt="Logo Struk">
             <h4 id="rcptBrandName">Roast &amp; Brew Coffee</h4>
             <p id="rcptAddress">Jl. Senopati Artisan No. 88, Jakarta Selatan</p>
             <p id="rcptHours" class="muted-note" style="font-size:0.75rem;"></p>
@@ -1470,10 +1545,11 @@
           <label class="field-group">
             <span>Kategori *</span>
             <select id="mnuKategori" class="form-select">
-              <option value="Hot Coffee">Hot Coffee</option>
-              <option value="Iced Coffee">Iced Coffee</option>
+              <option value="Coffee Based">Coffee Based</option>
+              <option value="Signature Iced">Signature Iced</option>
               <option value="Non-Coffee">Non-Coffee</option>
-              <option value="Pastry &amp; Snack">Pastry &amp; Snack</option>
+              <option value="Tea &amp; Refresher">Tea &amp; Refresher</option>
+              <option value="Food &amp; Snack">Food &amp; Snack</option>
             </select>
           </label>
           <label class="field-group">
@@ -1578,38 +1654,27 @@
         </div>
 
         <div class="detail-flavor-box">
-          <span class="section-kicker" style="margin-bottom:4px;">DESKRIPSI &amp; KARAKTER RASA</span>
+          <div class="detail-flavor-head">
+            <span class="section-kicker" style="margin-bottom:0;">KOMPOSISI &amp; KARAKTER RASA</span>
+            <span class="detail-cup-std" id="detailCupInfo">Standar Cup</span>
+          </div>
           <p id="detailKomposisi" class="detail-desc-text"></p>
         </div>
 
         <div class="customizer-section" id="detailCustomizerBox">
           <div class="field-group">
-            <span>Coffee Size</span>
-            <div class="option-grid-3" id="detailSizeGroup">
-              <button type="button" class="option-pill active" data-size="Small" data-fee="0">Small<small>+Rp 0</small></button>
-              <button type="button" class="option-pill" data-size="Medium" data-fee="3000">Medium<small>+Rp 3.000</small></button>
-              <button type="button" class="option-pill" data-size="Large" data-fee="6000">Large<small>+Rp 6.000</small></button>
-            </div>
+            <span id="detailSizeLabel">Ukuran Cup</span>
+            <div class="option-grid-3" id="detailSizeGroup"></div>
           </div>
 
-          <div class="two-col-row">
-            <div class="field-group">
-              <span>Level Gula</span>
-              <div class="option-grid-3" id="detailSugarGroup">
-                <button type="button" class="option-pill active" data-sugar="Normal">Normal</button>
-                <button type="button" class="option-pill" data-sugar="Less Sugar">Less</button>
-                <button type="button" class="option-pill" data-sugar="No Sugar">No Sugar</button>
-              </div>
-            </div>
+          <div class="field-group">
+            <span id="detailSugarLabel">Level Gula</span>
+            <div class="option-grid-3" id="detailSugarGroup"></div>
+          </div>
 
-            <div class="field-group">
-              <span>Tambahan</span>
-              <div class="option-grid-3" id="detailAddonGroup">
-                <button type="button" class="option-pill active" data-addon="Standar" data-fee="0">Standar</button>
-                <button type="button" class="option-pill" data-addon="Extra Shot" data-fee="6000">+Shot<small>+6rb</small></button>
-                <button type="button" class="option-pill" data-addon="Oat Milk" data-fee="7000">Oat<small>+7rb</small></button>
-              </div>
-            </div>
+          <div class="field-group">
+            <span id="detailAddonLabel">Tambahan</span>
+            <div class="option-grid-3" id="detailAddonGroup"></div>
           </div>
         </div>
 

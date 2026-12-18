@@ -75,6 +75,42 @@ var SHEET_SCHEMAS = {
   ]
 };
 
+var WALLPAPER_ASSET_BASE = 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/';
+
+function getRecommendedMenusSeed_(ym, nowWib) {
+  return [
+    // 1. Coffee Based (4 Menu Inti • Hot Cup 8 oz / 240 ml)
+    ['MNU-' + ym + '-001', 'Americano', 'Coffee Based', 'Kopi hitam rasa ringan & clean (Espresso 30 ml + Air 120 ml • Cup 8 oz)', 20000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-002', 'Café Latte', 'Coffee Based', 'Kopi espresso dengan susu creamy & lembut (Espresso 30 ml + Susu 150 ml • Cup 8 oz)', 25000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-003', 'Cappuccino', 'Coffee Based', 'Perpaduan susu steamed & foam tebal (Espresso 30 ml + Susu 120 ml + Foam • Cup 8 oz)', 25000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-004', 'Mocha', 'Coffee Based', 'Perpaduan kopi, cokelat & susu creamy (Espresso 30 ml + Chocolate 20 ml + Susu 150 ml)', 28000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80', nowWib],
+
+    // 2. Signature Iced (4 Menu Inti • Iced 12–16 oz)
+    ['MNU-' + ym + '-005', 'Iced Vanilla Latte', 'Signature Iced', 'Latte dingin aroma vanilla lembut (Espresso 30 ml + Susu 150 ml + Vanilla Syrup 25 ml + Es)', 28000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-006', 'Iced Caramel Latte', 'Signature Iced', 'Kopi susu aroma caramel manis & creamy (Espresso 30 ml + Susu 150 ml + Caramel 20 ml + Es)', 30000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-007', 'Brown Sugar Coffee', 'Signature Iced', 'Kopi susu manis khas brown sugar (Espresso 30 ml + Susu 150 ml + Brown Sugar 25 ml + Es)', 28000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-008', 'Aren Latte', 'Signature Iced', 'Kopi susu manis gula aren Nusantara (Espresso 30 ml + Susu 150 ml + Gula Aren 25 ml + Es)', 27000, 5.0, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80', nowWib],
+
+    // 3. Non-Coffee (4 Menu Inti • 16 oz / 473 ml)
+    ['MNU-' + ym + '-009', 'Classic Chocolate', 'Non-Coffee', 'Cokelat susu rasa klasik lembut (Chocolate Powder 25 g + Susu 180 ml + Gula 10 g)', 25000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-010', 'Dark Chocolate', 'Non-Coffee', 'Cokelat rasa lebih pekat & autentik (Dark Chocolate Powder 30 g + Susu 180 ml)', 28000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-011', 'Matcha Latte', 'Non-Coffee', 'Matcha creamy berpadu susu segar (Matcha Powder 4 g + Susu 180 ml + Gula 15 ml)', 30000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1560148196-df61132466ce?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-012', 'Taro Latte', 'Non-Coffee', 'Minuman creamy aroma taro lembut (Taro Powder 25 g + Susu 180 ml • Cup 16 oz)', 27000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80', nowWib],
+
+    // 4. Tea & Refresher (4 Menu Inti • 12–16 oz)
+    ['MNU-' + ym + '-013', 'Lemon Tea', 'Tea & Refresher', 'Teh hitam segar dengan perasan lemon (Black Tea 150 ml + Lemon Syrup 20 ml + Es)', 20000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-014', 'Lychee Tea', 'Tea & Refresher', 'Teh manis aroma leci dengan buah leci (Black Tea 150 ml + Lychee Syrup 20 ml + Buah Leci)', 23000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-015', 'Lemon Soda', 'Tea & Refresher', 'Minuman soda dingin rasa lemon segar (Soda 180 ml + Lemon Syrup 20 ml + Es)', 22000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-016', 'Lychee Mojito', 'Tea & Refresher', 'Soda segar dengan leci, lime & daun mint (Soda 180 ml + Lychee 20 ml + Lime + Mint)', 25000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80', nowWib],
+
+    // 5. Food & Snack (4 Menu Inti • Pendamping Kopi)
+    ['MNU-' + ym + '-017', 'French Fries', 'Food & Snack', 'Kentang goreng renyah gurih (Kentang 150 g + Seasoning + Saus Cocol)', 22000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-018', 'Chicken Nugget', 'Food & Snack', 'Nugget ayam goreng renyah dengan saus (Nugget 5-6 pcs + Saus)', 25000, 4.8, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-019', 'Croissant', 'Food & Snack', 'Pastry berlapis renyah dan buttery panggang harian (Croissant 1 pcs)', 22000, 4.9, 'Ya', 'Tersedia', 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80', nowWib],
+    ['MNU-' + ym + '-020', 'Beef Burger', 'Food & Snack', 'Burger daging sapi juicy & saus khas (Bun + Beef Patty + Cheese + Lettuce + Sauce)', 35000, 4.9, 'Tidak', 'Tersedia', 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80', nowWib]
+  ];
+}
+
 /**
  * Jalankan fungsi ini sekali dari editor Google Apps Script untuk menyiapkan
  * seluruh sheet, header kolom, pengaturan awal, dan data contoh (jika kosong).
@@ -95,88 +131,30 @@ function setupDatabase() {
     ensureSheetAndHeaders_(ss, tabName, SHEET_SCHEMAS[tabName]);
   });
 
-  var defaultMenuPhotos = {
-    'Caramel Velvet Cappuccino': 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80',
-    'Artisan Honey Latte': 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80',
-    'Dark Belgian Mocha': 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80',
-    'Classic Artisanal Americano': 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80',
-    'Iced Brown Sugar Espresso': 'https://images.unsplash.com/photo-1544517175-98e4cc2b461b?auto=format&fit=crop&w=700&q=80',
-    'Cold Brew Citrus Tonic': 'https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=700&q=80',
-    'Uji Ceremonial Matcha Latte': 'https://images.unsplash.com/photo-1560148196-df61132466ce?auto=format&fit=crop&w=700&q=80',
-    'Almond Butter Croissant': 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80',
-    'Burnt Basque Cheesecake': 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80'
-  };
-
-  // 2. Seed MenuKopi hanya jika baru/kosong (baris <= 1)
+  // 2. Seed 20 Menu Rekomendasi Utama hanya jika sheet MenuKopi baru/kosong (baris <= 1)
   var menuSheet = ss.getSheetByName(SHEET_NAMES.MENU);
   if (menuSheet.getLastRow() <= 1) {
-    var seedMenus = [
-      ['MNU-' + ym + '-001', 'Caramel Velvet Cappuccino', 'Hot Coffee', '20% espresso, 40% steamed milk, 40% milk foam', 32000, 4.9, 'Ya', 'Tersedia', defaultMenuPhotos['Caramel Velvet Cappuccino'], nowWib],
-      ['MNU-' + ym + '-002', 'Artisan Honey Latte', 'Hot Coffee', '30% single origin espresso, 70% silky steamed milk', 35000, 5.0, 'Ya', 'Tersedia', defaultMenuPhotos['Artisan Honey Latte'], nowWib],
-      ['MNU-' + ym + '-003', 'Dark Belgian Mocha', 'Hot Coffee', '30% espresso, 60% dark chocolate, 10% steamed milk', 36000, 4.8, 'Ya', 'Tersedia', defaultMenuPhotos['Dark Belgian Mocha'], nowWib],
-      ['MNU-' + ym + '-004', 'Classic Artisanal Americano', 'Hot Coffee', 'Double shot espresso arabika Gayo dengan air panas terfilter; karakter bold, bersih, dan karamel alami', 26000, 4.9, 'Ya', 'Tersedia', defaultMenuPhotos['Classic Artisanal Americano'], nowWib],
-      ['MNU-' + ym + '-005', 'Iced Brown Sugar Espresso', 'Iced Coffee', 'Double shot espresso, gula aren organik, susu segar dingin', 34000, 4.9, 'Ya', 'Tersedia', defaultMenuPhotos['Iced Brown Sugar Espresso'], nowWib],
-      ['MNU-' + ym + '-006', 'Cold Brew Citrus Tonic', 'Iced Coffee', '18-hour cold brew arabika Gayo, ekstrak yuzu, soda dingin', 38000, 4.7, 'Tidak', 'Tersedia', defaultMenuPhotos['Cold Brew Citrus Tonic'], nowWib],
-      ['MNU-' + ym + '-007', 'Uji Ceremonial Matcha Latte', 'Non-Coffee', 'Pure matcha Uji grade A, susu oat/fresh milk, krim lembut', 37000, 4.8, 'Tidak', 'Tersedia', defaultMenuPhotos['Uji Ceremonial Matcha Latte'], nowWib],
-      ['MNU-' + ym + '-008', 'Almond Butter Croissant', 'Pastry & Snack', 'Croissant berlapis mentega Prancis dengan taburan almond panggang', 28000, 4.9, 'Tidak', 'Tersedia', defaultMenuPhotos['Almond Butter Croissant'], nowWib],
-      ['MNU-' + ym + '-009', 'Burnt Basque Cheesecake', 'Pastry & Snack', 'Cheesecake panggang karamel lembut dengan aroma vanila Madagaskar', 42000, 5.0, 'Tidak', 'Tersedia', defaultMenuPhotos['Burnt Basque Cheesecake'], nowWib]
-    ];
+    var seedMenus = getRecommendedMenusSeed_(ym, nowWib);
     menuSheet.getRange(2, 1, seedMenus.length, seedMenus[0].length).setValues(seedMenus);
-  } else {
-    // Safe Migration: lengkapi URL Gambar hanya jika sel masih kosong & tambahkan Americano jika belum ada
-    var existingMenuRows = menuSheet.getRange(2, 1, menuSheet.getLastRow() - 1, 10).getDisplayValues();
-    var hasAmericano = false;
-    var maxMnuSeq = 0;
-    var mnuPrefix = 'MNU-' + ym + '-';
-    for (var mIdx = 0; mIdx < existingMenuRows.length; mIdx++) {
-      var mIdStr = String(existingMenuRows[mIdx][0] || '').trim();
-      if (mIdStr.indexOf(mnuPrefix) === 0) {
-        var seqVal = parseInt(mIdStr.substring(mnuPrefix.length), 10);
-        if (!isNaN(seqVal) && seqVal > maxMnuSeq) maxMnuSeq = seqVal;
-      }
-      var mName = String(existingMenuRows[mIdx][1] || '').trim();
-      if (mName.toLowerCase().indexOf('americano') !== -1) {
-        hasAmericano = true;
-      }
-      var mUrl = String(existingMenuRows[mIdx][8] || '').trim();
-      if (!mUrl && defaultMenuPhotos[mName]) {
-        menuSheet.getRange(mIdx + 2, 9).setValue(defaultMenuPhotos[mName]);
-      }
-    }
-    if (!hasAmericano) {
-      var nextMnuId = mnuPrefix + ('000' + (maxMnuSeq + 1)).slice(-3);
-      menuSheet.appendRow([
-        nextMnuId,
-        'Classic Artisanal Americano',
-        'Hot Coffee',
-        'Double shot espresso arabika Gayo dengan air panas terfilter; karakter bold, bersih, dan karamel alami',
-        26000,
-        4.9,
-        'Ya',
-        'Tersedia',
-        defaultMenuPhotos['Classic Artisanal Americano'],
-        nowWib
-      ]);
-    }
   }
 
   // 3. Seed UlasanPelanggan hanya jika baru/kosong
   var reviewSheet = ss.getSheetByName(SHEET_NAMES.REVIEW);
   if (reviewSheet.getLastRow() <= 1) {
     var seedReviews = [
-      ['REV-' + ym + '-001', nowWib, 'Sarah J.', 5, 'Kopi terbaik yang pernah saya coba! Rasa caramel cappuccino-nya seimbang dan suasananya sangat nyaman.', 'Tampil'],
+      ['REV-' + ym + '-001', nowWib, 'Sarah J.', 5, 'Kopi terbaik yang pernah saya coba! Rasa cappuccino-nya seimbang dan suasananya sangat nyaman.', 'Tampil'],
       ['REV-' + ym + '-002', nowWib, 'Michael T.', 5, 'Setiap kunjungan selalu memuaskan. Pemesanan dari meja sangat cepat dan baristanya ramah.', 'Tampil'],
-      ['REV-' + ym + '-003', nowWib, 'Emma R.', 5, 'Barista profesional dan biji kopi berkualitas premium. Roast & Brew tidak pernah mengecewakan.', 'Tampil']
+      ['REV-' + ym + '-003', nowWib, 'Emma R.', 5, 'Aren Latte dan Croissant-nya juara! Harga bersahabat dengan kualitas kafe modern.', 'Tampil']
     ];
     reviewSheet.getRange(2, 1, seedReviews.length, seedReviews[0].length).setValues(seedReviews);
   }
 
-  // 4. Seed PengaturanToko hanya jika baru/kosong + Safe Migration kunci baru
+  // 4. Seed PengaturanToko hanya jika baru/kosong + Safe Migration kunci/wallpaper baru
   var settingSheet = ss.getSheetByName(SHEET_NAMES.SETTING);
   var defaultSettingsList = [
     ['NAMA_TOKO', 'Roast & Brew Coffee', 'Nama merek kedai kopi yang tampil di header dan struk'],
     ['BRAND_SUBTITLE', 'ARTISAN ROASTERY & ESPRESSO BAR', 'Label sub-brand di bawah nama toko'],
-    ['LOGO_URL', '', 'URL atau gambar terkompresi logo merek kedai (kosongkan untuk emblem bawaan)'],
+    ['LOGO_URL', WALLPAPER_ASSET_BASE + 'logo-coffee-shop.jpg', 'URL atau gambar terkompresi logo merek kedai'],
     ['WARNA_UTAMA', '#D6A87C', 'Warna aksen utama brand (Format Hex, contoh #D6A87C)'],
     ['WARNA_AKSEN', '#C96E42', 'Warna aksen tombol & sorotan sekunder (Format Hex, contoh #C96E42)'],
     ['WARNA_LATAR', '#0E0A08', 'Warna dasar latar belakang website (Format Hex, contoh #0E0A08)'],
@@ -190,16 +168,16 @@ function setupDatabase() {
     ['QRIS_IMAGE_URL', '', 'Upload foto QRIS Merchant toko jika tidak memakai string payload EMVCo'],
     ['TAHUN_BERDIRI', '2016', 'Tahun berdiri untuk statistik pengalaman'],
     ['STAT_PENGALAMAN', '10+', 'Angka statistik pengalaman kedai'],
-    ['STAT_VARIETAS', '25+', 'Angka statistik varietas biji kopi'],
+    ['STAT_VARIETAS', '20+', 'Angka statistik varietas menu & biji kopi'],
     ['STAT_PELANGGAN', '50K+', 'Angka statistik total pelanggan puas'],
     ['STAT_RATING', '4.9', 'Angka rata-rata kepuasan pelanggan'],
-    ['FOTO_BG_HERO', 'https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=1600&q=80', 'URL foto latar belakang atmosferik di Hero section'],
-    ['FOTO_HERO', 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85', 'URL foto utama penyajian kopi di Hero section'],
-    ['FOTO_ABOUT', 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85', 'URL foto barista/latte art di bagian Tentang Kami'],
-    ['FOTO_INTERIOR', 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80', 'URL/Upload foto suasana utama Cozy Lounge'],
-    ['FOTO_LOUNGE_2', 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80', 'URL/Upload foto sudut Espresso Bar Cozy Lounge'],
-    ['FOTO_LOUNGE_3', 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80', 'URL/Upload foto sudut Quiet Corner Cozy Lounge'],
-    ['FOTO_CTA', 'https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=900&q=85', 'URL foto kopi di Banner CTA bawah'],
+    ['FOTO_BG_HERO', WALLPAPER_ASSET_BASE + 'hero-barista-brew.jpg', 'URL foto latar belakang atmosferik di Hero section'],
+    ['FOTO_HERO', WALLPAPER_ASSET_BASE + 'hero-latte-croissant.jpg', 'URL foto utama penyajian kopi di Hero section'],
+    ['FOTO_ABOUT', WALLPAPER_ASSET_BASE + 'lounge-bar-counter.jpg', 'URL foto bar kopi pada bagian Filosofi / Tentang Kami'],
+    ['FOTO_INTERIOR', WALLPAPER_ASSET_BASE + 'lounge-dark-amber.jpg', 'URL/Upload foto suasana utama Cozy Lounge'],
+    ['FOTO_LOUNGE_2', WALLPAPER_ASSET_BASE + 'lounge-bar-counter.jpg', 'URL/Upload foto sudut Espresso Bar Cozy Lounge'],
+    ['FOTO_LOUNGE_3', WALLPAPER_ASSET_BASE + 'lounge-velvet-sofa.jpg', 'URL/Upload foto sudut Quiet Corner Cozy Lounge'],
+    ['FOTO_CTA', WALLPAPER_ASSET_BASE + 'hero-latte-croissant.jpg', 'URL foto kopi di Banner CTA bawah'],
     ['URL_VIDEO_PROMO', '', 'URL video MP4 atau YouTube untuk bagian Video Reel Kedai (opsional)'],
     ['URL_WEBAPP', '', 'URL publik Web App Google Apps Script (/exec) untuk generator link promosi'],
     ['SOSMED_IG', 'https://instagram.com/roastandbrew.coffee', 'Link akun Instagram resmi kedai'],
@@ -208,15 +186,35 @@ function setupDatabase() {
     ['SOSMED_YT', '', 'Link channel YouTube resmi kedai (opsional)']
   ];
 
+  var legacyUnsplashDefaults = {
+    'https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&w=1600&q=80': true,
+    'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85': true,
+    'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85': true,
+    'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80': true,
+    'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80': true,
+    'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80': true,
+    'https://images.unsplash.com/photo-1524671710025-d79530c2f957?auto=format&fit=crop&w=900&q=85': true
+  };
+
   if (settingSheet.getLastRow() <= 1) {
     settingSheet.getRange(2, 1, defaultSettingsList.length, 3).setValues(defaultSettingsList);
   } else {
-    var existingKeys = settingSheet.getRange(2, 1, settingSheet.getLastRow() - 1, 1).getDisplayValues().map(function (r) {
-      return String(r[0] || '').trim();
+    var existingRows = settingSheet.getRange(2, 1, settingSheet.getLastRow() - 1, 2).getDisplayValues();
+    var existingKeyRowMap = {};
+    existingRows.forEach(function (r, idx) {
+      var k = String(r[0] || '').trim();
+      if (k) {
+        existingKeyRowMap[k] = { rowNum: idx + 2, val: String(r[1] || '').trim() };
+      }
     });
     defaultSettingsList.forEach(function (pair) {
-      if (existingKeys.indexOf(pair[0]) === -1) {
+      var k = pair[0];
+      if (!existingKeyRowMap[k]) {
         settingSheet.appendRow(pair);
+      } else if (k === 'LOGO_URL' && !existingKeyRowMap[k].val) {
+        settingSheet.getRange(existingKeyRowMap[k].rowNum, 2).setValue(pair[1]);
+      } else if (k.indexOf('FOTO_') === 0 && (!existingKeyRowMap[k].val || legacyUnsplashDefaults[existingKeyRowMap[k].val])) {
+        settingSheet.getRange(existingKeyRowMap[k].rowNum, 2).setValue(pair[1]);
       }
     });
   }

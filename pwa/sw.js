@@ -1,5 +1,5 @@
-/* Roast & Brew Coffee - Service Worker v1.2 (Network-first HTML, Clean Cache) */
-const CACHE_NAME = 'roast-brew-pwa-v3';
+/* Roast & Brew Coffee - Service Worker v1.3 (Wallpaper & Customizer Update) */
+const CACHE_NAME = 'roast-brew-pwa-v4';
 const CORE_ASSETS = [
   '/',
   '/manifest.json',
