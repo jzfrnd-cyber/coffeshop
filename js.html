@@ -2544,7 +2544,7 @@
     setBtnLoading(btn, true, 'Memverifikasi...');
     runGas('loginAdminAndLoadOverview', [pin], function (res) {
       setBtnLoading(btn, false);
-      if (res && res.valid) {
+      if (res && (res.valid || (res.success && res.metrics))) {
         state.adminPin = pin;
         state.adminAuthenticated = true;
         state.backendPinConfigured = true;

@@ -1185,7 +1185,9 @@ function loginAdminAndLoadOverview(pinInput) {
       message: check.message || 'PIN Admin tidak sesuai.'
     };
   }
-  return buildAdminOverviewPayload_(SpreadsheetApp.getActiveSpreadsheet());
+  var payload = buildAdminOverviewPayload_(SpreadsheetApp.getActiveSpreadsheet());
+  payload.valid = true;
+  return payload;
 }
 
 /**
@@ -1193,7 +1195,9 @@ function loginAdminAndLoadOverview(pinInput) {
  */
 function getAdminOverview(pinInput) {
   assertAdminPin_(pinInput);
-  return buildAdminOverviewPayload_(SpreadsheetApp.getActiveSpreadsheet());
+  var payload = buildAdminOverviewPayload_(SpreadsheetApp.getActiveSpreadsheet());
+  payload.valid = true;
+  return payload;
 }
 
 function getOrdersInternal_(params) {
