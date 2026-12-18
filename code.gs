@@ -124,6 +124,7 @@ function doPost(e) {
       getAdminSecurityStatus: getAdminSecurityStatus,
       setupInitialAdminPin: setupInitialAdminPin,
       verifyAdminPin: verifyAdminPin,
+      loginAdminAndLoadOverview: loginAdminAndLoadOverview,
       getAdminOverview: getAdminOverview,
       getOrders: getOrders,
       updateOrderStatus: updateOrderStatus,
@@ -408,6 +409,7 @@ function getSettingsMap_() {
     FOTO_LOUNGE_2: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg',
     FOTO_LOUNGE_3: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-velvet-sofa.jpg',
     FOTO_CTA: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg',
+    URL_VIDEO_SIGNATURE: '',
     URL_VIDEO_PROMO: '',
     URL_WEBAPP: '',
     SOSMED_IG: 'https://instagram.com/roastandbrew.coffee',
@@ -477,6 +479,7 @@ function getInitialStorefrontData(initialPromoCode) {
   return {
     success: true,
     apiVersion: '2026.12.18-v5',
+    pinConfigured: isAdminPinConfigured_(),
     settings: settings,
     popularMenus: popularResult.items,
     menus: menuResult,
@@ -609,9 +612,13 @@ function createOrder(payload) {
       Medium: 3000,
       Large: 5000,
       'Large 16 oz': 4000,
+      Jumbo: 6000,
       Upsize: 6000
     };
-    var allowedSugars = ['Normal', 'Less Sugar', 'No Sugar', 'Less Ice', 'Original', 'Sambal / Mayo', 'Pedas Mantap'];
+    var allowedSugars = [
+      'Normal', 'Less Sugar', 'No Sugar', 'Less Ice', 'Tanpa Es',
+      'Original', 'Sambal / Mayo', 'Pedas Mantap', 'Pedas Sedang', 'Extra Pedas'
+    ];
     var addonSurchargeMap = {
       Standar: 0,
       'Saus Sambal / Mayo': 0,
@@ -619,9 +626,12 @@ function createOrder(payload) {
       'Extra Shot': 6000,
       'Oat Milk': 6000,
       'Salted Cream': 5000,
+      'Boba / Jelly': 5000,
+      'Cheese Foam': 5000,
       'Extra Buah': 3000,
       'Mint & Lime': 3000,
-      'Extra Keju': 4000
+      'Extra Keju': 4000,
+      'Telur / Topping': 5000
     };
 
     var verifiedItems = [];
@@ -1097,14 +1107,8 @@ function assertAdminPin_(pinInput) {
   }
 }
 
-/**
- * Memuat ringkasan Dashboard Admin (Metrik Grid + Daftar Pesanan Awal + Menu Preview ID)
- */
-function getAdminOverview(pinInput) {
-  assertAdminPin_(pinInput);
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+function buildAdminOverviewPayload_(ss) {
   var todayPrefix = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd');
-
   var orderSheet = ss.getSheetByName('DataPesanan');
   var omzetHariIni = 0;
   var pesananAktif = 0;
@@ -1144,7 +1148,7 @@ function getAdminOverview(pinInput) {
   var newsletterSheet = ss.getSheetByName('NewsletterPelanggan');
   var totalSubscriber = newsletterSheet && newsletterSheet.getLastRow() > 1 ? newsletterSheet.getLastRow() - 1 : 0;
 
-  var ordersPage = getOrders({ pin: pinInput, page: 1, limit: 20, status: 'Semua', query: '' });
+  var ordersPage = getOrdersInternal_({ page: 1, limit: 20, status: 'Semua', query: '' });
   var menusPage = getMenus({ page: 1, limit: 100, includeUnavailable: true, category: 'Semua' });
   var nextMenuId = getNextMenuIdPreview();
   var settings = getSettingsMap_();
@@ -1168,12 +1172,32 @@ function getAdminOverview(pinInput) {
 }
 
 /**
- * Search, Filter & Pagination Murni di Backend untuk Antrean Pesanan Admin
+ * Login & Muat Dashboard Admin dalam 1 kali panggilan API (lebih cepat 50%)
  */
-function getOrders(params) {
-  params = params || {};
-  assertAdminPin_(params.pin);
+function loginAdminAndLoadOverview(pinInput) {
+  var check = verifyAdminPin(pinInput);
+  if (!check.valid) {
+    return {
+      success: false,
+      valid: false,
+      needsSetup: Boolean(check.needsSetup),
+      lockedSeconds: check.lockedSeconds || 0,
+      message: check.message || 'PIN Admin tidak sesuai.'
+    };
+  }
+  return buildAdminOverviewPayload_(SpreadsheetApp.getActiveSpreadsheet());
+}
 
+/**
+ * Memuat ringkasan Dashboard Admin (Metrik Grid + Daftar Pesanan Awal + Menu Preview ID)
+ */
+function getAdminOverview(pinInput) {
+  assertAdminPin_(pinInput);
+  return buildAdminOverviewPayload_(SpreadsheetApp.getActiveSpreadsheet());
+}
+
+function getOrdersInternal_(params) {
+  params = params || {};
   var query = String(params.query || '').trim().toLowerCase();
   var status = String(params.status || 'Semua').trim();
   var page = Math.max(1, parseInt(params.page || 1, 10));
@@ -1213,6 +1237,15 @@ function getOrders(params) {
     limit: limit,
     hasMore: offset + sliced.length < total
   };
+}
+
+/**
+ * Search, Filter & Pagination Murni di Backend untuk Antrean Pesanan Admin
+ */
+function getOrders(params) {
+  params = params || {};
+  assertAdminPin_(params.pin);
+  return getOrdersInternal_(params);
 }
 
 /**
@@ -1502,7 +1535,7 @@ function saveStoreSettings(pinInput, settingsPayload, newPin) {
       'INFO_TRANSFER', 'QRIS_PAYLOAD', 'QRIS_IMAGE_URL', 'TAHUN_BERDIRI', 'STAT_PENGALAMAN',
       'STAT_VARIETAS', 'STAT_PELANGGAN', 'STAT_RATING', 'FOTO_BG_HERO', 'FOTO_HERO',
       'FOTO_ABOUT', 'FOTO_INTERIOR', 'FOTO_LOUNGE_2', 'FOTO_LOUNGE_3', 'FOTO_CTA',
-      'URL_VIDEO_PROMO', 'URL_WEBAPP', 'SOSMED_IG', 'SOSMED_TIKTOK', 'SOSMED_FB', 'SOSMED_YT'
+      'URL_VIDEO_SIGNATURE', 'URL_VIDEO_PROMO', 'URL_WEBAPP', 'SOSMED_IG', 'SOSMED_TIKTOK', 'SOSMED_FB', 'SOSMED_YT'
     ];
     var mediaKeys = [
       'LOGO_URL', 'QRIS_IMAGE_URL', 'FOTO_BG_HERO', 'FOTO_HERO',

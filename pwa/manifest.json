@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Roast & Brew Coffee",
   "short_name": "Roast & Brew",
-  "description": "Pesan kopi artisan pilihan, atur racikan personal (Small/Medium/Large), bayar praktis via QRIS/Tunai/Transfer, dan terima struk digital instan.",
+  "description": "Pesan menu favorit Anda, atur racikan & porsi personal secara instan, bayar praktis via QRIS/Tunai/Transfer, dan pantau struk digital real-time.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

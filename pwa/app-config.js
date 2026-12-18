@@ -1,9 +1,8 @@
 /**
- * Konfigurasi Backend Google Apps Script untuk Versi PWA & APK Android.
- * Tempelkan URL Web App (/exec) hasil Deploy Google Apps Script Anda di bawah ini.
- * Contoh: window.ROAST_BREW_GAS_API = 'https://script.google.com/macros/s/AKfycb.../exec';
+ * Konfigurasi Backend Google Apps Script (Legacy Alias -> Mengacu ke client-config.js).
+ * Pengaturan utama klien berada di pwa/client-config.js agar tetap kompatibel penuh.
  */
-window.ROAST_BREW_GAS_API = 'https://script.google.com/macros/s/AKfycbwh6BVmXDjIv5ZEA11kh-GbeTfFpnY_0SO6CugZ7gODP6JFJvG30qkEXyyPf5yK3vxT/exec';
-
-
-
+(function () {
+  var cfg = window.LORVYN_CLIENT_CONFIG || {};
+  window.ROAST_BREW_GAS_API = cfg.gasApiUrl || 'https://script.google.com/macros/s/AKfycbymTTTHTnDmegpYLAEGSR9zPl1edJKDMscZlCGRs-2I8ldAxEUTC-1gbfsEsTDGfR1_/exec';
+})();

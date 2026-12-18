@@ -6,18 +6,30 @@
   var PAGE_LIMIT_ORDER = 10;
   var DEFAULT_WALLPAPER_BASE = 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/';
   var DEFAULT_BRAND_LOGO_URL = DEFAULT_WALLPAPER_BASE + 'logo-coffee-shop.jpg';
+  var CLIENT_CFG = window.LORVYN_CLIENT_CONFIG || {};
+  var CLIENT_BRAND = CLIENT_CFG.brand || {};
+  var CLIENT_THEME = CLIENT_CFG.theme || {};
+  var CLIENT_ASSETS = CLIENT_CFG.assets || {};
+  var CLIENT_LABELS = CLIENT_CFG.labels || {};
+  var DEFAULT_CATEGORIES = [
+    { key: 'Coffee Based', label: 'Coffee Based', icon: 'coffee', group: 'coffee' },
+    { key: 'Signature Iced', label: 'Signature Iced', icon: 'iced', group: 'iced' },
+    { key: 'Non-Coffee', label: 'Non-Coffee', icon: 'milk', group: 'noncoffee' },
+    { key: 'Tea & Refresher', label: 'Tea & Refresher', icon: 'tea', group: 'tea' },
+    { key: 'Food & Snack', label: 'Food & Snack', icon: 'food', group: 'food' }
+  ];
 
   var state = {
     settings: {
-      NAMA_TOKO: 'Roast & Brew Coffee',
-      BRAND_SUBTITLE: 'ARTISAN ROASTERY & ESPRESSO BAR',
-      LOGO_URL: DEFAULT_BRAND_LOGO_URL,
-      WARNA_UTAMA: '#D6A87C',
-      WARNA_AKSEN: '#C96E42',
-      WARNA_LATAR: '#0E0A08',
+      NAMA_TOKO: CLIENT_BRAND.name || 'Roast & Brew Coffee',
+      BRAND_SUBTITLE: CLIENT_BRAND.subtitle || 'ARTISAN ROASTERY & ESPRESSO BAR',
+      LOGO_URL: CLIENT_BRAND.logoUrl || DEFAULT_BRAND_LOGO_URL,
+      WARNA_UTAMA: CLIENT_THEME.primary || '#D6A87C',
+      WARNA_AKSEN: CLIENT_THEME.accent || '#C96E42',
+      WARNA_LATAR: CLIENT_THEME.background || '#0E0A08',
       JAM_OPERASIONAL: 'Setiap Hari, 08:00 - 22:00 WIB',
-      TAGLINE_HERO: 'Unlock a Superior Taste in Every Sip!',
-      SUBJUDUL_HERO: 'Kopi bukan sekadar minuman, melainkan seni. Kami mengundang Anda menikmati perjalanan rasa dari biji pilihan hingga cangkir sempurna.',
+      TAGLINE_HERO: CLIENT_BRAND.taglineHero || 'Unlock a Superior Taste in Every Sip!',
+      SUBJUDUL_HERO: CLIENT_BRAND.subjudulHero || 'Kopi bukan sekadar minuman, melainkan seni. Kami mengundang Anda menikmati perjalanan rasa dari biji pilihan hingga cangkir sempurna.',
       ALAMAT_TOKO: 'Jl. Senopati Artisan No. 88, Jakarta Selatan',
       NO_WHATSAPP: '0812-8800-9911',
       INFO_TRANSFER: 'BCA 8820-1145-99 a/n Roast & Brew Coffee',
@@ -28,13 +40,14 @@
       STAT_VARIETAS: '20+',
       STAT_PELANGGAN: '50K+',
       STAT_RATING: '4.9',
-      FOTO_BG_HERO: DEFAULT_WALLPAPER_BASE + 'hero-barista-brew.jpg',
-      FOTO_HERO: DEFAULT_WALLPAPER_BASE + 'hero-latte-croissant.jpg',
-      FOTO_ABOUT: DEFAULT_WALLPAPER_BASE + 'lounge-bar-counter.jpg',
-      FOTO_INTERIOR: DEFAULT_WALLPAPER_BASE + 'lounge-dark-amber.jpg',
-      FOTO_LOUNGE_2: DEFAULT_WALLPAPER_BASE + 'lounge-bar-counter.jpg',
-      FOTO_LOUNGE_3: DEFAULT_WALLPAPER_BASE + 'lounge-velvet-sofa.jpg',
-      FOTO_CTA: DEFAULT_WALLPAPER_BASE + 'hero-latte-croissant.jpg',
+      FOTO_BG_HERO: CLIENT_ASSETS.heroBg || (DEFAULT_WALLPAPER_BASE + 'hero-barista-brew.jpg'),
+      FOTO_HERO: CLIENT_ASSETS.heroPhoto || (DEFAULT_WALLPAPER_BASE + 'hero-latte-croissant.jpg'),
+      FOTO_ABOUT: CLIENT_ASSETS.aboutPhoto || (DEFAULT_WALLPAPER_BASE + 'lounge-bar-counter.jpg'),
+      FOTO_INTERIOR: CLIENT_ASSETS.lounge1 || (DEFAULT_WALLPAPER_BASE + 'lounge-dark-amber.jpg'),
+      FOTO_LOUNGE_2: CLIENT_ASSETS.lounge2 || (DEFAULT_WALLPAPER_BASE + 'lounge-bar-counter.jpg'),
+      FOTO_LOUNGE_3: CLIENT_ASSETS.lounge3 || (DEFAULT_WALLPAPER_BASE + 'lounge-velvet-sofa.jpg'),
+      FOTO_CTA: CLIENT_ASSETS.ctaPhoto || (DEFAULT_WALLPAPER_BASE + 'hero-latte-croissant.jpg'),
+      URL_VIDEO_SIGNATURE: CLIENT_ASSETS.signatureVideoUrl || '',
       URL_VIDEO_PROMO: '',
       URL_WEBAPP: '',
       SOSMED_IG: 'https://instagram.com/roastandbrew.coffee',
@@ -42,8 +55,13 @@
       SOSMED_FB: 'https://facebook.com/roastandbrewcoffee',
       SOSMED_YT: ''
     },
+    categories: Array.isArray(CLIENT_CFG.categories) && CLIENT_CFG.categories.length ? CLIENT_CFG.categories : DEFAULT_CATEGORIES,
+    nichePreset: CLIENT_CFG.nichePreset || 'coffee',
     popularMenus: [],
     popularOffset: 0,
+    sigVideoIdx: 0,
+    sigVideoPlaying: true,
+    sigVideoTimer: null,
     showcaseMenus: [],
     activeShowcaseIdx: 0,
     activeLoungeIdx: 0,
@@ -63,7 +81,7 @@
     adminPromos: [],
     detailModal: {
       menu: null,
-      size: 'Small',
+      size: 'Regular',
       sizeFee: 0,
       sugar: 'Normal',
       addon: 'Standar',
@@ -75,6 +93,8 @@
     adminPin: '',
     adminAuthenticated: false,
     pinSetupMode: false,
+    backendPinConfigured: null,
+    backendApiVersion: '',
     defaultBrandLogoSrc: '',
     activeAdminTab: 'orders',
     adminMetrics: null,
@@ -83,6 +103,9 @@
     adminOrdersPage: 1,
     adminOrderStatus: 'Semua',
     adminOrderQuery: '',
+    adminOrdersPollTimer: null,
+    adminKnownOrderIds: {},
+    adminSoundEnabled: true,
     adminMenus: [],
     adminMenuSearch: '',
     adminMenuCat: 'Semua',
@@ -113,6 +136,9 @@
       if (saved.indexOf('https://script.google.com/') === 0) return saved.trim();
     } catch (e) {
       // Abaikan jika storage tidak tersedia
+    }
+    if (CLIENT_CFG.gasApiUrl && String(CLIENT_CFG.gasApiUrl).indexOf('http') === 0) {
+      return String(CLIENT_CFG.gasApiUrl).trim();
     }
     if (typeof window.ROAST_BREW_GAS_API === 'string' && window.ROAST_BREW_GAS_API.indexOf('http') === 0) {
       return window.ROAST_BREW_GAS_API.trim();
@@ -445,6 +471,23 @@
     $('footerCopyright').textContent = '\u00A9 2026 ' + brand + '. All Rights Reserved.';
     $('heroSubtitleDisplay').textContent = s.SUBJUDUL_HERO || '';
 
+    if (CLIENT_BRAND.eyebrow && $('heroEyebrowText')) $('heroEyebrowText').textContent = CLIENT_BRAND.eyebrow;
+    if (CLIENT_BRAND.sealText && $('heroSealTextPath')) $('heroSealTextPath').textContent = CLIENT_BRAND.sealText;
+    if (CLIENT_LABELS.signatureKicker && $('signatureKicker')) $('signatureKicker').textContent = CLIENT_LABELS.signatureKicker;
+    if (CLIENT_LABELS.signatureTitle && $('signatureTitle')) $('signatureTitle').textContent = CLIENT_LABELS.signatureTitle;
+    if (CLIENT_LABELS.ribbonText && $('artisanRibbonText')) $('artisanRibbonText').textContent = CLIENT_LABELS.ribbonText;
+    if (CLIENT_LABELS.catalogKicker && $('catalogKicker')) $('catalogKicker').textContent = CLIENT_LABELS.catalogKicker;
+    if (CLIENT_LABELS.catalogTitle && $('catalogTitle')) $('catalogTitle').textContent = CLIENT_LABELS.catalogTitle;
+    if (CLIENT_LABELS.searchPlaceholder && $('menuSearchInput')) $('menuSearchInput').placeholder = CLIENT_LABELS.searchPlaceholder;
+    if (CLIENT_LABELS.aboutBadge && $('aboutBadgeText')) $('aboutBadgeText').textContent = CLIENT_LABELS.aboutBadge;
+    if (CLIENT_LABELS.loungeKicker && $('loungeKicker')) $('loungeKicker').textContent = CLIENT_LABELS.loungeKicker;
+    if (CLIENT_LABELS.loungeTitle && $('loungeTitle')) $('loungeTitle').textContent = CLIENT_LABELS.loungeTitle;
+    if (CLIENT_LABELS.ctaKicker && $('ctaKicker')) $('ctaKicker').textContent = CLIENT_LABELS.ctaKicker;
+    if (CLIENT_LABELS.ctaTitle && $('ctaTitle')) $('ctaTitle').textContent = CLIENT_LABELS.ctaTitle;
+    if (CLIENT_LABELS.ctaDesc && $('ctaDesc')) $('ctaDesc').textContent = CLIENT_LABELS.ctaDesc;
+    if (CLIENT_LABELS.ctaTag && $('ctaArtTag')) $('ctaArtTag').textContent = CLIENT_LABELS.ctaTag;
+    if (CLIENT_LABELS.ctaButton && $('ctaBtnLabel')) $('ctaBtnLabel').textContent = CLIENT_LABELS.ctaButton;
+
     var rawTagline = s.TAGLINE_HERO || 'Unlock a Superior Taste in Every Sip!';
     if (rawTagline.indexOf('Superior Taste') !== -1) {
       var parts = rawTagline.split('Superior Taste');
@@ -454,7 +497,7 @@
     }
 
     $('statExperience').textContent = s.STAT_PENGALAMAN || '10+';
-    $('statVarieties').textContent = s.STAT_VARIETAS || '25+';
+    $('statVarieties').textContent = s.STAT_VARIETAS || '20+';
     $('statCustomers').textContent = s.STAT_PELANGGAN || '50K+';
     $('statRating').textContent = s.STAT_RATING || '4.9';
 
@@ -475,7 +518,71 @@
     renderSocialLinks(s);
     renderLoungeSection();
     renderVideoReelSection();
+    renderSignatureVideoSlot();
     updateSosmedCaptionBox();
+  }
+
+  function getCatIconSvg(iconName) {
+    if (iconName === 'coffee') {
+      return '<svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path></svg>';
+    }
+    if (iconName === 'iced') {
+      return '<svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8h10l-1.2 12a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 8Z"></path><path d="M5 8h14M12 2l2 6"></path></svg>';
+    }
+    if (iconName === 'milk') {
+      return '<svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a7 7 0 0 1 7 7c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 7-7Z"></path></svg>';
+    }
+    if (iconName === 'tea') {
+      return '<svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><path d="M12 5v14M5 12h14"></path></svg>';
+    }
+    return '<svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 15c0-4 3.6-7 8-7s8 3 8 7"></path><path d="M3 15h18v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2Z"></path></svg>';
+  }
+
+  function renderDynamicCategoriesUi() {
+    var cats = state.categories || DEFAULT_CATEGORIES;
+    var pillsWrap = $('categoryPills');
+    if (pillsWrap) {
+      var allIco = '<svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>';
+      var pHtml = '<button type="button" class="pill-btn' + (state.catalogCategory === 'Semua' ? ' active' : '') + '" data-category="Semua">' + allIco + '<span>Semua Menu</span></button>';
+      for (var i = 0; i < cats.length; i++) {
+        var c = cats[i];
+        pHtml += '<button type="button" class="pill-btn' + (state.catalogCategory === c.key ? ' active' : '') + '" data-category="' + escapeHtml(c.key) + '">' +
+          getCatIconSvg(c.icon) + '<span>' + escapeHtml(c.label || c.key) + '</span></button>';
+      }
+      pHtml += '<button type="button" class="pill-btn pill-fav' + (state.catalogCategory === '__FAVORIT__' ? ' active' : '') + '" data-category="__FAVORIT__"><span>&#9829; Favorit</span><span class="fav-count-pill" id="favCountBadge">' + state.favorites.length + '</span></button>';
+      pillsWrap.innerHTML = pHtml;
+    }
+
+    var footerList = $('footerCategoriesList');
+    if (footerList) {
+      var fHtml = '';
+      for (var f = 0; f < cats.length; f++) {
+        fHtml += '<li><a href="#menuSection" data-footer-cat="' + escapeHtml(cats[f].key) + '">' + escapeHtml(cats[f].label || cats[f].key) + '</a></li>';
+      }
+      footerList.innerHTML = fHtml;
+    }
+
+    var adminFilter = $('adminMenuCatFilter');
+    if (adminFilter) {
+      var curF = adminFilter.value || 'Semua';
+      var afHtml = '<option value="Semua">Semua Kategori</option>';
+      for (var a = 0; a < cats.length; a++) {
+        afHtml += '<option value="' + escapeHtml(cats[a].key) + '">' + escapeHtml(cats[a].label || cats[a].key) + '</option>';
+      }
+      adminFilter.innerHTML = afHtml;
+      adminFilter.value = curF;
+    }
+
+    var mnuSelect = $('mnuKategori');
+    if (mnuSelect) {
+      var curM = mnuSelect.value;
+      var msHtml = '';
+      for (var m = 0; m < cats.length; m++) {
+        msHtml += '<option value="' + escapeHtml(cats[m].key) + '">' + escapeHtml(cats[m].label || cats[m].key) + '</option>';
+      }
+      mnuSelect.innerHTML = msHtml;
+      if (curM) mnuSelect.value = curM;
+    }
   }
 
   function syncModalBodyLock() {
@@ -799,57 +906,154 @@
     btn.classList.toggle('is-fav', isFavoriteMenu(menuId));
   }
 
-  function renderMenuCardHtml(item) {
-    var imgHtml = '';
+  function isBestSellerMenu(item) {
+    if (!item) return false;
+    var rating = Number(item.rating || 0);
+    return String(item.populer || '') === 'Ya' || rating >= 4.9;
+  }
+
+  function buildMenuMediaHtml(item) {
     if (isValidMediaSource(item.urlGambar)) {
-      imgHtml = '<img src="' + escapeHtml(item.urlGambar) + '" alt="' + escapeHtml(item.nama) + '" loading="lazy" referrerpolicy="no-referrer" data-fallback-cat="' + escapeHtml(item.kategori) + '">';
-    } else {
-      imgHtml = buildCupFallbackSvg(item.kategori);
+      return '<img src="' + escapeHtml(item.urlGambar) + '" alt="' + escapeHtml(item.nama) + '" loading="lazy" referrerpolicy="no-referrer" data-fallback-cat="' + escapeHtml(item.kategori) + '">';
     }
+    return buildCupFallbackSvg(item.kategori);
+  }
 
+  function renderEditorialSignatureCard(item, rankIdx) {
     var isFav = isFavoriteMenu(item.id);
-    var starIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+    var starIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
     var heartIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"></path></svg>';
-    var plusIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+    var bestBadge = isBestSellerMenu(item) ? '<span class="best-seller-ribbon">&#9733; Best Seller</span>' : '';
 
-    return '<article class="drink-card" data-menu-id="' + escapeHtml(item.id) + '">' +
-      '<div>' +
-      '<div class="drink-media">' +
-      imgHtml +
-      '<span class="cat-chip">' + escapeHtml(item.kategori) + '</span>' +
-      '<span class="rating-badge">' + starIcon + ' ' + Number(item.rating || 4.8).toFixed(1) + '</span>' +
-      '<span class="drink-tap-hint">Ketuk untuk Racik</span>' +
-      '<button type="button" class="card-fav-btn' + (isFav ? ' is-fav' : '') + '" data-action="toggle-fav" data-id="' + escapeHtml(item.id) + '" title="Simpan Favorit" aria-label="Favorit ' + escapeHtml(item.nama) + '">' +
-      heartIcon +
-      '</button>' +
+    return '<article class="sig-editorial-card" data-menu-id="' + escapeHtml(item.id) + '">' +
+      '<div class="sig-editorial-thumb">' + buildMenuMediaHtml(item) + '</div>' +
+      '<div class="sig-editorial-body">' +
+      '<div class="sig-editorial-meta">' +
+      '<span class="sig-rank">0' + ((rankIdx || 0) + 1) + '</span>' +
+      bestBadge +
+      '<span class="rating-pill-sm">' + starIcon + ' ' + Number(item.rating || 4.8).toFixed(1) + '</span>' +
       '</div>' +
-      '<div class="drink-info" style="margin-top:14px;">' +
       '<h3>' + escapeHtml(item.nama) + '</h3>' +
       '<p>' + escapeHtml(item.komposisi) + '</p>' +
+      '<div class="sig-editorial-foot">' +
+      '<strong class="drink-price">' + formatRupiah(item.harga) + '</strong>' +
+      '<div class="sig-card-actions">' +
+      '<button type="button" class="card-fav-btn' + (isFav ? ' is-fav' : '') + '" data-action="toggle-fav" data-id="' + escapeHtml(item.id) + '" title="Simpan Favorit" aria-label="Favorit ' + escapeHtml(item.nama) + '">' + heartIcon + '</button>' +
+      '<button type="button" class="btn btn-outline btn-sm" data-action="add-to-cart" data-id="' + escapeHtml(item.id) + '">+ Keranjang</button>' +
       '</div>' +
       '</div>' +
-      '<div class="drink-footer">' +
-      '<span class="drink-price">' + formatRupiah(item.harga) + '</span>' +
-      '<button type="button" class="add-circle-btn" data-action="add-to-cart" data-id="' + escapeHtml(item.id) + '" title="Tambah ke Keranjang" aria-label="Tambah ' + escapeHtml(item.nama) + '">' +
-      plusIcon +
-      '</button>' +
       '</div>' +
       '</article>';
+  }
+
+  function renderMenuBoardRow(item) {
+    var isFav = isFavoriteMenu(item.id);
+    var starIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+    var heartIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"></path></svg>';
+    var plusIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+    var bestBadge = isBestSellerMenu(item) ? '<span class="best-seller-ribbon">Best Seller</span>' : '';
+
+    return '<article class="menu-board-item" data-menu-id="' + escapeHtml(item.id) + '">' +
+      '<div class="menu-board-thumb">' +
+      buildMenuMediaHtml(item) +
+      '<button type="button" class="board-fav-btn' + (isFav ? ' is-fav' : '') + '" data-action="toggle-fav" data-id="' + escapeHtml(item.id) + '" title="Simpan Favorit" aria-label="Favorit ' + escapeHtml(item.nama) + '">' + heartIcon + '</button>' +
+      '</div>' +
+      '<div class="menu-board-info">' +
+      '<div class="menu-board-top">' +
+      '<span class="board-cat-tag">' + escapeHtml(item.kategori) + '</span>' +
+      bestBadge +
+      '<span class="rating-pill-sm">' + starIcon + ' ' + Number(item.rating || 4.8).toFixed(1) + '</span>' +
+      '</div>' +
+      '<h3>' + escapeHtml(item.nama) + '</h3>' +
+      '<p>' + escapeHtml(item.komposisi) + '</p>' +
+      '<div class="menu-board-bottom">' +
+      '<span class="drink-price">' + formatRupiah(item.harga) + '</span>' +
+      '<span class="board-tap-hint">Ketuk untuk racik</span>' +
+      '<button type="button" class="add-circle-btn" data-action="add-to-cart" data-id="' + escapeHtml(item.id) + '" title="Tambah ke Keranjang" aria-label="Tambah ' + escapeHtml(item.nama) + '">' + plusIcon + '</button>' +
+      '</div>' +
+      '</div>' +
+      '</article>';
+  }
+
+  function renderSignatureVideoSlot() {
+    var slot = $('signatureVideoSlot');
+    if (!slot) return;
+    clearInterval(state.sigVideoTimer);
+    var videoUrl = (state.settings && state.settings.URL_VIDEO_SIGNATURE) ? String(state.settings.URL_VIDEO_SIGNATURE).trim() : '';
+    var list = (state.popularMenus && state.popularMenus.length) ? state.popularMenus : (state.catalogMenus || []);
+    var safeIdx = list.length ? ((state.sigVideoIdx || 0) % list.length + list.length) % list.length : 0;
+    var activeItem = list[safeIdx] || null;
+    var toggleBtn = $('btnToggleSigVideo');
+    var orderBtn = $('btnSigVideoOrder');
+
+    if (videoUrl) {
+      if (toggleBtn) toggleBtn.classList.add('hidden');
+      var ytId = extractYoutubeId(videoUrl);
+      if (ytId) {
+        slot.innerHTML = '<iframe src="https://www.youtube.com/embed/' + escapeHtml(ytId) + '?rel=0" title="Video Signature Menu" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      } else {
+        slot.innerHTML = '<video controls autoplay muted loop playsinline src="' + escapeHtml(videoUrl) + '"></video>';
+      }
+    } else {
+      if (toggleBtn) {
+        toggleBtn.classList.remove('hidden');
+        toggleBtn.textContent = state.sigVideoPlaying ? 'Jeda Video' : 'Putar Reel';
+      }
+      var slideImg = (activeItem && isValidMediaSource(activeItem.urlGambar))
+        ? activeItem.urlGambar
+        : ((state.settings && state.settings.FOTO_HERO) || CLIENT_CFG.assets.heroPhoto);
+      var slideTitle = activeItem ? activeItem.nama : ((state.settings && state.settings.NAMA_TOKO) || 'Signature Collection');
+      var slideSub = activeItem ? (activeItem.komposisi + ' \u2022 ' + formatRupiah(activeItem.harga)) : 'Racikan khas terbaik pilihan hari ini';
+
+      slot.innerHTML =
+        '<div class="sig-motion-frame">' +
+        '<img src="' + escapeHtml(slideImg) + '" alt="' + escapeHtml(slideTitle) + '" referrerpolicy="no-referrer">' +
+        '<div class="sig-motion-overlay"></div>' +
+        '<div class="sig-motion-badge">&#9679; SIGNATURE SPOTLIGHT ' + (safeIdx + 1) + '/' + Math.max(1, list.length) + '</div>' +
+        '<div class="sig-motion-caption">' +
+        '<strong>' + escapeHtml(slideTitle) + '</strong>' +
+        '<span>' + escapeHtml(slideSub) + '</span>' +
+        '</div>' +
+        '</div>';
+
+      if (state.sigVideoPlaying && list.length > 1) {
+        state.sigVideoTimer = setInterval(function () {
+          state.sigVideoIdx = (state.sigVideoIdx || 0) + 1;
+          renderSignatureVideoSlot();
+        }, 4200);
+      }
+    }
+
+    if ($('sigVideoItemName')) {
+      $('sigVideoItemName').textContent = activeItem
+        ? (activeItem.nama + ' \u2022 ' + activeItem.kategori)
+        : ((state.settings && state.settings.NAMA_TOKO) || 'Menu Pilihan');
+    }
+    if ($('sigVideoItemSub')) {
+      $('sigVideoItemSub').textContent = activeItem
+        ? (formatRupiah(activeItem.harga) + ' \u2022 Ketuk untuk atur racikan sesuai selera')
+        : 'Video & sorotan racikan andalan toko kami';
+    }
+    if (orderBtn) {
+      orderBtn.setAttribute('data-sig-id', activeItem ? activeItem.id : '');
+    }
   }
 
   function renderPopularMenus() {
     var grid = $('popularGrid');
     if (!state.popularMenus.length) {
       grid.innerHTML = '<div class="empty-state">Belum ada menu populer yang tersedia saat ini.</div>';
+      renderSignatureVideoSlot();
       return;
     }
-    var visibleCount = Math.min(4, state.popularMenus.length);
+    var visibleCount = Math.min(3, state.popularMenus.length);
     var html = '';
     for (var i = 0; i < visibleCount; i++) {
       var idx = (state.popularOffset + i) % state.popularMenus.length;
-      html += renderMenuCardHtml(state.popularMenus[idx]);
+      html += renderEditorialSignatureCard(state.popularMenus[idx], idx);
     }
     grid.innerHTML = html;
+    renderSignatureVideoSlot();
   }
 
   function renderFavoriteCatalog() {
@@ -872,7 +1076,7 @@
     }
     var html = '';
     for (var j = 0; j < favItems.length; j++) {
-      html += renderMenuCardHtml(favItems[j]);
+      html += renderMenuBoardRow(favItems[j]);
     }
     grid.innerHTML = html;
   }
@@ -887,7 +1091,7 @@
     }
     var html = '';
     for (var i = 0; i < state.catalogMenus.length; i++) {
-      html += renderMenuCardHtml(state.catalogMenus[i]);
+      html += renderMenuBoardRow(state.catalogMenus[i]);
     }
     grid.innerHTML = html;
 
@@ -968,10 +1172,12 @@
   }
 
   function loadInitialStorefront(forceRefresh) {
+    renderDynamicCategoriesUi();
     renderSocialLinks(state.settings);
     renderShowcaseSection();
     renderLoungeSection();
     renderVideoReelSection();
+    renderSignatureVideoSlot();
 
     if (!hasGasBridge()) {
       $('previewBanner').classList.remove('hidden');
@@ -1003,6 +1209,9 @@
     runGas('getInitialStorefrontData', [initPromoCode], function (res) {
       if (!res || !res.success) return;
       state.backendApiVersion = res.apiVersion || '';
+      if (typeof res.pinConfigured === 'boolean') {
+        state.backendPinConfigured = res.pinConfigured;
+      }
       applySettingsToDom(res.settings);
       state.popularMenus = res.popularMenus || [];
       state.showcaseMenus = (res.popularMenus && res.popularMenus.length)
@@ -1089,33 +1298,76 @@
    * CART & CHECKOUT SIMULATION
    * ========================================================= */
 
+  function resolveCategoryGroup(kategori, nama) {
+    var kat = String(kategori || '').trim();
+    var kl = kat.toLowerCase();
+    var nm = String(nama || '').toLowerCase();
+    var list = state.categories || DEFAULT_CATEGORIES;
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].name || '').toLowerCase() === kl && list[i].group) {
+        return list[i].group;
+      }
+    }
+    if (/food|snack|pastry|roti|bakery|cake|makanan|nasi|mie|ayam|beef|steak|burger|rice|bowl|lauk|pasta|pizza/.test(kl + ' ' + nm)) return 'food';
+    if (/boba|milk tea|thai tea|brown sugar pearl/.test(kl + ' ' + nm)) return 'boba';
+    if (/tea|mojito|soda|refresher|juice|jus|buah/.test(kl + ' ' + nm)) return 'tea';
+    if (/non-coffee|chocolate|matcha|taro|velvet/.test(kl)) return 'noncoffee';
+    if (/iced|cold/.test(kl + ' ' + nm)) return 'iced';
+    return 'coffee';
+  }
+
   function getCustomizerSchemaForCategory(kategori, nama) {
     var kat = String(kategori || '').trim();
     var nm = String(nama || '').toLowerCase();
+    var group = resolveCategoryGroup(kat, nm);
 
-    if (kat === 'Food & Snack' || kat === 'Pastry & Snack') {
+    if (group === 'food') {
       return {
         cupStd: 'Sajian Hangat & Segar',
         sizeLabel: 'Porsi / Penyajian',
         sizes: [
           { value: 'Reguler', label: 'Reguler', sub: 'Porsi Standar', fee: 0 },
-          { value: 'Upsize', label: 'Upsize / Extra', sub: '+Rp 6.000', fee: 6000 }
+          { value: 'Jumbo', label: 'Jumbo / Extra', sub: '+Rp 6.000', fee: 6000 }
         ],
-        sugarLabel: 'Pilihan Rasa / Saus',
+        sugarLabel: 'Tingkat Pedas / Rasa',
         sugars: [
           { value: 'Original', label: 'Original' },
-          { value: 'Sambal / Mayo', label: 'Sambal / Mayo' },
-          { value: 'Pedas Mantap', label: 'Pedas Mantap' }
+          { value: 'Pedas Sedang', label: 'Pedas Sedang' },
+          { value: 'Extra Pedas', label: 'Extra Pedas' }
         ],
-        addonLabel: 'Tambahan Spesial',
+        addonLabel: 'Topping / Tambahan',
         addons: [
           { value: 'Standar', label: 'Tanpa Extra', sub: '+Rp 0', fee: 0 },
-          { value: 'Extra Keju', label: 'Extra Keju', sub: '+Rp 4.000', fee: 4000 }
+          { value: 'Extra Keju', label: 'Extra Keju', sub: '+Rp 4.000', fee: 4000 },
+          { value: 'Telur / Topping', label: '+Telur / Topping', sub: '+Rp 5.000', fee: 5000 }
         ]
       };
     }
 
-    if (kat === 'Tea & Refresher') {
+    if (group === 'boba') {
+      return {
+        cupStd: 'Cup 16–22 oz Segar',
+        sizeLabel: 'Ukuran Cup',
+        sizes: [
+          { value: 'Regular', label: 'Regular', sub: '14 oz • +Rp 0', fee: 0 },
+          { value: 'Large 16 oz', label: 'Large', sub: '22 oz • +Rp 4.000', fee: 4000 }
+        ],
+        sugarLabel: 'Level Gula & Es',
+        sugars: [
+          { value: 'Normal', label: 'Normal Sugar' },
+          { value: 'Less Sugar', label: 'Less Sugar' },
+          { value: 'Less Ice', label: 'Less Ice' }
+        ],
+        addonLabel: 'Topping Boba & Cream',
+        addons: [
+          { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
+          { value: 'Boba / Jelly', label: 'Boba / Jelly', sub: '+Rp 4.000', fee: 4000 },
+          { value: 'Cheese Foam', label: 'Cheese Foam', sub: '+Rp 5.000', fee: 5000 }
+        ]
+      };
+    }
+
+    if (group === 'tea') {
       return {
         cupStd: 'Cup 12–16 oz (350–473 ml)',
         sizeLabel: 'Ukuran Cup',
@@ -1127,7 +1379,7 @@
         sugars: [
           { value: 'Normal', label: 'Normal' },
           { value: 'Less Sugar', label: 'Less Sugar' },
-          { value: 'Less Ice', label: 'Less Ice' }
+          { value: 'Tanpa Es', label: 'Less / Tanpa Es' }
         ],
         addonLabel: 'Tambahan Segar',
         addons: [
@@ -1138,7 +1390,7 @@
       };
     }
 
-    if (kat === 'Non-Coffee') {
+    if (group === 'noncoffee') {
       return {
         cupStd: 'Cup 16 oz / 473 ml',
         sizeLabel: 'Ukuran Cup',
@@ -1162,7 +1414,7 @@
     }
 
     var coffeeCup = 'Hot Cup 8 oz / 240 ml';
-    if (kat === 'Signature Iced' || kat === 'Iced Coffee' || nm.indexOf('iced') !== -1 || nm.indexOf('cold') !== -1) {
+    if (group === 'iced' || kat === 'Signature Iced' || kat === 'Iced Coffee' || nm.indexOf('iced') !== -1 || nm.indexOf('cold') !== -1) {
       coffeeCup = 'Iced Cup 12–16 oz';
     } else if (nm.indexOf('espresso') !== -1) {
       coffeeCup = 'Espresso Cup 60–90 ml';
@@ -1199,8 +1451,8 @@
     for (var i = 0; i < allLive.length; i++) {
       map[allLive[i].id] = allLive[i];
     }
-    var sizeFees = { Regular: 0, Small: 0, Reguler: 0, Medium: 3000, Large: 5000, 'Large 16 oz': 4000, Upsize: 6000 };
-    var addonFees = { Standar: 0, 'Saus Sambal / Mayo': 0, 'Extra Espresso': 5000, 'Extra Shot': 6000, 'Oat Milk': 6000, 'Salted Cream': 5000, 'Extra Buah': 3000, 'Mint & Lime': 3000, 'Extra Keju': 4000 };
+    var sizeFees = { Regular: 0, Small: 0, Reguler: 0, Medium: 3000, Large: 5000, 'Large 16 oz': 4000, Upsize: 6000, Jumbo: 6000 };
+    var addonFees = { Standar: 0, 'Saus Sambal / Mayo': 0, 'Extra Espresso': 5000, 'Extra Shot': 6000, 'Oat Milk': 6000, 'Salted Cream': 5000, 'Extra Buah': 3000, 'Mint & Lime': 3000, 'Extra Keju': 4000, 'Telur / Topping': 5000, 'Boba / Jelly': 4000, 'Cheese Foam': 5000 };
     var changed = false;
     var nextCart = [];
     for (var j = 0; j < state.cart.length; j++) {
@@ -1958,6 +2210,29 @@
     }
     totalHtml += '<div class="receipt-row" style="font-size:1.05rem;"><strong>TOTAL BAYAR</strong><strong>' + formatRupiah(order.totalHarga) + '</strong></div>';
     $('rcptTotal').innerHTML = totalHtml;
+
+    var waBtn = $('btnSendReceiptWaStore');
+    if (waBtn) {
+      var rawStoreWa = String((state.settings && state.settings.NO_WHATSAPP) || '').replace(/[^0-9]/g, '');
+      if (rawStoreWa.indexOf('0') === 0) rawStoreWa = '62' + rawStoreWa.substring(1);
+      if (!isAdminView && rawStoreWa) {
+        var waLines = [
+          'Halo *' + ((state.settings && state.settings.NAMA_TOKO) || 'Tim Kami') + '*, saya ingin konfirmasi pesanan:',
+          'No. Order: *' + order.id + '*',
+          'Atas Nama: ' + order.namaPelanggan,
+          'Layanan: ' + order.jenisLayanan + ' (' + order.detailLokasi + ')',
+          'Rincian: ' + (order.ringkasanItem || items.map(function (it) { return it.nama + ' x' + (it.qty || 1); }).join(', ')),
+          'Metode Bayar: ' + order.metodeBayar,
+          'Total: *' + formatRupiah(order.totalHarga) + '*'
+        ];
+        if (order.catatan) waLines.push('Catatan: ' + order.catatan);
+        waBtn.href = 'https://wa.me/' + rawStoreWa + '?text=' + encodeURIComponent(waLines.join('\n'));
+        waBtn.classList.remove('hidden');
+      } else {
+        waBtn.classList.add('hidden');
+      }
+    }
+
     $('checkoutModal').classList.remove('hidden');
     syncModalBodyLock();
   }
@@ -2077,10 +2352,114 @@
    * ADMIN / KASIR DASHBOARD (PIN PROTECTED + MEMORY CACHE)
    * ========================================================= */
 
-  function configurePinModalMode(isSetupMode, lockedSeconds) {
+  function playKasirDingSound() {
+    if (!state.adminSoundEnabled) return;
+    try {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      var ctx = new AudioCtx();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1174.66, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.46);
+    } catch (err) {
+      // Abaikan jika autoplay audio diblokir browser
+    }
+  }
+
+  function updateAdminOrdersBadge(ordersList) {
+    var badge = $('adminOrdersBadge');
+    if (!badge) return;
+    var activeCount = 0;
+    var list = ordersList || state.adminOrders || [];
+    for (var i = 0; i < list.length; i++) {
+      var st = list[i].statusPesanan;
+      if (st === 'Menunggu' || st === 'Verifikasi Bayar' || st === 'Diproses' || st === 'Siap') {
+        activeCount += 1;
+      }
+    }
+    if (activeCount > 0) {
+      badge.textContent = String(activeCount);
+      badge.classList.remove('hidden');
+    } else {
+      badge.textContent = '0';
+      badge.classList.add('hidden');
+    }
+  }
+
+  function startAdminOrdersPolling() {
+    clearInterval(state.adminOrdersPollTimer);
+    if (!hasGasBridge() || !state.adminAuthenticated || !state.adminPin) return;
+    state.adminOrdersPollTimer = setInterval(function () {
+      if (!state.adminAuthenticated || !state.adminPin || $('adminView').classList.contains('hidden')) return;
+      runGas('getOrders', [{
+        pin: state.adminPin,
+        query: state.adminOrderQuery,
+        status: state.adminOrderStatus,
+        page: 1,
+        limit: PAGE_LIMIT_ORDER
+      }], function (res) {
+        if (!res || !Array.isArray(res.items)) return;
+        var items = res.items;
+        var newlyArrived = [];
+        for (var i = 0; i < items.length; i++) {
+          if (!state.adminKnownOrderIds[items[i].id]) {
+            state.adminKnownOrderIds[items[i].id] = true;
+            newlyArrived.push(items[i]);
+          }
+        }
+        state.adminOrders = items;
+        state.adminOrdersHasMore = Boolean(res.hasMore);
+        state.adminOrdersPage = 1;
+        renderAdminOrders();
+        updateAdminOrdersBadge(items);
+        if (newlyArrived.length > 0) {
+          playKasirDingSound();
+          showToast('Pesanan baru masuk: ' + newlyArrived[0].id + ' (' + newlyArrived[0].namaPelanggan + ')', 'success');
+        }
+      }, function () {
+        // Polling latar belakang
+      });
+    }, 20000);
+  }
+
+  function applyAdminOverviewPayload(res) {
+    if (!res || !res.success) return;
+    checkAdminBackendVersionAlert(res);
+    state.adminMetrics = res.metrics;
+    state.adminOrders = (res.orders && res.orders.items) ? res.orders.items : [];
+    state.adminOrdersHasMore = Boolean(res.orders && res.orders.hasMore);
+    state.adminOrdersPage = 1;
+    state.adminKnownOrderIds = {};
+    for (var i = 0; i < state.adminOrders.length; i++) {
+      state.adminKnownOrderIds[state.adminOrders[i].id] = true;
+    }
+    state.adminMenus = (res.menus && res.menus.items) ? res.menus.items : [];
+    state.nextMenuId = res.nextMenuId || '';
+    applySettingsToDom(res.settings);
+    populateSettingsForm(res.settings);
+    state.cache.adminOverviewLoaded = true;
+
+    renderAdminMetrics();
+    renderAdminOrders();
+    renderAdminMenus();
+    updateAdminOrdersBadge(state.adminOrders);
+    startAdminOrdersPolling();
+  }
+
+  function configurePinModalMode(isSetupMode, lockedSeconds, preserveTyped) {
     state.pinSetupMode = Boolean(isSetupMode);
-    $('adminPinInput').value = '';
-    $('adminPinConfirmInput').value = '';
+    if (!preserveTyped) {
+      $('adminPinInput').value = '';
+      $('adminPinConfirmInput').value = '';
+    }
     if (state.pinSetupMode) {
       $('pinModalTitle').textContent = 'Aktivasi PIN Admin Pertama Kali';
       $('pinPromptNote').textContent = 'Keamanan Toko Baru: Buat PIN Admin pribadi minimal 6 karakter (hindari 123456, 000000, atau karakter berulang).';
@@ -2105,13 +2484,16 @@
       showAdminView();
       return;
     }
-    configurePinModalMode(false, 0);
+    var knownSetupMode = state.backendPinConfigured === false;
+    configurePinModalMode(knownSetupMode, 0, false);
     $('pinModal').classList.remove('hidden');
-    $('adminPinInput').focus();
-    if (hasGasBridge()) {
+    setTimeout(function () { $('adminPinInput').focus(); }, 40);
+    if (hasGasBridge() && state.backendPinConfigured === null) {
       runGas('getAdminSecurityStatus', [], function (status) {
         if (status && status.success) {
-          configurePinModalMode(!status.pinConfigured, status.lockedSeconds || 0);
+          state.backendPinConfigured = Boolean(status.pinConfigured);
+          var hasUserTyped = Boolean($('adminPinInput') && $('adminPinInput').value.length > 0);
+          configurePinModalMode(!status.pinConfigured, status.lockedSeconds || 0, hasUserTyped);
         }
       }, function () {
         // Biarkan mode login standar jika cek status gagal
@@ -2143,6 +2525,7 @@
         if (res && res.success) {
           state.adminPin = pin;
           state.adminAuthenticated = true;
+          state.backendPinConfigured = true;
           state.pinSetupMode = false;
           $('pinModal').classList.add('hidden');
           showToast(res.message || 'PIN Admin aktif!', 'success');
@@ -2159,21 +2542,48 @@
     }
 
     setBtnLoading(btn, true, 'Memverifikasi...');
-    runGas('verifyAdminPin', [pin], function (res) {
+    runGas('loginAdminAndLoadOverview', [pin], function (res) {
       setBtnLoading(btn, false);
       if (res && res.valid) {
         state.adminPin = pin;
         state.adminAuthenticated = true;
+        state.backendPinConfigured = true;
         $('pinModal').classList.add('hidden');
         showAdminView();
-        loadAdminOverview(false);
+        if (res.metrics) {
+          applyAdminOverviewPayload(res);
+        } else {
+          loadAdminOverview(false);
+        }
       } else if (res && res.needsSetup) {
-        configurePinModalMode(true, 0);
+        state.backendPinConfigured = false;
+        configurePinModalMode(true, 0, true);
         showToast(res.message || 'Silakan buat PIN Admin awal.', 'info');
       } else {
         showToast((res && res.message) || 'PIN salah.', 'error');
       }
     }, function (err) {
+      if (err && err.message && err.message.indexOf('Endpoint API tidak dikenal') !== -1) {
+        runGas('verifyAdminPin', [pin], function (res2) {
+          setBtnLoading(btn, false);
+          if (res2 && res2.valid) {
+            state.adminPin = pin;
+            state.adminAuthenticated = true;
+            $('pinModal').classList.add('hidden');
+            showAdminView();
+            loadAdminOverview(false);
+          } else if (res2 && res2.needsSetup) {
+            configurePinModalMode(true, 0, true);
+            showToast(res2.message || 'Silakan buat PIN Admin awal.', 'info');
+          } else {
+            showToast((res2 && res2.message) || 'PIN salah.', 'error');
+          }
+        }, function (err2) {
+          setBtnLoading(btn, false);
+          showToast(err2.message, 'error');
+        });
+        return;
+      }
       setBtnLoading(btn, false);
       showToast(err.message, 'error');
     });
@@ -2188,13 +2598,17 @@
     if ($('adminCustomGasUrlInput')) {
       $('adminCustomGasUrlInput').value = getGasHttpEndpoint() || '';
     }
+    if (state.adminAuthenticated) startAdminOrdersPolling();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function showStorefrontView() {
+  function showStorefrontView(skipScroll) {
+    clearInterval(state.adminOrdersPollTimer);
     $('adminView').classList.add('hidden');
     $('storefrontView').classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!skipScroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   function renderAdminMetrics() {
@@ -2286,8 +2700,6 @@
         (m.populer === 'Ya' ? '<span class="cell-sub text-gold">Menu Populer</span>' : '') + '</td>' +
         '<td><div class="table-actions">' +
         '<button type="button" class="btn btn-outline btn-sm" data-action="edit-menu" data-id="' + escapeHtml(m.id) + '">Edit</button>' +
-        '<button type="button" class="btn btn-ghost btn-sm" data-action="clone-menu" data-id="' + escapeHtml(m.id) + '">Duplikat</button>' +
-        '<button type="button" class="btn btn-outline btn-sm" data-action="copy-menu-link" data-id="' + escapeHtml(m.id) + '">Link</button>' +
         '<button type="button" class="btn btn-danger-soft btn-sm" data-action="delete-menu" data-id="' + escapeHtml(m.id) + '">Hapus</button>' +
         '</div></td>' +
         '</tr>';
@@ -2371,6 +2783,7 @@
     if ($('setFotoLounge2')) $('setFotoLounge2').value = s.FOTO_LOUNGE_2 || '';
     if ($('setFotoLounge3')) $('setFotoLounge3').value = s.FOTO_LOUNGE_3 || '';
     $('setFotoCta').value = s.FOTO_CTA || '';
+    if ($('setUrlVideoSignature')) $('setUrlVideoSignature').value = s.URL_VIDEO_SIGNATURE || '';
     $('setUrlVideo').value = s.URL_VIDEO_PROMO || '';
     $('setUrlWebApp').value = s.URL_WEBAPP || '';
     $('setSosmedIg').value = s.SOSMED_IG || '';
@@ -2384,8 +2797,21 @@
     var banner = $('adminBackendMismatchBanner');
     if (!banner || !hasGasBridge() || !res) return;
     if (res.apiVersion !== undefined) state.backendApiVersion = res.apiVersion;
-    var ok = res.apiVersion === '2026.12.18-v5';
-    banner.classList.toggle('hidden', ok);
+    var ver = String(res.apiVersion || '');
+    var isV5 = ver === '2026.12.18-v5';
+    var isV4 = ver === '2026.12.18-v4';
+    banner.classList.toggle('hidden', isV5);
+    banner.classList.toggle('is-v4', isV4);
+    if ($('adminSyncBannerTitle')) {
+      $('adminSyncBannerTitle').textContent = isV4
+        ? 'Backend Google Apps Script Aktif (v4) \u2014 Mode Kompatibel Otomatis'
+        : 'Backend Google Apps Script masih menjalankan versi lama!';
+    }
+    if ($('adminSyncBannerDesc')) {
+      $('adminSyncBannerDesc').innerHTML = isV4
+        ? 'Foto JPG penuh, QRIS, dan 20 Menu Rekomendasi tetap berjalan normal via fallback cerdas. Untuk login 1-langkah lebih cepat &amp; Video Signature tersimpan di Sheets, update <strong>code.gs</strong> &amp; <strong>setup.gs</strong> ke versi <strong>2026.12.18-v5</strong> lalu pilih <strong>Terapkan &gt; Versi baru</strong>.'
+        : 'Foto JPG penuh, QRIS, &amp; sinkronisasi 20 menu baru bisa tersimpan ke Google Sheets setelah Anda menyalin ulang <strong>code.gs</strong> &amp; <strong>setup.gs</strong> terbaru ke Apps Script lalu memilih <strong>Terapkan &gt; Kelola penerapan &gt; Edit (pensil) &gt; Versi: Versi baru &gt; Terapkan</strong>';
+    }
     if ($('adminGasEndpointEcho') && getGasHttpEndpoint()) {
       $('adminGasEndpointEcho').textContent = getGasHttpEndpoint();
     }
@@ -2396,25 +2822,13 @@
       renderAdminMetrics();
       renderAdminOrders();
       renderAdminMenus();
+      updateAdminOrdersBadge(state.adminOrders);
+      startAdminOrdersPolling();
       return;
     }
 
     runGas('getAdminOverview', [state.adminPin], function (res) {
-      if (!res || !res.success) return;
-      checkAdminBackendVersionAlert(res);
-      state.adminMetrics = res.metrics;
-      state.adminOrders = (res.orders && res.orders.items) ? res.orders.items : [];
-      state.adminOrdersHasMore = Boolean(res.orders && res.orders.hasMore);
-      state.adminOrdersPage = 1;
-      state.adminMenus = (res.menus && res.menus.items) ? res.menus.items : [];
-      state.nextMenuId = res.nextMenuId || '';
-      applySettingsToDom(res.settings);
-      populateSettingsForm(res.settings);
-      state.cache.adminOverviewLoaded = true;
-
-      renderAdminMetrics();
-      renderAdminOrders();
-      renderAdminMenus();
+      applyAdminOverviewPayload(res);
     }, function (err) {
       showToast(err.message, 'error');
     });
@@ -2441,6 +2855,7 @@
       state.adminOrdersHasMore = Boolean(res.hasMore);
       state.adminOrdersPage = page;
       renderAdminOrders();
+      updateAdminOrdersBadge(state.adminOrders);
     }, function (err) {
       setBtnLoading(btn, false);
       showToast(err.message, 'error');
@@ -2465,6 +2880,7 @@
       }
     }
     renderAdminOrders();
+    updateAdminOrdersBadge(state.adminOrders);
 
     runGas('updateOrderStatus', [state.adminPin, orderId, newStatus, explicitPayStatus || ''], function () {
       state.cache.reportLoaded = false;
@@ -2623,10 +3039,95 @@
     });
   }
 
+  var RECOMMENDED_20_MENUS_CLIENT = [
+    { nama: 'Americano', kategori: 'Coffee Based', komposisi: 'Kopi hitam rasa ringan & clean (Espresso 30 ml + Air 120 ml \u2022 Cup 8 oz)', harga: 20000, rating: 4.9, populer: 'Ya', urlGambar: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Caf\u00e9 Latte', kategori: 'Coffee Based', komposisi: 'Kopi espresso dengan susu creamy & lembut (Espresso 30 ml + Susu 150 ml \u2022 Cup 8 oz)', harga: 25000, rating: 4.9, populer: 'Ya', urlGambar: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Cappuccino', kategori: 'Coffee Based', komposisi: 'Perpaduan susu steamed & foam tebal (Espresso 30 ml + Susu 120 ml + Foam \u2022 Cup 8 oz)', harga: 25000, rating: 4.9, populer: 'Ya', urlGambar: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Mocha', kategori: 'Coffee Based', komposisi: 'Perpaduan kopi, cokelat & susu creamy (Espresso 30 ml + Chocolate 20 ml + Susu 150 ml)', harga: 28000, rating: 4.8, populer: 'Tidak', urlGambar: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Iced Vanilla Latte', kategori: 'Signature Iced', komposisi: 'Latte dingin aroma vanilla lembut (Espresso 30 ml + Susu 150 ml + Vanilla Syrup 25 ml + Es)', harga: 28000, rating: 4.9, populer: 'Ya', urlGambar: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Iced Caramel Latte', kategori: 'Signature Iced', komposisi: 'Kopi susu aroma caramel manis & creamy (Espresso 30 ml + Susu 150 ml + Caramel 20 ml + Es)', harga: 30000, rating: 4.9, populer: 'Tidak', urlGambar: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Brown Sugar Coffee', kategori: 'Signature Iced', komposisi: 'Kopi susu manis khas brown sugar (Espresso 30 ml + Susu 150 ml + Brown Sugar 25 ml + Es)', harga: 28000, rating: 4.9, populer: 'Ya', urlGambar: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Aren Latte', kategori: 'Signature Iced', komposisi: 'Kopi susu manis gula aren Nusantara (Espresso 30 ml + Susu 150 ml + Gula Aren 25 ml + Es)', harga: 27000, rating: 5.0, populer: 'Ya', urlGambar: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Classic Chocolate', kategori: 'Non-Coffee', komposisi: 'Cokelat susu rasa klasik lembut (Chocolate Powder 25 g + Susu 180 ml + Gula 10 g)', harga: 25000, rating: 4.8, populer: 'Tidak', urlGambar: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Dark Chocolate', kategori: 'Non-Coffee', komposisi: 'Cokelat rasa lebih pekat & autentik (Dark Chocolate Powder 30 g + Susu 180 ml)', harga: 28000, rating: 4.9, populer: 'Tidak', urlGambar: 'https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Matcha Latte', kategori: 'Non-Coffee', komposisi: 'Matcha creamy berpadu susu segar (Matcha Powder 4 g + Susu 180 ml + Gula 15 ml)', harga: 30000, rating: 4.9, populer: 'Ya', urlGambar: 'https://images.unsplash.com/photo-1560148196-df61132466ce?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Taro Latte', kategori: 'Non-Coffee', komposisi: 'Minuman creamy aroma taro lembut (Taro Powder 25 g + Susu 180 ml \u2022 Cup 16 oz)', harga: 27000, rating: 4.8, populer: 'Tidak', urlGambar: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Lemon Tea', kategori: 'Tea & Refresher', komposisi: 'Teh hitam segar dengan perasan lemon (Black Tea 150 ml + Lemon Syrup 20 ml + Es)', harga: 20000, rating: 4.8, populer: 'Tidak', urlGambar: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Lychee Tea', kategori: 'Tea & Refresher', komposisi: 'Teh manis aroma leci dengan buah leci (Black Tea 150 ml + Lychee Syrup 20 ml + Buah Leci)', harga: 23000, rating: 4.9, populer: 'Tidak', urlGambar: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Lemon Soda', kategori: 'Tea & Refresher', komposisi: 'Minuman soda dingin rasa lemon segar (Soda 180 ml + Lemon Syrup 20 ml + Es)', harga: 22000, rating: 4.8, populer: 'Tidak', urlGambar: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Lychee Mojito', kategori: 'Tea & Refresher', komposisi: 'Soda segar dengan leci, lime & daun mint (Soda 180 ml + Lychee 20 ml + Lime + Mint)', harga: 25000, rating: 4.9, populer: 'Tidak', urlGambar: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'French Fries', kategori: 'Food & Snack', komposisi: 'Kentang goreng renyah gurih (Kentang 150 g + Seasoning + Saus Cocol)', harga: 22000, rating: 4.8, populer: 'Tidak', urlGambar: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Chicken Nugget', kategori: 'Food & Snack', komposisi: 'Nugget ayam goreng renyah dengan saus (Nugget 5-6 pcs + Saus)', harga: 25000, rating: 4.8, populer: 'Tidak', urlGambar: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Croissant', kategori: 'Food & Snack', komposisi: 'Pastry berlapis renyah dan buttery panggang harian (Croissant 1 pcs)', harga: 22000, rating: 4.9, populer: 'Ya', urlGambar: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80' },
+    { nama: 'Beef Burger', kategori: 'Food & Snack', komposisi: 'Burger daging sapi juicy & saus khas (Bun + Beef Patty + Cheese + Lettuce + Sauce)', harga: 35000, rating: 4.9, populer: 'Tidak', urlGambar: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80' }
+  ];
+
+  function refreshLiveStorefrontArraysFromAdminMenus() {
+    state.popularMenus = state.adminMenus.filter(function (x) {
+      return x.status === 'Tersedia' && x.populer === 'Ya';
+    });
+    state.catalogMenus = state.adminMenus.filter(function (x) {
+      return x.status === 'Tersedia';
+    });
+    state.showcaseMenus = state.popularMenus.length ? state.popularMenus.slice(0, 4) : state.catalogMenus.slice(0, 4);
+    syncCartWithLiveMenus();
+    state.cache.storefrontLoaded = false;
+    state.cache.menuQueries = {};
+    renderAdminMenus();
+  }
+
+  function syncRecommendedMenusFallbackViaSaveMenu(btn) {
+    var existingNames = {};
+    for (var i = 0; i < state.adminMenus.length; i++) {
+      existingNames[String(state.adminMenus[i].nama || '').trim().toLowerCase()] = true;
+    }
+    var toAdd = RECOMMENDED_20_MENUS_CLIENT.filter(function (item) {
+      return !existingNames[item.nama.trim().toLowerCase()];
+    });
+    if (!toAdd.length) {
+      if (btn) setBtnLoading(btn, false);
+      showToast('Semua 20 menu rekomendasi sudah tersedia!', 'info');
+      return;
+    }
+    var idx = 0;
+    function nextStep() {
+      if (idx >= toAdd.length) {
+        if (btn) setBtnLoading(btn, false);
+        refreshLiveStorefrontArraysFromAdminMenus();
+        showToast('Berhasil menambahkan ' + toAdd.length + ' menu rekomendasi via saveMenu!', 'success');
+        return;
+      }
+      if (btn) setBtnLoading(btn, true, 'Sinkron ' + (idx + 1) + '/' + toAdd.length + '...');
+      var m = toAdd[idx];
+      idx += 1;
+      runGas('saveMenu', [state.adminPin, {
+        isEdit: false,
+        id: '',
+        nama: m.nama,
+        kategori: m.kategori,
+        harga: m.harga,
+        komposisi: m.komposisi,
+        rating: m.rating,
+        populer: m.populer,
+        status: 'Tersedia',
+        urlGambar: m.urlGambar
+      }], function (res) {
+        if (res && res.success && res.menu) {
+          state.adminMenus.push(res.menu);
+          if (res.nextMenuId) state.nextMenuId = res.nextMenuId;
+        }
+        nextStep();
+      }, function () {
+        nextStep();
+      });
+    }
+    nextStep();
+  }
+
   function syncRecommendedMenusAdmin() {
     showConfirm(
       'Terapkan 20 Menu Rekomendasi',
-      'Daftar MenuKopi akan diperbarui menjadi 20 menu rekomendasi café modern (5 kategori presisi x 4 menu). Riwayat pesanan tetap aman. Lanjutkan?',
+      'Daftar menu akan dilengkapi menjadi 20 menu rekomendasi standar kafe modern (5 kategori presisi x 4 menu). Riwayat pesanan tetap aman. Lanjutkan?',
       function () {
         var btn = $('btnSync20Menus');
         if (btn) setBtnLoading(btn, true, 'Menyinkronkan...');
@@ -2634,20 +3135,15 @@
           if (btn) setBtnLoading(btn, false);
           if (res && res.success && res.menus && res.menus.items) {
             state.adminMenus = res.menus.items;
-            state.popularMenus = state.adminMenus.filter(function (x) {
-              return x.status === 'Tersedia' && x.populer === 'Ya';
-            });
-            state.catalogMenus = state.adminMenus.filter(function (x) {
-              return x.status === 'Tersedia';
-            });
-            state.showcaseMenus = state.popularMenus.length ? state.popularMenus.slice(0, 4) : state.catalogMenus.slice(0, 4);
-            syncCartWithLiveMenus();
-            state.cache.storefrontLoaded = false;
-            state.cache.menuQueries = {};
-            renderAdminMenus();
+            refreshLiveStorefrontArraysFromAdminMenus();
             showToast('Berhasil menerapkan ' + state.adminMenus.length + ' menu rekomendasi utama!', 'success');
           }
         }, function (err) {
+          if (err && err.message && err.message.indexOf('Endpoint API tidak dikenal') !== -1) {
+            showToast('Backend GAS v4 terdeteksi \u2014 menjalankan sinkronisasi cerdas per menu...', 'info');
+            syncRecommendedMenusFallbackViaSaveMenu(btn);
+            return;
+          }
           if (btn) setBtnLoading(btn, false);
           showToast(err.message, 'error');
         });
@@ -2817,6 +3313,7 @@
       FOTO_LOUNGE_2: $('setFotoLounge2') ? $('setFotoLounge2').value.trim() : '',
       FOTO_LOUNGE_3: $('setFotoLounge3') ? $('setFotoLounge3').value.trim() : '',
       FOTO_CTA: $('setFotoCta').value.trim(),
+      URL_VIDEO_SIGNATURE: $('setUrlVideoSignature') ? $('setUrlVideoSignature').value.trim() : '',
       URL_VIDEO_PROMO: $('setUrlVideo').value.trim(),
       URL_WEBAPP: $('setUrlWebApp').value.trim(),
       SOSMED_IG: $('setSosmedIg').value.trim(),
@@ -3319,19 +3816,61 @@
    * EVENT BINDINGS & DELEGATION
    * ========================================================= */
 
+  function navigateStorefrontSection(sectionId) {
+    var wasAdminOpen = $('adminView') && !$('adminView').classList.contains('hidden');
+    if (wasAdminOpen) {
+      showStorefrontView(true);
+    }
+    if (!sectionId || sectionId === 'heroSection') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var targetEl = $(sectionId);
+    if (targetEl) {
+      setTimeout(function () {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, wasAdminOpen ? 60 : 0);
+    }
+  }
+
   function initEvents() {
+    var navLinks = document.querySelectorAll('.main-nav .nav-link[href^="#"]');
+    for (var nl = 0; nl < navLinks.length; nl++) {
+      navLinks[nl].addEventListener('click', function (e) {
+        var href = this.getAttribute('href') || '';
+        if (href.indexOf('#') === 0) {
+          e.preventDefault();
+          navigateStorefrontSection(href.substring(1));
+        }
+      });
+    }
+
+    var brandLogos = document.querySelectorAll('.brand-logo[href="#heroSection"]');
+    for (var bl = 0; bl < brandLogos.length; bl++) {
+      brandLogos[bl].addEventListener('click', function (e) {
+        e.preventDefault();
+        navigateStorefrontSection('heroSection');
+      });
+    }
+
     $('btnMobileMenu').addEventListener('click', function () {
       $('mobileDrawer').classList.toggle('hidden');
     });
 
     $('mobileDrawer').addEventListener('click', function (e) {
-      if (e.target.classList.contains('mobile-drawer-link')) {
+      var link = e.target.closest('.mobile-drawer-link');
+      if (link) {
         $('mobileDrawer').classList.add('hidden');
+        var href = link.getAttribute('href') || '';
+        if (href.indexOf('#') === 0) {
+          e.preventDefault();
+          navigateStorefrontSection(href.substring(1));
+        }
       }
     });
 
     $('btnFocusSearch').addEventListener('click', function () {
-      showStorefrontView();
+      showStorefrontView(true);
       var el = $('menuSearchInput');
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       setTimeout(function () { el.focus(); }, 300);
@@ -3342,10 +3881,13 @@
     $('cartBackdrop').addEventListener('click', closeCartDrawer);
 
     $('btnQuickOrder').addEventListener('click', function () {
+      if ($('adminView') && !$('adminView').classList.contains('hidden')) {
+        showStorefrontView(true);
+      }
       if (state.cart.length > 0) {
         openCheckoutModal();
       } else {
-        $('menuSection').scrollIntoView({ behavior: 'smooth' });
+        navigateStorefrontSection('menuSection');
       }
     });
 
@@ -3513,15 +4055,34 @@
       fetchCatalogMenus(true);
     });
 
-    // Signature Carousel & Story Modal
+    // Signature Video Spotlight & Story Modal
+    if ($('btnToggleSigVideo')) {
+      $('btnToggleSigVideo').addEventListener('click', function () {
+        state.sigVideoPlaying = !state.sigVideoPlaying;
+        renderSignatureVideoSlot();
+      });
+    }
+    if ($('btnSigVideoOrder')) {
+      $('btnSigVideoOrder').addEventListener('click', function () {
+        var id = this.getAttribute('data-sig-id');
+        if (id) {
+          openMenuDetailModal(id);
+        } else {
+          navigateStorefrontSection('menuSection');
+        }
+      });
+    }
+
     $('btnPopPrev').addEventListener('click', function () {
       if (!state.popularMenus.length) return;
       state.popularOffset = (state.popularOffset - 1 + state.popularMenus.length) % state.popularMenus.length;
+      state.sigVideoIdx = (state.sigVideoIdx - 1 + state.popularMenus.length) % state.popularMenus.length;
       renderPopularMenus();
     });
     $('btnPopNext').addEventListener('click', function () {
       if (!state.popularMenus.length) return;
       state.popularOffset = (state.popularOffset + 1) % state.popularMenus.length;
+      state.sigVideoIdx = (state.sigVideoIdx + 1) % state.popularMenus.length;
       renderPopularMenus();
     });
 
@@ -3548,7 +4109,7 @@
         addToCart(addBtn.getAttribute('data-id'), null);
         return;
       }
-      var drinkCard = e.target.closest('.drink-card[data-menu-id]');
+      var drinkCard = e.target.closest('.drink-card[data-menu-id], .sig-editorial-card[data-menu-id], .menu-board-item[data-menu-id]');
       if (drinkCard) {
         openMenuDetailModal(drinkCard.getAttribute('data-menu-id'));
         return;
@@ -3656,10 +4217,23 @@
     $('btnLogoutAdmin').addEventListener('click', function () {
       state.adminAuthenticated = false;
       state.adminPin = '';
+      clearInterval(state.adminOrdersPollTimer);
       showStorefrontView();
       loadInitialStorefront(false);
       showToast('Anda keluar dari Dashboard Admin.', 'info');
     });
+    if ($('btnToggleAdminSound')) {
+      $('btnToggleAdminSound').addEventListener('click', function () {
+        state.adminSoundEnabled = !state.adminSoundEnabled;
+        $('btnToggleAdminSound').textContent = state.adminSoundEnabled ? 'Suara Alert: ON' : 'Suara Alert: OFF';
+        if (state.adminSoundEnabled) {
+          playKasirDingSound();
+          showToast('Alert suara pesanan baru diaktifkan.', 'success');
+        } else {
+          showToast('Alert suara dimatikan.', 'info');
+        }
+      });
+    }
     $('btnAdminRefresh').addEventListener('click', function () {
       state.cache.adminOverviewLoaded = false;
       state.cache.reportLoaded = false;
@@ -3775,27 +4349,6 @@
             break;
           }
         }
-        return;
-      }
-
-      var cloneBtn = e.target.closest('[data-action="clone-menu"]');
-      if (cloneBtn) {
-        var cid = cloneBtn.getAttribute('data-id');
-        for (var cIdx = 0; cIdx < state.adminMenus.length; cIdx++) {
-          if (state.adminMenus[cIdx].id === cid) {
-            openMenuFormModal(state.adminMenus[cIdx], true);
-            break;
-          }
-        }
-        return;
-      }
-
-      var copyMenuBtn = e.target.closest('[data-action="copy-menu-link"]');
-      if (copyMenuBtn) {
-        var midLink = copyMenuBtn.getAttribute('data-id');
-        var baseUrlMenu = getBaseAppUrl();
-        var sepMenu = baseUrlMenu.indexOf('?') === -1 ? '?' : '&';
-        copyTextToClipboard(baseUrlMenu + sepMenu + 'menu=' + encodeURIComponent(midLink), 'Link langsung menu berhasil disalin!');
         return;
       }
 
@@ -4152,6 +4705,7 @@
         // Service worker optional di mode non-PWA
       });
     }
+    renderDynamicCategoriesUi();
     loadFavoritesFromStorage();
     loadActiveOrderFromStorage();
     initEvents();

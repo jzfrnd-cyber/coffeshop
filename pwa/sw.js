@@ -1,8 +1,9 @@
-/* Roast & Brew Coffee - Service Worker v1.3 (Wallpaper & Customizer Update) */
-const CACHE_NAME = 'roast-brew-pwa-v4';
+/* Roast & Brew Coffee - Service Worker v1.4 (Universal F&B Engine + Signature Video Spotlight) */
+const CACHE_NAME = 'roast-brew-pwa-v5';
 const CORE_ASSETS = [
   '/',
   '/manifest.json',
+  '/client-config.js',
   '/app-config.js'
 ];
 

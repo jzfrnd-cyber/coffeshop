@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Client Setup — LORVYN Digital F&amp;B Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script src="/client-config.js"></script>
+  <style>
+    :root {
+      --bg: #0E0A08;
+      --surface: #17110E;
+      --surface-2: #1E1612;
+      --border: rgba(214, 168, 124, 0.22);
+      --gold: #D6A87C;
+      --accent: #C96E42;
+      --cream: #FFF9F4;
+      --sand: #BFA898;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top right, rgba(201, 110, 66, 0.14), transparent 40%), var(--bg);
+      color: var(--cream);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(14, 10, 8, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand-title strong {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+    .brand-title span {
+      font-size: 0.72rem;
+      color: var(--sand);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .hero-box {
+      background: linear-gradient(135deg, rgba(214, 168, 124, 0.1), rgba(201, 110, 66, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-box h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      color: var(--cream);
+    }
+    .hero-box p {
+      margin: 0;
+      color: var(--sand);
+      max-width: 720px;
+      font-size: 0.92rem;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .preset-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      color: var(--cream);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .preset-btn:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .preset-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, rgba(214, 168, 124, 0.18), rgba(201, 110, 66, 0.12));
+    }
+    .preset-btn strong { display: block; font-size: 0.95rem; margin-bottom: 4px; color: var(--gold); }
+    .preset-btn span { font-size: 0.78rem; color: var(--sand); display: block; }
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--gold);
+      border-bottom: 1px solid rgba(214, 168, 124, 0.14);
+      padding-bottom: 10px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      font-size: 0.8rem;
+      color: var(--sand);
+      font-weight: 600;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      background: #100B09;
+      border: 1px solid rgba(214, 168, 124, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .field textarea { min-height: 92px; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
+    .hint { font-size: 0.74rem; color: #9E8878; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: #160F0B; }
+    .btn-accent { background: var(--accent); color: var(--cream); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--cream); }
+    .actions-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .sticky-right { position: sticky; top: 82px; }
+    .preview-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-bottom: 18px;
+      background: #0E0A08;
+    }
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .preview-eyebrow {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+      margin-bottom: 10px;
+    }
+    .preview-cats {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .preview-cat-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.04);
+    }
+    .code-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+    .code-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--sand);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .code-tab.active { background: var(--gold); color: #160F0B; border-color: var(--gold); font-weight: 700; }
+    pre.code-out {
+      background: #090605;
+      border: 1px solid rgba(214, 168, 124, 0.2);
+      border-radius: 12px;
+      padding: 14px;
+      max-height: 360px;
+      overflow: auto;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: #F4E6D8;
+      margin: 0 0 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #1C1410;
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-title">
+      <strong>LORVYN UNIVERSAL F&amp;B ENGINE</strong>
+      <span>Client Setup Generator &bull; White Label Builder</span>
+    </div>
+    <div class="actions-row">
+      <a href="/" class="btn btn-outline">&larr; Kembali ke Aplikasi</a>
+      <button type="button" class="btn btn-gold" id="btnTopDownloadConfig">Unduh client-config.js</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-box">
+      <div>
+        <h1>Siapkan Web App Untuk Klien Apa Saja</h1>
+        <p>
+          Pembeli tidak perlu menyentuh kode inti aplikasi (<code>index.html</code>, <code>css.html</code>, <code>js.html</code>, <code>code.gs</code>).
+          Pilih preset bisnis di bawah, sesuaikan URL Apps Script &amp; identitas toko klien, lalu unduh <code>client-config.js</code> &amp; <code>manifest.json</code>.
+        </p>
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn btn-accent" id="btnApplyLocalPreview">Uji di Browser Ini</button>
+      </div>
+    </section>
+
+    <section class="preset-grid" id="presetGrid">
+      <button type="button" class="preset-btn active" data-preset="coffee">
+        <strong>Coffee Shop &amp; Roastery</strong>
+        <span>Tema Dark Espresso &bull; Coffee Based, Iced, Non-Coffee, Tea, Snack</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="restaurant">
+        <strong>Restoran / Rumah Makan</strong>
+        <span>Tema Warm Bistro &bull; Makanan Utama, Paket Hemat, Lauk, Minuman</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="tea-boba">
+        <strong>Tea &amp; Boba Franchise</strong>
+        <span>Tema Matcha &amp; Cream &bull; Boba Series, Milk Tea, Fruit Tea, Topping</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="bakery">
+        <strong>Bakery &amp; Artisan Pastry</strong>
+        <span>Tema Brioche Gold &bull; Croissant, Artisan Cake, Sourdough, Minuman</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="franchise">
+        <strong>Outlet Franchise Universal</strong>
+        <span>Tema Onyx Gold &bull; Best Seller, Paket Combo, Menu Utama, Add-on</span>
+      </button>
+    </section>
+
+    <div class="layout-grid">
+      <div>
+        <div class="panel">
+          <h2>1. Koneksi Backend Google Apps Script Klien</h2>
+          <div class="field">
+            <label for="cfgGasUrl">URL Web App Google Apps Script (/exec)</label>
+            <input type="url" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec">
+            <span class="hint">Setiap klien memiliki Google Sheets &amp; URL /exec masing-masing agar database &amp; PIN tidak bercampur.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Identitas Brand &amp; Palet Warna</h2>
+          <div class="two-col">
+            <div class="field">
+              <label for="cfgBrandName">Nama Bisnis / Toko</label>
+              <input type="text" id="cfgBrandName">
+            </div>
+            <div class="field">
+              <label for="cfgBrandSubtitle">Sub-Brand / Lokasi</label>
+              <input type="text" id="cfgBrandSubtitle">
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="cfgEyebrow">Hero Eyebrow Pill</label>
+              <input type="text" id="cfgEyebrow">
+            </div>
+            <div class="field">
+              <label for="cfgSealText">Teks Medallion Stamp</label>
+              <input type="text" id="cfgSealText">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cfgTaglineHero">Judul Hero Utama</label>
+            <input type="text" id="cfgTaglineHero">
+          </div>
+          <div class="field">
+            <label for="cfgSubjudulHero">Deskripsi Hero</label>
+            <input type="text" id="cfgSubjudulHero">
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="cfgLogoUrl">URL Logo / Icon Brand</label>
+              <input type="text" id="cfgLogoUrl">
+            </div>
+            <div class="field">
+              <label for="cfgSigVideo">URL Video Signature (MP4 / YouTube)</label>
+              <input type="text" id="cfgSigVideo" placeholder="Kosongkan untuk Motion Product Reel otomatis">
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="cfgPrimary">Warna Utama (Primary)</label>
+              <input type="color" id="cfgPrimary" value="#D6A87C">
+            </div>
+            <div class="field">
+              <label for="cfgAccent">Warna Aksen Tombol (Accent)</label>
+              <input type="color" id="cfgAccent" value="#C96E42">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cfgBg">Warna Latar Belakang (Background)</label>
+            <input type="color" id="cfgBg" value="#0E0A08">
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>3. Teks Seksi &amp; Daftar Kategori Dinamis</h2>
+          <div class="two-col">
+            <div class="field">
+              <label for="cfgSigKicker">Kicker Section Signature</label>
+              <input type="text" id="cfgSigKicker">
+            </div>
+            <div class="field">
+              <label for="cfgSigTitle">Judul Section Signature</label>
+              <input type="text" id="cfgSigTitle">
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="cfgCatKicker">Kicker Katalog Menu</label>
+              <input type="text" id="cfgCatKicker">
+            </div>
+            <div class="field">
+              <label for="cfgCatTitle">Judul Katalog Menu</label>
+              <input type="text" id="cfgCatTitle">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cfgRibbonText">Teks Artisan Ribbon (Pemisah)</label>
+            <input type="text" id="cfgRibbonText">
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="cfgCtaTitle">Judul Banner Ajakan Order</label>
+              <input type="text" id="cfgCtaTitle">
+            </div>
+            <div class="field">
+              <label for="cfgCtaButton">Teks Tombol Order Utama</label>
+              <input type="text" id="cfgCtaButton">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cfgCategoriesText">Daftar Kategori Menu (Format 1 baris: Nama Kategori | Label | icon | grup_customizer)</label>
+            <textarea id="cfgCategoriesText"></textarea>
+            <span class="hint">Pilihan icon: <code>coffee</code>, <code>iced</code>, <code>milk</code>, <code>tea</code>, <code>food</code>. Pilihan grup_customizer: <code>coffee</code>, <code>iced</code>, <code>noncoffee</code>, <code>tea</code>, <code>boba</code>, <code>food</code>.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>4. Media &amp; Pengaturan Manifest PWA / APK</h2>
+          <div class="two-col">
+            <div class="field">
+              <label for="cfgManifestShort">Short Name Aplikasi / APK</label>
+              <input type="text" id="cfgManifestShort" value="Roast &amp; Brew">
+            </div>
+            <div class="field">
+              <label for="cfgManifestDesc">Deskripsi PWA Manifest</label>
+              <input type="text" id="cfgManifestDesc" value="Aplikasi pemesanan digital F&amp;B &amp; kasir real-time">
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="cfgHeroPhoto">URL Foto Utama Hero</label>
+              <input type="text" id="cfgHeroPhoto">
+            </div>
+            <div class="field">
+              <label for="cfgHeroBg">URL Foto Background Hero</label>
+              <input type="text" id="cfgHeroBg">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticky-right">
+        <div class="preview-card" id="livePreviewCard">
+          <div class="preview-top">
+            <div>
+              <strong id="prevName" style="font-family:var(--font-serif); font-size:1.15rem;">Roast &amp; Brew Coffee</strong>
+              <div id="prevSub" style="font-size:0.7rem; letter-spacing:0.12em; opacity:0.75;">ARTISAN ROASTERY</div>
+            </div>
+            <span id="prevSealBadge" style="font-size:0.68rem; border:1px solid; padding:4px 9px; border-radius:999px;">SEAL</span>
+          </div>
+          <span class="preview-eyebrow" id="prevEyebrow">FRESHLY BREWED</span>
+          <h3 id="prevHeroTitle" style="font-family:var(--font-serif); font-size:1.4rem; margin:0 0 8px;">Unlock a Superior Taste</h3>
+          <p id="prevHeroSub" style="font-size:0.82rem; opacity:0.82; margin:0 0 12px;"></p>
+          <div class="preview-cats" id="prevCats"></div>
+          <div class="actions-row" style="margin-top:14px;">
+            <span class="btn" id="prevPrimaryBtn">Pesan Sekarang</span>
+            <span style="font-size:0.75rem; opacity:0.78;" id="prevSigTitle">Racikan Andalan</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="code-tabs">
+            <button type="button" class="code-tab active" data-code-tab="config">client-config.js</button>
+            <button type="button" class="code-tab" data-code-tab="manifest">manifest.json</button>
+          </div>
+          <pre class="code-out" id="codeOutputBox"></pre>
+          <div class="actions-row">
+            <button type="button" class="btn btn-gold" id="btnDownloadActiveFile">Unduh File Ini</button>
+            <button type="button" class="btn btn-outline" id="btnCopyActiveCode">Salin Kode</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="setupToast"></div>
+
+  <script>
+    (function () {
+      var existing = window.LORVYN_CLIENT_CONFIG || {};
+      var PRESETS = {
+        coffee: {
+          nichePreset: 'coffee',
+          brand: {
+            name: 'Roast & Brew Coffee',
+            subtitle: 'ARTISAN ROASTERY & ESPRESSO BAR',
+            eyebrow: 'ARTISAN ROASTERY \u2022 FRESHLY BREWED',
+            sealText: 'ROAST & BREW \u2022 ARTISAN RESERVE \u2022',
+            taglineHero: 'Unlock a Superior Taste in Every Sip!',
+            subjudulHero: 'Kopi bukan sekadar minuman, melainkan seni. Kami mengundang Anda menikmati perjalanan rasa dari biji pilihan hingga cangkir sempurna.',
+            logoUrl: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg'
+          },
+          theme: { primary: '#D6A87C', accent: '#C96E42', background: '#0E0A08' },
+          labels: {
+            signatureKicker: 'SIGNATURE VIDEO SPOTLIGHT',
+            signatureTitle: 'Racikan Andalan Barista',
+            ribbonText: 'FRESHLY ROASTED DAILY  \u2022  20 MENU REKOMENDASI  \u2022  CUSTOM GULA & CUP  \u2022  QRIS REAL & STRUK INSTAN',
+            catalogKicker: 'PAPAN MENU LENGKAP',
+            catalogTitle: 'Pilih Racikan Favorit Anda',
+            ctaTitle: 'Siap Menikmati Kopi Sempurna Hari Ini?',
+            ctaButton: 'Pesan Sekarang'
+          },
+          categories: [
+            { key: 'Coffee Based', label: 'Coffee Based', icon: 'coffee', group: 'coffee' },
+            { key: 'Signature Iced', label: 'Signature Iced', icon: 'iced', group: 'iced' },
+            { key: 'Non-Coffee', label: 'Non-Coffee', icon: 'milk', group: 'noncoffee' },
+            { key: 'Tea & Refresher', label: 'Tea & Refresher', icon: 'tea', group: 'tea' },
+            { key: 'Food & Snack', label: 'Food & Snack', icon: 'food', group: 'food' }
+          ],
+          manifestShort: 'Roast & Brew',
+          manifestDesc: 'Aplikasi pemesanan kopi spesialti, menu kustom & struk digital real-time.'
+        },
+        restaurant: {
+          nichePreset: 'restaurant',
+          brand: {
+            name: 'Sajian Nusantara Bistro',
+            subtitle: 'MODERN INDONESIAN DINING & GRILL',
+            eyebrow: 'FRESH FROM THE KITCHEN \u2022 DINE-IN & DELIVERY',
+            sealText: 'NUSANTARA BISTRO \u2022 CHEF SIGNATURE \u2022',
+            taglineHero: 'Cita Rasa Autentik Dalam Setiap Sajian Hangat!',
+            subjudulHero: 'Dari hidangan utama pilihan chef hingga minuman segar, pesan langsung dari meja atau antar cepat dengan QRIS & struk instan.',
+            logoUrl: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg'
+          },
+          theme: { primary: '#E0B46C', accent: '#B84A27', background: '#110B09' },
+          labels: {
+            signatureKicker: 'CHEF VIDEO SPOTLIGHT',
+            signatureTitle: 'Menu Andalan Dapur Kami',
+            ribbonText: 'DIMASAK HANGAT TIAP PESANAN  \u2022  ATUR LEVEL PEDAS  \u2022  QRIS REAL  \u2022  DINE-IN & DELIVERY',
+            catalogKicker: 'DAFTAR HIDANGAN',
+            catalogTitle: 'Pilih Hidangan & Minuman Favorit',
+            ctaTitle: 'Siap Menikmati Sajian Istimewa Hari Ini?',
+            ctaButton: 'Pesan Hidangan'
+          },
+          categories: [
+            { key: 'Hidangan Utama', label: 'Hidangan Utama', icon: 'food', group: 'food' },
+            { key: 'Paket Hemat', label: 'Paket Hemat', icon: 'food', group: 'food' },
+            { key: 'Lauk & Grill', label: 'Lauk & Grill', icon: 'food', group: 'food' },
+            { key: 'Minuman Segar', label: 'Minuman Segar', icon: 'tea', group: 'tea' },
+            { key: 'Dessert & Kopi', label: 'Dessert & Kopi', icon: 'coffee', group: 'coffee' }
+          ],
+          manifestShort: 'Nusantara Bistro',
+          manifestDesc: 'Aplikasi pemesanan restoran digital, pilih level pedas & pembayaran QRIS real.'
+        },
+        'tea-boba': {
+          nichePreset: 'tea-boba',
+          brand: {
+            name: 'Kyoto Leaf & Boba Bar',
+            subtitle: 'ARTISAN MATCHA, MILK TEA & BROWN SUGAR PEARLS',
+            eyebrow: 'FRESH BREWED TEA \u2022 WARM BOBA PEARLS',
+            sealText: 'KYOTO LEAF \u2022 FRESH TEA BAR \u2022',
+            taglineHero: 'Segarnya Daun Teh Pilihan & Boba Hangat Setiap Hari!',
+            subjudulHero: 'Racik sendiri tingkat kemanisan, es, serta topping boba dan cheese foam favorit Anda dalam hitungan detik.',
+            logoUrl: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg'
+          },
+          theme: { primary: '#C5D89D', accent: '#B86B43', background: '#0B110E' },
+          labels: {
+            signatureKicker: 'TRENDING SERIES SPOTLIGHT',
+            signatureTitle: 'Varian Boba & Tea Terfavorit',
+            ribbonText: 'DAUN TEH ASLI  \u2022  BOBA MASAK TIAP 2 JAM  \u2022  CUSTOM GULA & ES  \u2022  CHEESE FOAM CREAMY',
+            catalogKicker: 'MENU BOBA & TEA BAR',
+            catalogTitle: 'Racik Minuman Segar Pilihanmu',
+            ctaTitle: 'Haus? Pesan Boba & Tea Favoritmu Sekarang!',
+            ctaButton: 'Racik Sekarang'
+          },
+          categories: [
+            { key: 'Brown Sugar Boba', label: 'Brown Sugar Boba', icon: 'iced', group: 'boba' },
+            { key: 'Milk Tea Series', label: 'Milk Tea Series', icon: 'milk', group: 'boba' },
+            { key: 'Fruit Tea & Mojito', label: 'Fruit Tea & Mojito', icon: 'tea', group: 'tea' },
+            { key: 'Matcha & Cream', label: 'Matcha & Cream', icon: 'milk', group: 'noncoffee' },
+            { key: 'Light Snacks', label: 'Light Snacks', icon: 'food', group: 'food' }
+          ],
+          manifestShort: 'Kyoto Boba',
+          manifestDesc: 'Aplikasi order Tea & Boba dengan custom gula, es, topping & QRIS instan.'
+        },
+        bakery: {
+          nichePreset: 'bakery',
+          brand: {
+            name: 'Maison Dorée Bakery',
+            subtitle: 'ARTISAN CROISSANT, SOURDOUGH & CAFE',
+            eyebrow: 'FRESHLY BAKED EVERY MORNING',
+            sealText: 'MAISON DOREE \u2022 ARTISAN BAKERY \u2022',
+            taglineHero: 'Keharuman Pastry Panggang Hangat & Kopi Spesialti!',
+            subjudulHero: 'Croissant berlapis mentega Prancis, cake lembut harian, dan racikan kopi pendamping siap dipesan tanpa antre.',
+            logoUrl: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg'
+          },
+          theme: { primary: '#E5BE8A', accent: '#C46D45', background: '#120D0A' },
+          labels: {
+            signatureKicker: 'FRESH OVEN SPOTLIGHT',
+            signatureTitle: 'Pastry & Cake Pilihan Hari Ini',
+            ribbonText: '100% BUTTER PRANCIS  \u2022  PANGGANG TIAP PAGI  \u2022  HAMPERS & BOX  \u2022  PAIRING KOPI',
+            catalogKicker: 'ETALASE BAKERY & CAFE',
+            catalogTitle: 'Pilih Roti, Pastry & Pendamping',
+            ctaTitle: 'Pesan Roti & Pastry Hangat Untuk Hari Ini!',
+            ctaButton: 'Pesan Pastry'
+          },
+          categories: [
+            { key: 'Viennoiserie & Croissant', label: 'Croissant & Pastry', icon: 'food', group: 'food' },
+            { key: 'Artisan Bread', label: 'Artisan Bread', icon: 'food', group: 'food' },
+            { key: 'Slices & Cakes', label: 'Slices & Cakes', icon: 'food', group: 'food' },
+            { key: 'Coffee Pairing', label: 'Coffee Pairing', icon: 'coffee', group: 'coffee' },
+            { key: 'Non-Coffee', label: 'Non-Coffee', icon: 'milk', group: 'noncoffee' }
+          ],
+          manifestShort: 'Maison Doree',
+          manifestDesc: 'Aplikasi katalog & pemesanan bakery, croissant, cake, dan cafe pairing.'
+        },
+        franchise: {
+          nichePreset: 'franchise',
+          brand: {
+            name: 'Lorvyn Flagship Outlet',
+            subtitle: 'MULTI-OUTLET F&B FRANCHISE SYSTEM',
+            eyebrow: 'OFFICIAL FRANCHISE DIGITAL OUTLET',
+            sealText: 'OFFICIAL OUTLET \u2022 QUALITY ASSURED \u2022',
+            taglineHero: 'Pesan Cepat, Nikmati Standar Rasa Terbaik!',
+            subjudulHero: 'Sistem pemesanan outlet resmi terhubung langsung ke kasir & dapur untuk Dine-In, Takeaway, maupun Delivery.',
+            logoUrl: 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/logo-coffee-shop.jpg'
+          },
+          theme: { primary: '#D6A87C', accent: '#C96E42', background: '#0E0A08' },
+          labels: {
+            signatureKicker: 'OUTLET BEST SELLER SPOTLIGHT',
+            signatureTitle: 'Menu Unggulan Outlet Ini',
+            ribbonText: 'STANDAR KUALITAS RESMI  \u2022  PROSES CEPAT KASIR  \u2022  QRIS REAL  \u2022  STRUK DIGITAL',
+            catalogKicker: 'MENU RESMI OUTLET',
+            catalogTitle: 'Pilih Paket & Menu Favorit',
+            ctaTitle: 'Pesan Langsung Dari Meja atau Ambil Cepat!',
+            ctaButton: 'Order Sekarang'
+          },
+          categories: [
+            { key: 'Best Seller', label: 'Best Seller', icon: 'coffee', group: 'coffee' },
+            { key: 'Paket Combo', label: 'Paket Combo', icon: 'food', group: 'food' },
+            { key: 'Signature Drinks', label: 'Signature Drinks', icon: 'iced', group: 'iced' },
+            { key: 'Refresher', label: 'Refresher', icon: 'tea', group: 'tea' },
+            { key: 'Side Dish', label: 'Side Dish', icon: 'food', group: 'food' }
+          ],
+          manifestShort: 'Lorvyn Outlet',
+          manifestDesc: 'Aplikasi pemesanan outlet franchise F&B dengan antrean kasir & QRIS real.'
+        }
+      };
+
+      var activePresetKey = existing.nichePreset || 'coffee';
+      var activeCodeTab = 'config';
+
+      function $(id) { return document.getElementById(id); }
+
+      function showToast(msg) {
+        var el = $('setupToast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.classList.remove('show'); }, 3000);
+      }
+
+      function categoriesToText(list) {
+        return (list || []).map(function (c) {
+          return [c.key, c.label || c.key, c.icon || 'coffee', c.group || 'coffee'].join(' | ');
+        }).join('\n');
+      }
+
+      function parseCategoriesText(txt) {
+        return String(txt || '').split(/\r?\n/).map(function (line) {
+          return line.trim();
+        }).filter(Boolean).map(function (line) {
+          var parts = line.split('|').map(function (p) { return p.trim(); });
+          return {
+            key: parts[0] || 'Menu',
+            label: parts[1] || parts[0] || 'Menu',
+            icon: parts[2] || 'coffee',
+            group: parts[3] || 'coffee'
+          };
+        });
+      }
+
+      function applyDataToForm(cfg) {
+        var p = PRESETS[cfg.nichePreset] || PRESETS.coffee;
+        var b = cfg.brand || p.brand;
+        var t = cfg.theme || p.theme;
+        var l = cfg.labels || p.labels;
+        var a = cfg.assets || (existing.assets || {});
+        $('cfgGasUrl').value = cfg.gasApiUrl || existing.gasApiUrl || '';
+        $('cfgBrandName').value = b.name || p.brand.name;
+        $('cfgBrandSubtitle').value = b.subtitle || p.brand.subtitle;
+        $('cfgEyebrow').value = b.eyebrow || p.brand.eyebrow;
+        $('cfgSealText').value = b.sealText || p.brand.sealText;
+        $('cfgTaglineHero').value = b.taglineHero || p.brand.taglineHero;
+        $('cfgSubjudulHero').value = b.subjudulHero || p.brand.subjudulHero;
+        $('cfgLogoUrl').value = b.logoUrl || p.brand.logoUrl;
+        $('cfgSigVideo').value = a.signatureVideoUrl || '';
+        $('cfgPrimary').value = t.primary || '#D6A87C';
+        $('cfgAccent').value = t.accent || '#C96E42';
+        $('cfgBg').value = t.background || '#0E0A08';
+        $('cfgSigKicker').value = l.signatureKicker || p.labels.signatureKicker;
+        $('cfgSigTitle').value = l.signatureTitle || p.labels.signatureTitle;
+        $('cfgCatKicker').value = l.catalogKicker || p.labels.catalogKicker;
+        $('cfgCatTitle').value = l.catalogTitle || p.labels.catalogTitle;
+        $('cfgRibbonText').value = l.ribbonText || p.labels.ribbonText;
+        $('cfgCtaTitle').value = l.ctaTitle || p.labels.ctaTitle;
+        $('cfgCtaButton').value = l.ctaButton || p.labels.ctaButton;
+        $('cfgCategoriesText').value = categoriesToText(cfg.categories || p.categories);
+        $('cfgManifestShort').value = cfg.manifestShort || p.manifestShort;
+        $('cfgManifestDesc').value = cfg.manifestDesc || p.manifestDesc;
+        $('cfgHeroPhoto').value = a.heroPhoto || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg';
+        $('cfgHeroBg').value = a.heroBg || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-barista-brew.jpg';
+      }
+
+      function buildConfigObjectFromForm() {
+        var baseAssets = existing.assets || {};
+        return {
+          gasApiUrl: $('cfgGasUrl').value.trim(),
+          nichePreset: activePresetKey,
+          brand: {
+            name: $('cfgBrandName').value.trim() || 'My F&B Store',
+            subtitle: $('cfgBrandSubtitle').value.trim() || 'DIGITAL ORDERING',
+            eyebrow: $('cfgEyebrow').value.trim() || 'FRESH DAILY',
+            sealText: $('cfgSealText').value.trim() || 'ARTISAN RESERVE',
+            taglineHero: $('cfgTaglineHero').value.trim() || 'Unlock a Superior Taste!',
+            subjudulHero: $('cfgSubjudulHero').value.trim() || '',
+            logoUrl: $('cfgLogoUrl').value.trim()
+          },
+          theme: {
+            primary: $('cfgPrimary').value,
+            accent: $('cfgAccent').value,
+            background: $('cfgBg').value
+          },
+          labels: {
+            signatureKicker: $('cfgSigKicker').value.trim(),
+            signatureTitle: $('cfgSigTitle').value.trim(),
+            ribbonText: $('cfgRibbonText').value.trim(),
+            catalogKicker: $('cfgCatKicker').value.trim(),
+            catalogTitle: $('cfgCatTitle').value.trim(),
+            searchPlaceholder: 'Cari menu, varian, atau bahan...',
+            ctaTitle: $('cfgCtaTitle').value.trim(),
+            ctaButton: $('cfgCtaButton').value.trim()
+          },
+          categories: parseCategoriesText($('cfgCategoriesText').value),
+          assets: {
+            heroBg: $('cfgHeroBg').value.trim(),
+            heroPhoto: $('cfgHeroPhoto').value.trim(),
+            aboutPhoto: baseAssets.aboutPhoto || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg',
+            lounge1: baseAssets.lounge1 || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-dark-amber.jpg',
+            lounge2: baseAssets.lounge2 || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg',
+            lounge3: baseAssets.lounge3 || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-velvet-sofa.jpg',
+            ctaPhoto: $('cfgHeroPhoto').value.trim(),
+            signatureVideoUrl: $('cfgSigVideo').value.trim()
+          }
+        };
+      }
+
+      function buildClientConfigJsText(cfg) {
+        return '/**\n' +
+          ' * LORVYN UNIVERSAL F&B ENGINE — Konfigurasi Klien (' + cfg.brand.name + ')\n' +
+          ' * Dihasilkan melalui /client-setup.html\n' +
+          ' */\n' +
+          'window.LORVYN_CLIENT_CONFIG = ' + JSON.stringify(cfg, null, 2) + ';\n';
+      }
+
+      function buildManifestJsonText(cfg) {
+        var manifestObj = {
+          id: '/?source=pwa',
+          name: cfg.brand.name + ' — Digital Order & Menu',
+          short_name: $('cfgManifestShort').value.trim() || cfg.brand.name.slice(0, 12),
+          description: $('cfgManifestDesc').value.trim() || ('Aplikasi pemesanan digital resmi ' + cfg.brand.name),
+          start_url: '/?source=pwa',
+          scope: '/',
+          display: 'standalone',
+          display_override: ['standalone', 'minimal-ui'],
+          orientation: 'portrait',
+          background_color: cfg.theme.background,
+          theme_color: cfg.theme.background,
+          lang: 'id',
+          dir: 'ltr',
+          categories: ['food', 'shopping', 'lifestyle'],
+          icons: [
+            { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: '/icons/icon-192-maskable.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+            { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: '/icons/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          ]
+        };
+        return JSON.stringify(manifestObj, null, 2) + '\n';
+      }
+
+      function renderLivePreviewAndCode() {
+        var cfg = buildConfigObjectFromForm();
+        var card = $('livePreviewCard');
+        card.style.background = cfg.theme.background;
+        card.style.borderColor = cfg.theme.primary;
+        $('prevName').textContent = cfg.brand.name;
+        $('prevName').style.color = cfg.theme.primary;
+        $('prevSub').textContent = cfg.brand.subtitle;
+        $('prevSealBadge').textContent = cfg.brand.sealText;
+        $('prevSealBadge').style.color = cfg.theme.primary;
+        $('prevEyebrow').textContent = cfg.brand.eyebrow;
+        $('prevEyebrow').style.color = cfg.theme.primary;
+        $('prevHeroTitle').textContent = cfg.brand.taglineHero;
+        $('prevHeroSub').textContent = cfg.brand.subjudulHero;
+        $('prevPrimaryBtn').textContent = cfg.labels.ctaButton || 'Pesan Sekarang';
+        $('prevPrimaryBtn').style.background = cfg.theme.accent;
+        $('prevPrimaryBtn').style.color = '#FFF9F4';
+        $('prevSigTitle').textContent = cfg.labels.signatureTitle;
+
+        $('prevCats').innerHTML = cfg.categories.map(function (c) {
+          return '<span class="preview-cat-chip" style="border-color:' + cfg.theme.primary + '44;">' + c.label + '</span>';
+        }).join('');
+
+        $('codeOutputBox').textContent = activeCodeTab === 'config'
+          ? buildClientConfigJsText(cfg)
+          : buildManifestJsonText(cfg);
+      }
+
+      function downloadTextFile(filename, content, mime) {
+        var blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('File ' + filename + ' berhasil diunduh!');
+      }
+
+      document.querySelectorAll('[data-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-preset]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activePresetKey = btn.getAttribute('data-preset');
+          var p = PRESETS[activePresetKey];
+          applyDataToForm({
+            gasApiUrl: $('cfgGasUrl').value.trim() || existing.gasApiUrl,
+            nichePreset: p.nichePreset,
+            brand: p.brand,
+            theme: p.theme,
+            labels: p.labels,
+            categories: p.categories,
+            manifestShort: p.manifestShort,
+            manifestDesc: p.manifestDesc,
+            assets: existing.assets
+          });
+          renderLivePreviewAndCode();
+          showToast('Preset "' + p.brand.name + '" dimuat!');
+        });
+      });
+
+      document.querySelectorAll('.code-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.code-tab').forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          activeCodeTab = tab.getAttribute('data-code-tab');
+          $('btnDownloadActiveFile').textContent = activeCodeTab === 'config' ? 'Unduh client-config.js' : 'Unduh manifest.json';
+          renderLivePreviewAndCode();
+        });
+      });
+
+      document.querySelectorAll('input, textarea').forEach(function (el) {
+        el.addEventListener('input', renderLivePreviewAndCode);
+      });
+
+      $('btnTopDownloadConfig').addEventListener('click', function () {
+        downloadTextFile('client-config.js', buildClientConfigJsText(buildConfigObjectFromForm()), 'application/javascript;charset=utf-8');
+      });
+      $('btnDownloadActiveFile').addEventListener('click', function () {
+        var cfg = buildConfigObjectFromForm();
+        if (activeCodeTab === 'config') {
+          downloadTextFile('client-config.js', buildClientConfigJsText(cfg), 'application/javascript;charset=utf-8');
+        } else {
+          downloadTextFile('manifest.json', buildManifestJsonText(cfg), 'application/json;charset=utf-8');
+        }
+      });
+      $('btnCopyActiveCode').addEventListener('click', function () {
+        var text = $('codeOutputBox').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Konfigurasi disalin ke clipboard!');
+          });
+        }
+      });
+      $('btnApplyLocalPreview').addEventListener('click', function () {
+        var url = $('cfgGasUrl').value.trim();
+        if (url && url.indexOf('https://script.google.com/') === 0) {
+          try { localStorage.setItem('rb_gas_api_url', url); } catch (e) {}
+        }
+        showToast('URL GAS disimpan lokal. Unduh & pasang client-config.js di folder pwa/ untuk mengubah brand permanen.');
+      });
+
+      applyDataToForm(existing);
+      renderLivePreviewAndCode();
+    })();
+  </script>
+</body>
+</html>

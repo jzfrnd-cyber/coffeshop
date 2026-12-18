@@ -134,7 +134,7 @@
         <div class="hero-content">
           <div class="eyebrow-pill">
             <span class="dot-gold"></span>
-            <span>ARTISAN ROASTERY &bull; FRESHLY BREWED</span>
+            <span id="heroEyebrowText">ARTISAN ROASTERY &bull; FRESHLY BREWED</span>
           </div>
           <h1 class="hero-title" id="heroTitleDisplay">
             Unlock a <span class="text-gold-foil">Superior Taste</span> in Every Sip!
@@ -200,19 +200,27 @@
           </div>
 
           <!-- Circular Stamp: MADE WITH LOVE • FOR YOU -->
-          <div class="circular-stamp" aria-hidden="true">
-            <svg viewBox="0 0 120 120" class="stamp-ring-svg">
+          <div class="circular-stamp artisan-seal" aria-hidden="true">
+            <svg viewBox="0 0 132 132" class="stamp-ring-svg">
               <defs>
-                <path id="stampCirclePath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path>
+                <linearGradient id="sealGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F7E1BA"></stop>
+                  <stop offset="50%" stop-color="#D6A87C"></stop>
+                  <stop offset="100%" stop-color="#9A683B"></stop>
+                </linearGradient>
+                <path id="stampCirclePath" d="M 66, 66 m -46, 0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0"></path>
               </defs>
-              <circle cx="60" cy="60" r="54" stroke="#D6A87C" stroke-opacity="0.35" stroke-width="1" fill="rgba(18,12,9,0.72)"></circle>
-              <text fill="#E5BA90" font-size="9.2" font-weight="600" letter-spacing="2.8">
-                <textPath href="#stampCirclePath" startOffset="2%">MADE WITH LOVE &bull; FOR YOU &bull;</textPath>
+              <circle cx="66" cy="66" r="61" fill="rgba(16, 11, 8, 0.88)" stroke="url(#sealGoldGrad)" stroke-width="1.4"></circle>
+              <circle cx="66" cy="66" r="56" fill="none" stroke="#D6A87C" stroke-opacity="0.32" stroke-width="0.8" stroke-dasharray="2.5 3.5"></circle>
+              <circle cx="66" cy="66" r="34" fill="rgba(214, 168, 124, 0.08)" stroke="url(#sealGoldGrad)" stroke-opacity="0.65" stroke-width="1"></circle>
+              <text fill="url(#sealGoldGrad)" font-size="8.4" font-weight="700" letter-spacing="2.65">
+                <textPath id="heroSealTextPath" href="#stampCirclePath" startOffset="1%">ROAST &amp; BREW &bull; ARTISAN RESERVE &bull;</textPath>
               </text>
             </svg>
-            <svg class="stamp-center-bean" viewBox="0 0 24 24" fill="none" stroke="#C96E42" stroke-width="1.8">
-              <path d="M12 3C7.5 3 5 7 5 12s2.5 9 7 9 7-4 7-9-2.5-9-7-9Z"></path>
-              <path d="M12 3c-1.4 3.6-1.4 7.2 0 9s1.4 5.4 0 9"></path>
+            <svg class="stamp-center-bean" viewBox="0 0 24 24" fill="none" stroke="#F0D0A8" stroke-width="1.7">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+              <path d="M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"></path>
+              <path d="M8 2.5c0 1.4 1 2 1 3M12 2c0 1.5 1 2 1 3.5"></path>
             </svg>
           </div>
 
@@ -304,17 +312,17 @@
       </div>
     </section>
 
-    <!-- SIGNATURE MENU CAROUSEL SECTION -->
+    <!-- SIGNATURE VIDEO SPOTLIGHT & EDITORIAL PICK -->
     <section class="section-pad" id="popularSection">
       <div class="container">
         <div class="signature-header">
           <div>
-            <span class="section-kicker">OUR SIGNATURE MENU</span>
-            <h2 class="section-title">Deliciously Crafted For You</h2>
+            <span class="section-kicker" id="signatureKicker">SIGNATURE VIDEO SPOTLIGHT</span>
+            <h2 class="section-title" id="signatureTitle">Racikan Andalan Barista</h2>
           </div>
           <div class="signature-controls">
             <a href="#menuSection" class="btn btn-outline btn-sm">
-              <span>Lihat Semua Menu</span>
+              <span>Lihat Papan Menu</span>
               <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
@@ -335,83 +343,58 @@
           </div>
         </div>
 
-        <div class="signature-carousel" id="popularGrid">
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
+        <div class="signature-spotlight-grid">
+          <div class="signature-video-card" id="signatureVideoCard">
+            <div class="signature-video-head">
+              <span class="sig-reel-badge">SIGNATURE REEL</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnToggleSigVideo">Jeda Video</button>
+            </div>
+            <div id="signatureVideoSlot" class="signature-video-stage"></div>
+            <div class="signature-video-foot">
+              <div>
+                <strong id="sigVideoItemName">Americano &bull; Signature Blend</strong>
+                <span id="sigVideoItemSub" class="muted-note">Ekstraksi segar harian &bull; Ketuk kartu untuk racik</span>
+              </div>
+              <button type="button" class="btn btn-terracotta btn-sm" id="btnSigVideoOrder">Racik Menu Ini</button>
+            </div>
+          </div>
+
+          <div class="signature-editorial-list" id="popularGrid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- FULL MENU CATALOG WITH BACKEND SEARCH, FILTER & FAVORITES -->
+    <!-- ARTISAN BREWING RIBBON SEPARATOR -->
+    <div class="artisan-ribbon" aria-hidden="true">
+      <div class="container">
+        <span id="artisanRibbonText">FRESHLY ROASTED DAILY &bull; 20 MENU REKOMENDASI &bull; CUSTOM GULA &amp; CUP &bull; QRIS REAL &amp; STRUK INSTAN</span>
+      </div>
+    </div>
+
+    <!-- FULL MENU BOARD CATALOG (2-COLUMN CAFE BOARD) -->
     <section class="section-pad section-alt" id="menuSection">
       <div class="container">
         <div class="menu-toolbar">
           <div>
-            <span class="section-kicker">KATALOG LENGKAP</span>
-            <h2 class="section-title">Pilih Racikan Kopi &amp; Pendamping</h2>
+            <span class="section-kicker" id="catalogKicker">PAPAN MENU LENGKAP</span>
+            <h2 class="section-title" id="catalogTitle">Pilih Racikan Favorit Anda</h2>
           </div>
           <div class="search-box">
             <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <circle cx="11" cy="11" r="7"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="search" id="menuSearchInput" placeholder="Cari kopi, mocha, americano..." autocomplete="off">
+            <input type="search" id="menuSearchInput" placeholder="Cari menu, varian, atau bahan..." autocomplete="off">
           </div>
         </div>
 
-        <div class="category-pills" id="categoryPills">
-          <button type="button" class="pill-btn active" data-category="Semua">
-            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-            </svg>
-            <span>Semua Menu</span>
-          </button>
-          <button type="button" class="pill-btn" data-category="Coffee Based">
-            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
-              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
-            </svg>
-            <span>Coffee Based</span>
-          </button>
-          <button type="button" class="pill-btn" data-category="Signature Iced">
-            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M7 8h10l-1.2 12a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 8Z"></path>
-              <path d="M5 8h14M12 2l2 6"></path>
-            </svg>
-            <span>Signature Iced</span>
-          </button>
-          <button type="button" class="pill-btn" data-category="Non-Coffee">
-            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M12 3a7 7 0 0 1 7 7c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 7-7Z"></path>
-            </svg>
-            <span>Non-Coffee</span>
-          </button>
-          <button type="button" class="pill-btn" data-category="Tea &amp; Refresher">
-            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="12" cy="12" r="7"></circle>
-              <path d="M12 5v14M5 12h14"></path>
-            </svg>
-            <span>Tea &amp; Refresher</span>
-          </button>
-          <button type="button" class="pill-btn" data-category="Food &amp; Snack">
-            <svg class="pill-cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M4 15c0-4 3.6-7 8-7s8 3 8 7"></path>
-              <path d="M3 15h18v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2Z"></path>
-            </svg>
-            <span>Food &amp; Snack</span>
-          </button>
-          <button type="button" class="pill-btn pill-fav" data-category="__FAVORIT__">
-            <span>&#9829; Favorit</span>
-            <span class="fav-count-pill" id="favCountBadge">0</span>
-          </button>
-        </div>
+        <div class="category-pills" id="categoryPills"></div>
 
-        <div class="cards-grid-4" id="catalogGrid">
+        <div class="menu-board-grid" id="catalogGrid">
           <div class="skeleton-card"></div>
           <div class="skeleton-card"></div>
           <div class="skeleton-card"></div>
@@ -477,7 +460,7 @@
             <path d="M54 66 C34 58, 22 44, 18 28 C36 32, 50 44, 54 66 Z" stroke="#D6A87C" stroke-opacity="0.4" stroke-width="1.2"></path>
             <path d="M62 72 C74 52, 92 42, 108 44 C98 62, 82 72, 62 72 Z" stroke="#D6A87C" stroke-opacity="0.35" stroke-width="1.2"></path>
           </svg>
-          <div class="about-badge-pill">100% Arabika Pilihan</div>
+          <div class="about-badge-pill" id="aboutBadgeText">100% Arabika Pilihan</div>
           <div class="about-visual-card organic-pebble-frame">
             <img
               id="aboutPhotoImg"
@@ -571,8 +554,8 @@
       <div class="container">
         <div class="menu-toolbar">
           <div>
-            <span class="section-kicker">COZY LOUNGE &amp; STORY REEL</span>
-            <h2 class="section-title">A Cozy Dark-Luxury Lounge for Coffee Lovers</h2>
+            <span class="section-kicker" id="loungeKicker">COZY LOUNGE &amp; STORY REEL</span>
+            <h2 class="section-title" id="loungeTitle">A Cozy Dark-Luxury Lounge for Coffee Lovers</h2>
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="btnOpenSharePromo">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -667,16 +650,16 @@
         <div class="cta-banner">
           <div class="cta-bg-ambient" aria-hidden="true"></div>
           <div class="cta-text">
-            <span class="section-kicker">RACIKAN SPESIAL HARI INI &bull; QRIS &amp; STRUK INSTAN</span>
-            <h2>Siap Menikmati Kopi Sempurna Hari Ini?</h2>
-            <p>Pilih racikan kopi, teh, atau pendamping hangat untuk Dine-In, Takeaway, maupun Delivery dengan pembayaran QRIS real &amp; pelacakan langsung.</p>
+            <span class="section-kicker" id="ctaKicker">RACIKAN SPESIAL HARI INI &bull; QRIS &amp; STRUK INSTAN</span>
+            <h2 id="ctaTitle">Siap Menikmati Kopi Sempurna Hari Ini?</h2>
+            <p id="ctaDesc">Pilih racikan kopi, teh, atau pendamping hangat untuk Dine-In, Takeaway, maupun Delivery dengan pembayaran QRIS real &amp; pelacakan langsung.</p>
             <div class="cta-btn-group">
               <button type="button" class="btn btn-gold btn-lg btn-hero-coffee" id="btnBannerOrder">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                   <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
                   <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
                 </svg>
-                <span>Pesan Sekarang</span>
+                <span id="ctaBtnLabel">Pesan Sekarang</span>
                 <svg class="icon-sm btn-arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
@@ -686,7 +669,7 @@
             </div>
           </div>
           <div class="cta-art">
-            <span class="cta-art-tag">Ready in 5 Mins</span>
+            <span class="cta-art-tag" id="ctaArtTag">Ready in 5 Mins</span>
             <img
               id="ctaPhotoImg"
               class="cta-photo"
@@ -737,7 +720,7 @@
 
         <div>
           <h4>Kategori Menu</h4>
-          <ul class="footer-list">
+          <ul class="footer-list" id="footerCategoriesList">
             <li><a href="#menuSection" data-footer-cat="Coffee Based">Coffee Based</a></li>
             <li><a href="#menuSection" data-footer-cat="Signature Iced">Signature Iced</a></li>
             <li><a href="#menuSection" data-footer-cat="Non-Coffee">Non-Coffee</a></li>
@@ -775,6 +758,8 @@
           <h2 class="section-title">Dashboard Operasional</h2>
         </div>
         <div class="admin-top-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnToggleAdminSound" title="Bunyi notifikasi saat pesanan baru masuk">Notifikasi Suara: Aktif</button>
+          <a href="/client-setup.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="btnOpenClientSetupTool">Setup Client Baru</a>
           <button type="button" class="btn btn-outline btn-sm" id="btnAdminRefresh">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <polyline points="23 4 23 10 17 10"></polyline>
@@ -789,8 +774,8 @@
 
       <!-- Peringatan Otomatis Jika Backend GAS Belum Di-Deploy ke Versi Terbaru -->
       <div id="adminBackendMismatchBanner" class="admin-sync-alert hidden" role="alert">
-        <strong>Backend Google Apps Script masih menjalankan versi lama!</strong>
-        <span>Foto JPG penuh, QRIS, &amp; sinkronisasi 20 menu baru bisa tersimpan ke Google Sheets setelah Anda menyalin ulang <code>code.gs</code> &amp; <code>setup.gs</code> terbaru ke Apps Script lalu memilih <strong>Terapkan &gt; Kelola penerapan &gt; Edit (pensil) &gt; Versi: Versi baru &gt; Terapkan</strong> (target <code>2026.12.18-v5</code> di <code id="adminGasEndpointEcho">/exec</code>).</span>
+        <strong id="adminSyncBannerTitle">Backend Google Apps Script perlu disinkronkan!</strong>
+        <span id="adminSyncBannerDesc">Foto JPG penuh, QRIS, &amp; sinkronisasi 20 menu baru bisa tersimpan ke Google Sheets setelah Anda menyalin ulang <code>code.gs</code> &amp; <code>setup.gs</code> terbaru ke Apps Script lalu memilih <strong>Terapkan &gt; Kelola penerapan &gt; Edit (pensil) &gt; Versi: Versi baru &gt; Terapkan</strong> (target <code>2026.12.18-v5</code> di <code id="adminGasEndpointEcho">/exec</code>).</span>
         <div class="admin-sync-tools">
           <input type="url" id="adminCustomGasUrlInput" class="form-input" placeholder="Atau tempel URL /exec baru jika Anda membuat Deployment Baru">
           <button type="button" class="btn btn-gold btn-sm" id="btnSaveCustomGasUrl">Simpan &amp; Uji URL</button>
@@ -825,7 +810,7 @@
 
       <!-- Admin Navigation Tabs -->
       <div class="admin-tabs" id="adminTabs">
-        <button type="button" class="tab-btn active" data-tab="orders">Antrean Pesanan</button>
+        <button type="button" class="tab-btn active" data-tab="orders">Antrean Pesanan <span id="adminOrdersBadge" class="admin-tab-badge hidden">0</span></button>
         <button type="button" class="tab-btn" data-tab="qris">QRIS &amp; Pembayaran</button>
         <button type="button" class="tab-btn" data-tab="menus">Kelola Menu</button>
         <button type="button" class="tab-btn" data-tab="promos">Link &amp; Promo</button>
@@ -1220,7 +1205,11 @@
                 </div>
               </label>
               <label class="field-group">
-                <span>URL Video Promo MP4 / YouTube (Opsional)</span>
+                <span>URL Video Singkat Produk Signature (MP4 / YouTube Shorts)</span>
+                <input type="url" id="setUrlVideoSignature" class="form-input" placeholder="https://... (kosongkan untuk Motion Video Signature otomatis)">
+              </label>
+              <label class="field-group">
+                <span>URL Video Promo Lounge MP4 / YouTube (Opsional)</span>
                 <input type="url" id="setUrlVideo" class="form-input" placeholder="https://... (kosongkan untuk Motion Reel bawaan)">
               </label>
               <label class="field-group">
@@ -1504,7 +1493,8 @@
           <div class="receipt-total" id="rcptTotal"></div>
           <p class="receipt-thanks">Terima kasih telah memesan! Nikmati racikan kopi terbaik kami.</p>
         </div>
-        <div class="modal-footer no-print">
+        <div class="modal-footer no-print" style="flex-wrap:wrap;">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-terracotta hidden" id="btnSendReceiptWaStore">Kirim Order ke WA Toko</a>
           <button type="button" class="btn btn-outline" id="btnPrintReceipt">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -1630,7 +1620,7 @@
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
           </button>
-          <span class="detail-cat-pill" id="detailKategori">Hot Coffee</span>
+          <span class="detail-cat-pill" id="detailKategori">Menu Pilihan</span>
           <button type="button" class="stage-circle-btn fav-btn" id="btnDetailFav" aria-label="Simpan Favorit" title="Simpan ke Favorit">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"></path>

@@ -178,6 +178,7 @@ function setupDatabase() {
     ['FOTO_LOUNGE_2', WALLPAPER_ASSET_BASE + 'lounge-bar-counter.jpg', 'URL/Upload foto sudut Espresso Bar Cozy Lounge'],
     ['FOTO_LOUNGE_3', WALLPAPER_ASSET_BASE + 'lounge-velvet-sofa.jpg', 'URL/Upload foto sudut Quiet Corner Cozy Lounge'],
     ['FOTO_CTA', WALLPAPER_ASSET_BASE + 'hero-latte-croissant.jpg', 'URL foto kopi di Banner CTA bawah'],
+    ['URL_VIDEO_SIGNATURE', '', 'URL video MP4 atau YouTube Shorts untuk Video Produk Signature (opsional)'],
     ['URL_VIDEO_PROMO', '', 'URL video MP4 atau YouTube untuk bagian Video Reel Kedai (opsional)'],
     ['URL_WEBAPP', '', 'URL publik Web App Google Apps Script (/exec) untuk generator link promosi'],
     ['SOSMED_IG', 'https://instagram.com/roastandbrew.coffee', 'Link akun Instagram resmi kedai'],
