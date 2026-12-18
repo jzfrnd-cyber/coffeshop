@@ -1932,7 +1932,7 @@
     </div>
   </div>
 
-  <!-- MODAL LOGIN / AKTIVASI PIN ADMIN -->
+  <!-- MODAL LOGIN / DAFTAR / LUPA PASSWORD ADMIN -->
   <div class="modal-overlay hidden" id="pinModal">
     <div class="modal-card modal-sm">
       <div class="modal-header">
@@ -1944,24 +1944,95 @@
           </svg>
         </button>
       </div>
-      <form id="pinForm" class="modal-body stack-form" onsubmit="event.preventDefault();">
-        <p class="muted-note" id="pinPromptNote">Masukkan User ID dan Password / PIN Admin toko Anda (default User ID: admin).</p>
-        <label class="field-group">
-          <span id="userIdInputLabel">User ID Admin</span>
-          <input type="text" id="adminUserIdInput" class="form-input" placeholder="Contoh: admin" value="admin" autocomplete="username" required>
-        </label>
-        <label class="field-group">
-          <span id="pinInputLabel">Password / PIN Keamanan</span>
-          <input type="password" id="adminPinInput" class="form-input" placeholder="Masukkan Password / PIN..." autocomplete="current-password" required>
-        </label>
-        <label class="field-group hidden" id="pinConfirmGroup">
-          <span>Ulangi Password / PIN Baru</span>
-          <input type="password" id="adminPinConfirmInput" class="form-input" placeholder="Ulangi Password / PIN minimal 6 karakter..." autocomplete="new-password">
-        </label>
-        <div class="modal-footer">
-          <button type="submit" class="btn btn-gold btn-full" id="btnVerifyPin">Masuk Dashboard</button>
+      <div class="modal-body stack-form">
+        <div class="admin-auth-tabs" id="adminAuthTabs" role="tablist" aria-label="Mode Akses Admin">
+          <button type="button" class="admin-auth-tab active" id="btnAdminTabLogin" role="tab" aria-selected="true">Masuk</button>
+          <button type="button" class="admin-auth-tab" id="btnAdminTabRegister" role="tab" aria-selected="false">Daftar Baru</button>
         </div>
-      </form>
+        <div class="admin-auth-badge hidden" id="adminAuthBadge">Toko Baru &bull; Silakan daftarkan Username &amp; Password Admin Anda</div>
+
+        <form id="pinForm" class="stack-form" onsubmit="event.preventDefault();">
+          <p class="muted-note" id="pinPromptNote">Masukkan User ID dan Password / PIN Admin toko Anda.</p>
+          <label class="field-group">
+            <span id="userIdInputLabel">Username / User ID Admin</span>
+            <input type="text" id="adminUserIdInput" class="form-input" placeholder="Contoh: admin" value="admin" autocomplete="username" required>
+          </label>
+          <label class="field-group">
+            <span id="pinInputLabel">Password / PIN Keamanan</span>
+            <div class="password-field-wrap">
+              <input type="password" id="adminPinInput" class="form-input" placeholder="Masukkan Password / PIN..." autocomplete="current-password" required>
+              <button type="button" class="password-toggle-btn" data-toggle-pw="adminPinInput" aria-label="Tampilkan atau sembunyikan password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </label>
+          <label class="field-group hidden" id="pinConfirmGroup">
+            <span>Ulangi Password / PIN Baru</span>
+            <div class="password-field-wrap">
+              <input type="password" id="adminPinConfirmInput" class="form-input" placeholder="Ulangi Password / PIN minimal 6 karakter..." autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-toggle-pw="adminPinConfirmInput" aria-label="Tampilkan atau sembunyikan konfirmasi password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </label>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-gold btn-full" id="btnVerifyPin">Masuk Dashboard</button>
+          </div>
+          <div class="admin-forgot-wrap" id="adminForgotWrap">
+            <button type="button" class="admin-forgot-link" id="btnOpenForgotPin">Lupa Password / PIN?</button>
+          </div>
+        </form>
+
+        <!-- PANEL LUPA PASSWORD (OTP EMAIL PEMILIK + PANDUAN DARURAT SHEETS) -->
+        <div class="stack-form hidden" id="adminForgotPanel">
+          <p class="muted-note">Untuk keamanan, kode reset <strong>OTP 6 digit</strong> hanya dikirim ke <strong>Gmail resmi pemilik Google Apps Script</strong>.</p>
+          <button type="button" class="btn btn-outline btn-full" id="btnRequestResetOtp">Kirim Kode OTP ke Email Pemilik</button>
+          <p class="muted-note hidden" id="resetOtpStatusNote"></p>
+
+          <form id="resetOtpForm" class="stack-form hidden" onsubmit="event.preventDefault();">
+            <label class="field-group">
+              <span>Kode OTP (6 Digit dari Email)</span>
+              <input type="text" id="resetOtpCodeInput" class="form-input" placeholder="Contoh: 482910" maxlength="6" inputmode="numeric" required>
+            </label>
+            <label class="field-group">
+              <span>Username Baru (Opsional, kosongkan jika tetap)</span>
+              <input type="text" id="resetUserIdInput" class="form-input" placeholder="Kosongkan untuk pakai username lama">
+            </label>
+            <label class="field-group">
+              <span>Password / PIN Baru (Min. 6 Karakter)</span>
+              <div class="password-field-wrap">
+                <input type="password" id="resetNewPinInput" class="form-input" placeholder="Buat password baru..." autocomplete="new-password" required>
+                <button type="button" class="password-toggle-btn" data-toggle-pw="resetNewPinInput" aria-label="Tampilkan atau sembunyikan password baru">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </label>
+            <label class="field-group">
+              <span>Ulangi Password / PIN Baru</span>
+              <input type="password" id="resetConfirmPinInput" class="form-input" placeholder="Ulangi password baru..." autocomplete="new-password" required>
+            </label>
+            <button type="submit" class="btn btn-gold btn-full" id="btnConfirmResetOtp">Simpan Password Baru</button>
+          </form>
+
+          <div class="admin-reset-fallback">
+            <strong>Reset Cepat via Google Sheets:</strong>
+            <span>Buka Google Sheets pribadi Anda &rarr; tab <code>AkunAdmin</code> &rarr; ubah Kolom A (User ID) &amp; Kolom B (Password baru min. 6 karakter) di baris ke-2, lalu login ulang.</span>
+          </div>
+
+          <div class="admin-forgot-wrap">
+            <button type="button" class="admin-forgot-link" id="btnBackToAdminLogin">&larr; Kembali ke Halaman Masuk</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 

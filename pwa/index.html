@@ -5657,6 +5657,120 @@
       display: none !important;
     }
   }
+
+  /* Admin Auth Modal: Tab Masuk / Daftar Baru, Toggle Password & Panel Lupa Password */
+  .admin-auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(214, 168, 124, 0.18);
+  }
+  .admin-auth-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-sand, #C8B6A6);
+    font-weight: 700;
+    font-size: 0.86rem;
+    padding: 9px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .admin-auth-tab:hover {
+    color: #FFF8F0;
+    background: rgba(214, 168, 124, 0.1);
+  }
+  .admin-auth-tab.active {
+    background: linear-gradient(135deg, #D6A87C, #C96E42);
+    color: #160F0B;
+    box-shadow: 0 4px 12px rgba(201, 110, 66, 0.28);
+  }
+  .admin-auth-badge {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #A7F3D0;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 9px;
+    padding: 7px 10px;
+    text-align: center;
+  }
+  .password-field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .password-field-wrap .form-input {
+    width: 100%;
+    padding-right: 42px;
+  }
+  .password-toggle-btn {
+    position: absolute;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: var(--text-sand, #BFA894);
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .password-toggle-btn:hover {
+    color: #FFF8F0;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .password-toggle-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  .admin-forgot-wrap {
+    text-align: center;
+    margin-top: 2px;
+  }
+  .admin-forgot-link {
+    background: none;
+    border: none;
+    color: #D6A87C;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: color 0.2s ease, opacity 0.2s ease;
+  }
+  .admin-forgot-link:hover {
+    color: #F3D5B5;
+    text-decoration: underline;
+  }
+  .admin-reset-fallback {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(214, 168, 124, 0.08);
+    border: 1px dashed rgba(214, 168, 124, 0.3);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--text-sand, #D4C4B5);
+  }
+  .admin-reset-fallback strong {
+    color: #F3D5B5;
+  }
+  .admin-reset-fallback code {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFE4C4;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.76rem;
+  }
 </style>
 
 </head>
@@ -7579,7 +7693,7 @@
     </div>
   </div>
 
-  <!-- MODAL LOGIN / AKTIVASI PIN ADMIN -->
+  <!-- MODAL LOGIN / DAFTAR / LUPA PASSWORD ADMIN -->
   <div class="modal-overlay hidden" id="pinModal">
     <div class="modal-card modal-sm">
       <div class="modal-header">
@@ -7591,24 +7705,95 @@
           </svg>
         </button>
       </div>
-      <form id="pinForm" class="modal-body stack-form" onsubmit="event.preventDefault();">
-        <p class="muted-note" id="pinPromptNote">Masukkan User ID dan Password / PIN Admin toko Anda (default User ID: admin).</p>
-        <label class="field-group">
-          <span id="userIdInputLabel">User ID Admin</span>
-          <input type="text" id="adminUserIdInput" class="form-input" placeholder="Contoh: admin" value="admin" autocomplete="username" required>
-        </label>
-        <label class="field-group">
-          <span id="pinInputLabel">Password / PIN Keamanan</span>
-          <input type="password" id="adminPinInput" class="form-input" placeholder="Masukkan Password / PIN..." autocomplete="current-password" required>
-        </label>
-        <label class="field-group hidden" id="pinConfirmGroup">
-          <span>Ulangi Password / PIN Baru</span>
-          <input type="password" id="adminPinConfirmInput" class="form-input" placeholder="Ulangi Password / PIN minimal 6 karakter..." autocomplete="new-password">
-        </label>
-        <div class="modal-footer">
-          <button type="submit" class="btn btn-gold btn-full" id="btnVerifyPin">Masuk Dashboard</button>
+      <div class="modal-body stack-form">
+        <div class="admin-auth-tabs" id="adminAuthTabs" role="tablist" aria-label="Mode Akses Admin">
+          <button type="button" class="admin-auth-tab active" id="btnAdminTabLogin" role="tab" aria-selected="true">Masuk</button>
+          <button type="button" class="admin-auth-tab" id="btnAdminTabRegister" role="tab" aria-selected="false">Daftar Baru</button>
         </div>
-      </form>
+        <div class="admin-auth-badge hidden" id="adminAuthBadge">Toko Baru &bull; Silakan daftarkan Username &amp; Password Admin Anda</div>
+
+        <form id="pinForm" class="stack-form" onsubmit="event.preventDefault();">
+          <p class="muted-note" id="pinPromptNote">Masukkan User ID dan Password / PIN Admin toko Anda.</p>
+          <label class="field-group">
+            <span id="userIdInputLabel">Username / User ID Admin</span>
+            <input type="text" id="adminUserIdInput" class="form-input" placeholder="Contoh: admin" value="admin" autocomplete="username" required>
+          </label>
+          <label class="field-group">
+            <span id="pinInputLabel">Password / PIN Keamanan</span>
+            <div class="password-field-wrap">
+              <input type="password" id="adminPinInput" class="form-input" placeholder="Masukkan Password / PIN..." autocomplete="current-password" required>
+              <button type="button" class="password-toggle-btn" data-toggle-pw="adminPinInput" aria-label="Tampilkan atau sembunyikan password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </label>
+          <label class="field-group hidden" id="pinConfirmGroup">
+            <span>Ulangi Password / PIN Baru</span>
+            <div class="password-field-wrap">
+              <input type="password" id="adminPinConfirmInput" class="form-input" placeholder="Ulangi Password / PIN minimal 6 karakter..." autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" data-toggle-pw="adminPinConfirmInput" aria-label="Tampilkan atau sembunyikan konfirmasi password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </label>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-gold btn-full" id="btnVerifyPin">Masuk Dashboard</button>
+          </div>
+          <div class="admin-forgot-wrap" id="adminForgotWrap">
+            <button type="button" class="admin-forgot-link" id="btnOpenForgotPin">Lupa Password / PIN?</button>
+          </div>
+        </form>
+
+        <!-- PANEL LUPA PASSWORD (OTP EMAIL PEMILIK + PANDUAN DARURAT SHEETS) -->
+        <div class="stack-form hidden" id="adminForgotPanel">
+          <p class="muted-note">Untuk keamanan, kode reset <strong>OTP 6 digit</strong> hanya dikirim ke <strong>Gmail resmi pemilik Google Apps Script</strong>.</p>
+          <button type="button" class="btn btn-outline btn-full" id="btnRequestResetOtp">Kirim Kode OTP ke Email Pemilik</button>
+          <p class="muted-note hidden" id="resetOtpStatusNote"></p>
+
+          <form id="resetOtpForm" class="stack-form hidden" onsubmit="event.preventDefault();">
+            <label class="field-group">
+              <span>Kode OTP (6 Digit dari Email)</span>
+              <input type="text" id="resetOtpCodeInput" class="form-input" placeholder="Contoh: 482910" maxlength="6" inputmode="numeric" required>
+            </label>
+            <label class="field-group">
+              <span>Username Baru (Opsional, kosongkan jika tetap)</span>
+              <input type="text" id="resetUserIdInput" class="form-input" placeholder="Kosongkan untuk pakai username lama">
+            </label>
+            <label class="field-group">
+              <span>Password / PIN Baru (Min. 6 Karakter)</span>
+              <div class="password-field-wrap">
+                <input type="password" id="resetNewPinInput" class="form-input" placeholder="Buat password baru..." autocomplete="new-password" required>
+                <button type="button" class="password-toggle-btn" data-toggle-pw="resetNewPinInput" aria-label="Tampilkan atau sembunyikan password baru">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </label>
+            <label class="field-group">
+              <span>Ulangi Password / PIN Baru</span>
+              <input type="password" id="resetConfirmPinInput" class="form-input" placeholder="Ulangi password baru..." autocomplete="new-password" required>
+            </label>
+            <button type="submit" class="btn btn-gold btn-full" id="btnConfirmResetOtp">Simpan Password Baru</button>
+          </form>
+
+          <div class="admin-reset-fallback">
+            <strong>Reset Cepat via Google Sheets:</strong>
+            <span>Buka Google Sheets pribadi Anda &rarr; tab <code>AkunAdmin</code> &rarr; ubah Kolom A (User ID) &amp; Kolom B (Password baru min. 6 karakter) di baris ke-2, lalu login ulang.</span>
+          </div>
+
+          <div class="admin-forgot-wrap">
+            <button type="button" class="admin-forgot-link" id="btnBackToAdminLogin">&larr; Kembali ke Halaman Masuk</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -11018,27 +11203,133 @@
 
   function configurePinModalMode(isSetupMode, lockedSeconds, preserveTyped) {
     state.pinSetupMode = Boolean(isSetupMode);
+    if ($('adminAuthTabs')) $('adminAuthTabs').classList.remove('hidden');
+    if ($('pinForm')) $('pinForm').classList.remove('hidden');
+    if ($('adminForgotPanel')) $('adminForgotPanel').classList.add('hidden');
+    if ($('btnAdminTabLogin')) {
+      $('btnAdminTabLogin').classList.toggle('active', !state.pinSetupMode);
+      $('btnAdminTabLogin').setAttribute('aria-selected', state.pinSetupMode ? 'false' : 'true');
+    }
+    if ($('btnAdminTabRegister')) {
+      $('btnAdminTabRegister').classList.toggle('active', state.pinSetupMode);
+      $('btnAdminTabRegister').setAttribute('aria-selected', state.pinSetupMode ? 'true' : 'false');
+    }
+    if ($('adminAuthBadge')) {
+      $('adminAuthBadge').classList.toggle('hidden', state.backendPinConfigured !== false);
+    }
     if (!preserveTyped) {
       $('adminPinInput').value = '';
       $('adminPinConfirmInput').value = '';
     }
     if (state.pinSetupMode) {
-      $('pinModalTitle').textContent = 'Aktivasi PIN Admin Pertama Kali';
-      $('pinPromptNote').textContent = 'Keamanan Toko Baru: Buat PIN Admin pribadi minimal 6 karakter (hindari 123456, 000000, atau karakter berulang).';
-      $('pinInputLabel').textContent = 'Buat PIN Admin Baru (min. 6 karakter)';
+      $('pinModalTitle').textContent = 'Daftar Akun Admin Baru';
+      if (state.backendPinConfigured === true) {
+        $('pinPromptNote').textContent = 'Akun Admin toko ini sudah terdaftar. Demi keamanan, pendaftaran baru hanya berlaku 1x untuk toko baru. Silakan login di tab Masuk atau gunakan Lupa Password.';
+      } else {
+        $('pinPromptNote').textContent = 'Buat Username & Password / PIN Admin pribadi minimal 6 karakter (hindari 123456, 000000, atau karakter berulang).';
+      }
+      $('pinInputLabel').textContent = 'Buat Password / PIN Baru (min. 6 karakter)';
       $('pinConfirmGroup').classList.remove('hidden');
       $('adminPinConfirmInput').required = true;
-      $('btnVerifyPin').textContent = 'Simpan PIN & Masuk Dashboard';
+      $('btnVerifyPin').textContent = 'Daftar & Masuk Dashboard';
+      if ($('adminForgotWrap')) $('adminForgotWrap').classList.add('hidden');
     } else {
       $('pinModalTitle').textContent = 'Akses Dashboard Kasir & Admin';
       $('pinPromptNote').textContent = lockedSeconds > 0
         ? ('Login sementara dikunci (' + lockedSeconds + ' detik lagi) karena salah berulang.')
-        : 'Masukkan PIN Admin pribadi toko Anda (dapat diubah di Pengaturan).';
-      $('pinInputLabel').textContent = 'PIN Keamanan';
+        : 'Masukkan Username dan Password / PIN Admin toko Anda.';
+      $('pinInputLabel').textContent = 'Password / PIN Keamanan';
       $('pinConfirmGroup').classList.add('hidden');
       $('adminPinConfirmInput').required = false;
       $('btnVerifyPin').textContent = 'Masuk Dashboard';
+      if ($('adminForgotWrap')) $('adminForgotWrap').classList.remove('hidden');
     }
+  }
+
+  function openAdminForgotPanel() {
+    if ($('pinModalTitle')) $('pinModalTitle').textContent = 'Reset Password / Lupa PIN';
+    if ($('adminAuthTabs')) $('adminAuthTabs').classList.add('hidden');
+    if ($('adminAuthBadge')) $('adminAuthBadge').classList.add('hidden');
+    if ($('pinForm')) $('pinForm').classList.add('hidden');
+    if ($('adminForgotPanel')) $('adminForgotPanel').classList.remove('hidden');
+    if ($('resetOtpStatusNote')) {
+      $('resetOtpStatusNote').textContent = '';
+      $('resetOtpStatusNote').classList.add('hidden');
+    }
+    if ($('resetOtpForm')) $('resetOtpForm').classList.add('hidden');
+    if ($('resetOtpCodeInput')) $('resetOtpCodeInput').value = '';
+    if ($('resetUserIdInput')) $('resetUserIdInput').value = '';
+    if ($('resetNewPinInput')) $('resetNewPinInput').value = '';
+    if ($('resetConfirmPinInput')) $('resetConfirmPinInput').value = '';
+  }
+
+  function handleRequestResetOtp() {
+    if (!hasGasBridge()) {
+      showToast('Koneksi server backend (/exec) belum terpasang di client-config.js.', 'error');
+      return;
+    }
+    var btn = $('btnRequestResetOtp');
+    setBtnLoading(btn, true, 'Mengirim OTP...');
+    runGas('requestAdminPasswordReset', [], function (res) {
+      setBtnLoading(btn, false);
+      var noteEl = $('resetOtpStatusNote');
+      if (res && res.success) {
+        if (noteEl) {
+          noteEl.textContent = res.message || 'Kode OTP 6 digit terkirim ke email pemilik.';
+          noteEl.classList.remove('hidden');
+        }
+        if ($('resetOtpForm')) $('resetOtpForm').classList.remove('hidden');
+        showToast(res.message || 'Kode OTP terkirim ke Gmail pemilik!', 'success');
+        setTimeout(function () { if ($('resetOtpCodeInput')) $('resetOtpCodeInput').focus(); }, 50);
+      } else {
+        var errMsg = (res && res.message) || 'Gagal mengirim kode OTP. Gunakan reset cepat via Google Sheets tab AkunAdmin.';
+        if (noteEl) {
+          noteEl.textContent = errMsg;
+          noteEl.classList.remove('hidden');
+        }
+        showToast(errMsg, 'error');
+      }
+    }, function (err) {
+      setBtnLoading(btn, false);
+      showToast((err && err.message) || 'Gagal menghubungi server untuk kirim OTP.', 'error');
+    });
+  }
+
+  function handleConfirmResetOtp() {
+    var otp = $('resetOtpCodeInput') ? $('resetOtpCodeInput').value.trim() : '';
+    var newUid = $('resetUserIdInput') ? $('resetUserIdInput').value.trim().toLowerCase() : '';
+    var newPin = $('resetNewPinInput') ? $('resetNewPinInput').value.trim() : '';
+    var confirmPin = $('resetConfirmPinInput') ? $('resetConfirmPinInput').value.trim() : '';
+    if (otp.length !== 6) {
+      showToast('Masukkan 6 digit kode OTP dari email pemilik.', 'error');
+      return;
+    }
+    if (newPin.length < 6) {
+      showToast('Password / PIN baru minimal 6 karakter.', 'error');
+      return;
+    }
+    if (newPin !== confirmPin) {
+      showToast('Konfirmasi Password / PIN baru tidak cocok.', 'error');
+      return;
+    }
+    var btn = $('btnConfirmResetOtp');
+    setBtnLoading(btn, true, 'Menyimpan Password...');
+    runGas('confirmAdminPasswordReset', [otp, newPin, newUid], function (res) {
+      setBtnLoading(btn, false);
+      if (res && res.success) {
+        state.backendPinConfigured = true;
+        if (res.adminUserId && $('adminUserIdInput')) {
+          $('adminUserIdInput').value = res.adminUserId;
+        }
+        showToast(res.message || 'Password berhasil diperbarui! Silakan login.', 'success');
+        configurePinModalMode(false, 0, false);
+      } else {
+        showToast((res && res.message) || 'Gagal mereset password.', 'error');
+      }
+    }, function (err) {
+      setBtnLoading(btn, false);
+      showToast((err && err.message) || 'Terjadi kesalahan saat mereset password.', 'error');
+    });
   }
 
   function openAdminPortal() {
@@ -13065,6 +13356,46 @@
     $('btnClosePinModal').addEventListener('click', function () {
       $('pinModal').classList.add('hidden');
     });
+    if ($('btnAdminTabLogin')) {
+      $('btnAdminTabLogin').addEventListener('click', function () {
+        configurePinModalMode(false, 0, true);
+      });
+    }
+    if ($('btnAdminTabRegister')) {
+      $('btnAdminTabRegister').addEventListener('click', function () {
+        configurePinModalMode(true, 0, true);
+      });
+    }
+    if ($('btnOpenForgotPin')) {
+      $('btnOpenForgotPin').addEventListener('click', function () {
+        openAdminForgotPanel();
+      });
+    }
+    if ($('btnBackToAdminLogin')) {
+      $('btnBackToAdminLogin').addEventListener('click', function () {
+        configurePinModalMode(false, 0, false);
+      });
+    }
+    if ($('btnRequestResetOtp')) {
+      $('btnRequestResetOtp').addEventListener('click', function () {
+        handleRequestResetOtp();
+      });
+    }
+    if ($('resetOtpForm')) {
+      $('resetOtpForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        handleConfirmResetOtp();
+      });
+    }
+    var pwToggleBtns = document.querySelectorAll('[data-toggle-pw]');
+    for (var pt = 0; pt < pwToggleBtns.length; pt++) {
+      pwToggleBtns[pt].addEventListener('click', function () {
+        var targetId = this.getAttribute('data-toggle-pw');
+        var inp = $(targetId);
+        if (!inp) return;
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+    }
     $('pinForm').addEventListener('submit', function (e) {
       e.preventDefault();
       verifyPinAndEnter();

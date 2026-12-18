@@ -5632,4 +5632,118 @@
       display: none !important;
     }
   }
+
+  /* Admin Auth Modal: Tab Masuk / Daftar Baru, Toggle Password & Panel Lupa Password */
+  .admin-auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(214, 168, 124, 0.18);
+  }
+  .admin-auth-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-sand, #C8B6A6);
+    font-weight: 700;
+    font-size: 0.86rem;
+    padding: 9px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .admin-auth-tab:hover {
+    color: #FFF8F0;
+    background: rgba(214, 168, 124, 0.1);
+  }
+  .admin-auth-tab.active {
+    background: linear-gradient(135deg, #D6A87C, #C96E42);
+    color: #160F0B;
+    box-shadow: 0 4px 12px rgba(201, 110, 66, 0.28);
+  }
+  .admin-auth-badge {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #A7F3D0;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 9px;
+    padding: 7px 10px;
+    text-align: center;
+  }
+  .password-field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .password-field-wrap .form-input {
+    width: 100%;
+    padding-right: 42px;
+  }
+  .password-toggle-btn {
+    position: absolute;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: var(--text-sand, #BFA894);
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .password-toggle-btn:hover {
+    color: #FFF8F0;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .password-toggle-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  .admin-forgot-wrap {
+    text-align: center;
+    margin-top: 2px;
+  }
+  .admin-forgot-link {
+    background: none;
+    border: none;
+    color: #D6A87C;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: color 0.2s ease, opacity 0.2s ease;
+  }
+  .admin-forgot-link:hover {
+    color: #F3D5B5;
+    text-decoration: underline;
+  }
+  .admin-reset-fallback {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(214, 168, 124, 0.08);
+    border: 1px dashed rgba(214, 168, 124, 0.3);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--text-sand, #D4C4B5);
+  }
+  .admin-reset-fallback strong {
+    color: #F3D5B5;
+  }
+  .admin-reset-fallback code {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFE4C4;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.76rem;
+  }
 </style>

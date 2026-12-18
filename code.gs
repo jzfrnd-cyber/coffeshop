@@ -124,6 +124,8 @@ function doPost(e) {
       subscribeNewsletter: subscribeNewsletter,
       getAdminSecurityStatus: getAdminSecurityStatus,
       setupInitialAdminPin: setupInitialAdminPin,
+      requestAdminPasswordReset: requestAdminPasswordReset,
+      confirmAdminPasswordReset: confirmAdminPasswordReset,
       verifyAdminPin: verifyAdminPin,
       loginAdminAndLoadOverview: loginAdminAndLoadOverview,
       getAdminOverview: getAdminOverview,
@@ -1165,6 +1167,132 @@ function setupInitialAdminPin(newPinInput, newUserIdInput) {
     }
     storeHashedAdminPin_(newPin, uid);
     return { success: true, adminUserId: uid, message: 'Akun Admin (' + uid + ') berhasil diaktifkan!' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function maskEmailAddress_(email) {
+  var s = String(email || '').trim();
+  var at = s.indexOf('@');
+  if (at <= 1) return s ? ('***' + s.substring(at)) : 'Email Pemilik';
+  return s.charAt(0) + '***' + s.charAt(at - 1) + s.substring(at);
+}
+
+/**
+ * Mengirim kode OTP 6 digit (berlaku 10 menit) HANYA ke alamat Gmail pemilik Google Apps Script.
+ */
+function requestAdminPasswordReset() {
+  var cache = CacheService.getScriptCache();
+  var coolUntil = Number(cache.get('ADMIN_RESET_COOL_UNTIL') || 0);
+  var nowMs = Date.now();
+  if (coolUntil > nowMs) {
+    var sisa = Math.ceil((coolUntil - nowMs) / 1000);
+    return { success: false, message: 'Tunggu ' + sisa + ' detik sebelum meminta kode OTP baru.' };
+  }
+
+  var ownerEmail = '';
+  try {
+    ownerEmail = String(Session.getEffectiveUser().getEmail() || '').trim();
+  } catch (e) {
+    ownerEmail = '';
+  }
+  if (!ownerEmail) {
+    return {
+      success: false,
+      needsManualSheetReset: true,
+      message: 'Email pemilik tidak terdeteksi otomatis. Silakan reset langsung lewat Google Sheets di tab AkunAdmin baris ke-2.'
+    };
+  }
+
+  var otp = String(Math.floor(100000 + Math.random() * 900000));
+  var payload = JSON.stringify({ otp: otp, exp: nowMs + 600000, fails: 0 });
+  var storeName = 'Coffee Shop Web App';
+  try {
+    var sMap = getSettingsMap_();
+    if (sMap && sMap.NAMA_TOKO) storeName = sMap.NAMA_TOKO;
+  } catch (e2) {}
+
+  try {
+    MailApp.sendEmail({
+      to: ownerEmail,
+      subject: '[' + storeName + '] Kode OTP Reset Password Admin: ' + otp,
+      body: 'Halo Pemilik ' + storeName + ',\n\n' +
+        'Berikut adalah kode OTP 6 digit untuk mereset Password / PIN Dashboard Admin Anda:\n\n' +
+        '    ' + otp + '\n\n' +
+        'Kode ini berlaku selama 10 menit dan hanya dapat digunakan 1 kali.\n' +
+        'Jika Anda tidak merasa meminta reset password, abaikan email ini.\n\n' +
+        'Waktu permintaan: ' + nowWib_() + ' WIB'
+    });
+  } catch (mailErr) {
+    return {
+      success: false,
+      needsManualSheetReset: true,
+      message: 'Pengiriman email otomatis belum diizinkan pada Apps Script ini. Gunakan cara cepat: ubah Password langsung di Google Sheets tab AkunAdmin baris ke-2.'
+    };
+  }
+
+  cache.put('ADMIN_RESET_OTP_DATA', payload, 600);
+  cache.put('ADMIN_RESET_COOL_UNTIL', String(nowMs + 60000), 60);
+  return {
+    success: true,
+    maskedEmail: maskEmailAddress_(ownerEmail),
+    message: 'Kode OTP 6 digit telah dikirim ke email pemilik (' + maskEmailAddress_(ownerEmail) + '). Berlaku 10 menit.'
+  };
+}
+
+/**
+ * Memverifikasi kode OTP 6 digit dan menyimpan Username/Password Admin baru.
+ */
+function confirmAdminPasswordReset(otpInput, newPinInput, newUserIdInput) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var otpCode = String(otpInput || '').replace(/\s+/g, '').trim();
+    if (otpCode.length !== 6) {
+      return { success: false, message: 'Masukkan 6 digit kode OTP dari email pemilik.' };
+    }
+    var cache = CacheService.getScriptCache();
+    var raw = cache.get('ADMIN_RESET_OTP_DATA');
+    if (!raw) {
+      return { success: false, message: 'Kode OTP sudah kedaluwarsa atau belum diminta. Klik Kirim Kode OTP lagi.' };
+    }
+    var data = JSON.parse(raw);
+    if (!data || !data.otp || Date.now() > Number(data.exp || 0)) {
+      cache.remove('ADMIN_RESET_OTP_DATA');
+      return { success: false, message: 'Kode OTP sudah kedaluwarsa. Silakan minta kode baru.' };
+    }
+    if (otpCode !== String(data.otp)) {
+      var nextFails = Number(data.fails || 0) + 1;
+      if (nextFails >= 5) {
+        cache.remove('ADMIN_RESET_OTP_DATA');
+        return { success: false, message: 'Kode OTP salah 5 kali dan telah hangus. Silakan minta kode OTP baru.' };
+      }
+      data.fails = nextFails;
+      cache.put('ADMIN_RESET_OTP_DATA', JSON.stringify(data), 600);
+      return { success: false, message: 'Kode OTP tidak cocok. Sisa percobaan: ' + (5 - nextFails) + 'x.' };
+    }
+
+    var newPin = String(newPinInput || '').trim();
+    if (newPin.length < 6) {
+      return { success: false, message: 'Password / PIN baru minimal 6 karakter.' };
+    }
+    if (isWeakPin_(newPin)) {
+      return { success: false, message: 'Password / PIN terlalu mudah ditebak (hindari 123456, 000000, atau karakter berulang).' };
+    }
+    var uidRaw = String(newUserIdInput || '').trim();
+    var finalUid = uidRaw.length >= 3 ? sanitizeText_(uidRaw, 40).toLowerCase() : getAdminUserId_();
+
+    storeHashedAdminPin_(newPin, finalUid);
+    cache.remove('ADMIN_RESET_OTP_DATA');
+    cache.remove('ADMIN_PIN_FAIL_COUNT');
+    cache.remove('ADMIN_PIN_LOCK_UNTIL');
+
+    return {
+      success: true,
+      adminUserId: finalUid,
+      message: 'Password Admin (' + finalUid + ') berhasil diperbarui! Silakan masuk dengan password baru Anda.'
+    };
   } finally {
     lock.releaseLock();
   }

@@ -3287,27 +3287,133 @@
 
   function configurePinModalMode(isSetupMode, lockedSeconds, preserveTyped) {
     state.pinSetupMode = Boolean(isSetupMode);
+    if ($('adminAuthTabs')) $('adminAuthTabs').classList.remove('hidden');
+    if ($('pinForm')) $('pinForm').classList.remove('hidden');
+    if ($('adminForgotPanel')) $('adminForgotPanel').classList.add('hidden');
+    if ($('btnAdminTabLogin')) {
+      $('btnAdminTabLogin').classList.toggle('active', !state.pinSetupMode);
+      $('btnAdminTabLogin').setAttribute('aria-selected', state.pinSetupMode ? 'false' : 'true');
+    }
+    if ($('btnAdminTabRegister')) {
+      $('btnAdminTabRegister').classList.toggle('active', state.pinSetupMode);
+      $('btnAdminTabRegister').setAttribute('aria-selected', state.pinSetupMode ? 'true' : 'false');
+    }
+    if ($('adminAuthBadge')) {
+      $('adminAuthBadge').classList.toggle('hidden', state.backendPinConfigured !== false);
+    }
     if (!preserveTyped) {
       $('adminPinInput').value = '';
       $('adminPinConfirmInput').value = '';
     }
     if (state.pinSetupMode) {
-      $('pinModalTitle').textContent = 'Aktivasi PIN Admin Pertama Kali';
-      $('pinPromptNote').textContent = 'Keamanan Toko Baru: Buat PIN Admin pribadi minimal 6 karakter (hindari 123456, 000000, atau karakter berulang).';
-      $('pinInputLabel').textContent = 'Buat PIN Admin Baru (min. 6 karakter)';
+      $('pinModalTitle').textContent = 'Daftar Akun Admin Baru';
+      if (state.backendPinConfigured === true) {
+        $('pinPromptNote').textContent = 'Akun Admin toko ini sudah terdaftar. Demi keamanan, pendaftaran baru hanya berlaku 1x untuk toko baru. Silakan login di tab Masuk atau gunakan Lupa Password.';
+      } else {
+        $('pinPromptNote').textContent = 'Buat Username & Password / PIN Admin pribadi minimal 6 karakter (hindari 123456, 000000, atau karakter berulang).';
+      }
+      $('pinInputLabel').textContent = 'Buat Password / PIN Baru (min. 6 karakter)';
       $('pinConfirmGroup').classList.remove('hidden');
       $('adminPinConfirmInput').required = true;
-      $('btnVerifyPin').textContent = 'Simpan PIN & Masuk Dashboard';
+      $('btnVerifyPin').textContent = 'Daftar & Masuk Dashboard';
+      if ($('adminForgotWrap')) $('adminForgotWrap').classList.add('hidden');
     } else {
       $('pinModalTitle').textContent = 'Akses Dashboard Kasir & Admin';
       $('pinPromptNote').textContent = lockedSeconds > 0
         ? ('Login sementara dikunci (' + lockedSeconds + ' detik lagi) karena salah berulang.')
-        : 'Masukkan PIN Admin pribadi toko Anda (dapat diubah di Pengaturan).';
-      $('pinInputLabel').textContent = 'PIN Keamanan';
+        : 'Masukkan Username dan Password / PIN Admin toko Anda.';
+      $('pinInputLabel').textContent = 'Password / PIN Keamanan';
       $('pinConfirmGroup').classList.add('hidden');
       $('adminPinConfirmInput').required = false;
       $('btnVerifyPin').textContent = 'Masuk Dashboard';
+      if ($('adminForgotWrap')) $('adminForgotWrap').classList.remove('hidden');
     }
+  }
+
+  function openAdminForgotPanel() {
+    if ($('pinModalTitle')) $('pinModalTitle').textContent = 'Reset Password / Lupa PIN';
+    if ($('adminAuthTabs')) $('adminAuthTabs').classList.add('hidden');
+    if ($('adminAuthBadge')) $('adminAuthBadge').classList.add('hidden');
+    if ($('pinForm')) $('pinForm').classList.add('hidden');
+    if ($('adminForgotPanel')) $('adminForgotPanel').classList.remove('hidden');
+    if ($('resetOtpStatusNote')) {
+      $('resetOtpStatusNote').textContent = '';
+      $('resetOtpStatusNote').classList.add('hidden');
+    }
+    if ($('resetOtpForm')) $('resetOtpForm').classList.add('hidden');
+    if ($('resetOtpCodeInput')) $('resetOtpCodeInput').value = '';
+    if ($('resetUserIdInput')) $('resetUserIdInput').value = '';
+    if ($('resetNewPinInput')) $('resetNewPinInput').value = '';
+    if ($('resetConfirmPinInput')) $('resetConfirmPinInput').value = '';
+  }
+
+  function handleRequestResetOtp() {
+    if (!hasGasBridge()) {
+      showToast('Koneksi server backend (/exec) belum terpasang di client-config.js.', 'error');
+      return;
+    }
+    var btn = $('btnRequestResetOtp');
+    setBtnLoading(btn, true, 'Mengirim OTP...');
+    runGas('requestAdminPasswordReset', [], function (res) {
+      setBtnLoading(btn, false);
+      var noteEl = $('resetOtpStatusNote');
+      if (res && res.success) {
+        if (noteEl) {
+          noteEl.textContent = res.message || 'Kode OTP 6 digit terkirim ke email pemilik.';
+          noteEl.classList.remove('hidden');
+        }
+        if ($('resetOtpForm')) $('resetOtpForm').classList.remove('hidden');
+        showToast(res.message || 'Kode OTP terkirim ke Gmail pemilik!', 'success');
+        setTimeout(function () { if ($('resetOtpCodeInput')) $('resetOtpCodeInput').focus(); }, 50);
+      } else {
+        var errMsg = (res && res.message) || 'Gagal mengirim kode OTP. Gunakan reset cepat via Google Sheets tab AkunAdmin.';
+        if (noteEl) {
+          noteEl.textContent = errMsg;
+          noteEl.classList.remove('hidden');
+        }
+        showToast(errMsg, 'error');
+      }
+    }, function (err) {
+      setBtnLoading(btn, false);
+      showToast((err && err.message) || 'Gagal menghubungi server untuk kirim OTP.', 'error');
+    });
+  }
+
+  function handleConfirmResetOtp() {
+    var otp = $('resetOtpCodeInput') ? $('resetOtpCodeInput').value.trim() : '';
+    var newUid = $('resetUserIdInput') ? $('resetUserIdInput').value.trim().toLowerCase() : '';
+    var newPin = $('resetNewPinInput') ? $('resetNewPinInput').value.trim() : '';
+    var confirmPin = $('resetConfirmPinInput') ? $('resetConfirmPinInput').value.trim() : '';
+    if (otp.length !== 6) {
+      showToast('Masukkan 6 digit kode OTP dari email pemilik.', 'error');
+      return;
+    }
+    if (newPin.length < 6) {
+      showToast('Password / PIN baru minimal 6 karakter.', 'error');
+      return;
+    }
+    if (newPin !== confirmPin) {
+      showToast('Konfirmasi Password / PIN baru tidak cocok.', 'error');
+      return;
+    }
+    var btn = $('btnConfirmResetOtp');
+    setBtnLoading(btn, true, 'Menyimpan Password...');
+    runGas('confirmAdminPasswordReset', [otp, newPin, newUid], function (res) {
+      setBtnLoading(btn, false);
+      if (res && res.success) {
+        state.backendPinConfigured = true;
+        if (res.adminUserId && $('adminUserIdInput')) {
+          $('adminUserIdInput').value = res.adminUserId;
+        }
+        showToast(res.message || 'Password berhasil diperbarui! Silakan login.', 'success');
+        configurePinModalMode(false, 0, false);
+      } else {
+        showToast((res && res.message) || 'Gagal mereset password.', 'error');
+      }
+    }, function (err) {
+      setBtnLoading(btn, false);
+      showToast((err && err.message) || 'Terjadi kesalahan saat mereset password.', 'error');
+    });
   }
 
   function openAdminPortal() {
@@ -5334,6 +5440,46 @@
     $('btnClosePinModal').addEventListener('click', function () {
       $('pinModal').classList.add('hidden');
     });
+    if ($('btnAdminTabLogin')) {
+      $('btnAdminTabLogin').addEventListener('click', function () {
+        configurePinModalMode(false, 0, true);
+      });
+    }
+    if ($('btnAdminTabRegister')) {
+      $('btnAdminTabRegister').addEventListener('click', function () {
+        configurePinModalMode(true, 0, true);
+      });
+    }
+    if ($('btnOpenForgotPin')) {
+      $('btnOpenForgotPin').addEventListener('click', function () {
+        openAdminForgotPanel();
+      });
+    }
+    if ($('btnBackToAdminLogin')) {
+      $('btnBackToAdminLogin').addEventListener('click', function () {
+        configurePinModalMode(false, 0, false);
+      });
+    }
+    if ($('btnRequestResetOtp')) {
+      $('btnRequestResetOtp').addEventListener('click', function () {
+        handleRequestResetOtp();
+      });
+    }
+    if ($('resetOtpForm')) {
+      $('resetOtpForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        handleConfirmResetOtp();
+      });
+    }
+    var pwToggleBtns = document.querySelectorAll('[data-toggle-pw]');
+    for (var pt = 0; pt < pwToggleBtns.length; pt++) {
+      pwToggleBtns[pt].addEventListener('click', function () {
+        var targetId = this.getAttribute('data-toggle-pw');
+        var inp = $(targetId);
+        if (!inp) return;
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+    }
     $('pinForm').addEventListener('submit', function (e) {
       e.preventDefault();
       verifyPinAndEnter();
