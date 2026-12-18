@@ -1,5 +1,5 @@
 /* Roast & Brew Coffee - Service Worker v1.4 (Universal F&B Engine + Signature Video Spotlight) */
-const CACHE_NAME = 'roast-brew-pwa-v6';
+const CACHE_NAME = 'roast-brew-pwa-v7';
 const CORE_ASSETS = [
   '/',
   '/manifest.json',

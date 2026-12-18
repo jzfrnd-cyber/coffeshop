@@ -39,9 +39,9 @@
     --terracotta-bright: #DE8354;
     --parchment: #EFE6DB;
     --parchment-ink: #241913;
-    --text-ivory: #F7F3EE;
-    --text-sand: #BEB2A8;
-    --text-muted: #8C7F74;
+    --text-ivory: #FAF5EF;
+    --text-sand: #D4C6B8;
+    --text-muted: #A49486;
     --success: #4E9F6E;
     --warning: #D6A04C;
     --danger: #D96459;
@@ -83,9 +83,9 @@
   }
 
   h1, h2, h3, h4, .brand-text {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    letter-spacing: -0.015em;
-    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.02em;
+    font-weight: 700;
   }
 
   a {
@@ -136,6 +136,45 @@
     width: 18px;
     height: 18px;
     flex-shrink: 0;
+  }
+
+  .client-preview-bar {
+    background: linear-gradient(90deg, rgba(214, 168, 124, 0.22), rgba(201, 110, 66, 0.22));
+    border-bottom: 1px solid var(--gold);
+    padding: 8px 0;
+  }
+
+  .client-preview-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .client-preview-msg {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-ivory);
+  }
+
+  .client-sim-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #120D0A;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .client-preview-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
   /* Preview Banner */
@@ -613,11 +652,11 @@
   }
 
   .hero-title {
-    font-size: clamp(2.45rem, 4.9vw, 4.05rem);
-    line-height: 1.06;
-    margin-bottom: 18px;
+    font-size: clamp(2.1rem, 3.9vw, 3.25rem);
+    line-height: 1.12;
+    margin-bottom: 16px;
     color: var(--text-ivory);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .hero-subtitle {
@@ -727,9 +766,9 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(4.2rem, 13vw, 11rem);
-    font-weight: 700;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(3.6rem, 11vw, 9rem);
+    font-weight: 800;
     letter-spacing: 0.06em;
     color: rgba(214, 168, 124, 0.05);
     white-space: nowrap;
@@ -747,26 +786,25 @@
   }
 
   .showcase-photo-wrap {
-    border-radius: 24px;
+    border-radius: 20px;
     overflow: hidden;
     border: 1px solid var(--border-strong);
-    aspect-ratio: 4 / 4.2;
+    aspect-ratio: 4 / 3;
     background: #140E0B;
-    box-shadow: 0 26px 52px rgba(0, 0, 0, 0.58);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.52);
   }
 
   .showcase-photo-wrap img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: contrast(1.08) saturate(0.88) brightness(0.9) sepia(0.14);
     transition: transform 0.35s ease, opacity 0.25s ease;
   }
 
   .showcase-desc {
     color: var(--text-sand);
-    margin: 14px 0 20px;
-    font-size: 0.95rem;
+    margin: 12px 0 18px;
+    font-size: 0.92rem;
   }
 
   .showcase-price-row {
@@ -778,8 +816,9 @@
   }
 
   .showcase-price {
-    font-size: 1.55rem;
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.45rem;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 700;
     color: var(--gold-bright);
     font-variant-numeric: tabular-nums;
   }
@@ -1241,7 +1280,9 @@
   .signature-video-stage {
     position: relative;
     flex: 1;
-    min-height: 310px;
+    aspect-ratio: 16 / 10;
+    min-height: 270px;
+    max-height: 360px;
     background: #090605;
     overflow: hidden;
   }
@@ -1250,25 +1291,86 @@
   .signature-video-stage iframe {
     width: 100%;
     height: 100%;
-    min-height: 310px;
     border: 0;
     object-fit: cover;
     display: block;
+  }
+
+  .sig-motion-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sig-motion-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  .sig-motion-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(14, 10, 8, 0.2) 0%, rgba(14, 10, 8, 0.08) 45%, rgba(14, 10, 8, 0.88) 100%);
+    pointer-events: none;
+  }
+
+  .sig-motion-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(14, 10, 8, 0.82);
+    border: 1px solid rgba(214, 168, 124, 0.35);
+    color: var(--gold-bright);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .sig-motion-caption {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    z-index: 2;
+  }
+
+  .sig-motion-caption strong {
+    display: block;
+    font-size: 1.05rem;
+    color: var(--text-ivory);
+    margin-bottom: 2px;
+  }
+
+  .sig-motion-caption span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-sand);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .signature-editorial-list {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
   }
 
   .sig-editorial-card {
     display: grid;
-    grid-template-columns: 96px 1fr auto;
+    grid-template-columns: 88px minmax(0, 1fr);
     align-items: center;
-    gap: 16px;
-    padding: 14px 16px;
+    gap: 14px;
+    padding: 12px 14px;
     border-radius: var(--radius-md);
     background: linear-gradient(135deg, rgba(34, 26, 21, 0.96) 0%, rgba(20, 15, 12, 0.98) 100%);
     border: 1px solid var(--border-soft);
@@ -1280,18 +1382,21 @@
   .sig-editorial-card.is-playing {
     border-color: var(--gold);
     background: var(--bg-card-hover);
-    transform: translateX(4px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    transform: translateX(3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
   }
 
   .sig-editorial-thumb {
-    width: 96px;
-    height: 96px;
+    width: 88px;
+    height: 88px;
     border-radius: 12px;
     overflow: hidden;
     position: relative;
     background: #140E0B;
     border: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .sig-editorial-thumb img {
@@ -1301,18 +1406,51 @@
     display: block;
   }
 
-  .sig-editorial-meta {
+  .sig-editorial-thumb .drink-fallback-svg {
+    width: 56px;
+    height: 56px;
+  }
+
+  .sig-editorial-body {
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
   }
 
-  .sig-editorial-meta h3 {
-    font-size: 1.25rem;
+  .sig-editorial-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sig-rank {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--gold);
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(214, 168, 124, 0.14);
+  }
+
+  .rating-pill-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+
+  .sig-editorial-body h3 {
+    font-size: 1.02rem;
     color: var(--text-ivory);
-    margin: 4px 0;
+    line-height: 1.25;
   }
 
-  .sig-editorial-meta p {
-    font-size: 0.8rem;
+  .sig-editorial-body p {
+    font-size: 0.78rem;
     color: var(--text-sand);
     line-height: 1.4;
     display: -webkit-box;
@@ -1321,12 +1459,24 @@
     overflow: hidden;
   }
 
-  .sig-editorial-actions {
+  .sig-editorial-foot {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .sig-card-actions {
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
-    flex-shrink: 0;
+  }
+
+  .sig-card-actions .card-fav-btn {
+    position: static;
+    width: 30px;
+    height: 30px;
   }
 
   .best-seller-ribbon {
@@ -1335,9 +1485,9 @@
     border-radius: 999px;
     background: linear-gradient(135deg, #F6DEC0 0%, #D6A87C 100%);
     color: #140E0B;
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     font-weight: 800;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 
@@ -1350,132 +1500,232 @@
     text-align: center;
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     color: var(--gold-bright);
   }
 
-  /* Café Menu Board 2-Column Horizontal Layout */
-  .menu-board-grid {
+  /* Uniform Modern Café Menu Card Grid (4-Column Balanced Layout) */
+  .menu-cards-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
   }
 
-  .menu-board-item {
-    display: grid;
-    grid-template-columns: 92px 1fr auto;
-    align-items: center;
-    gap: 16px;
-    padding: 14px 16px;
-    border-radius: var(--radius-md);
-    background: rgba(28, 21, 17, 0.94);
+  .menu-card-pro {
+    background: linear-gradient(180deg, rgba(31, 23, 19, 0.98) 0%, rgba(21, 15, 12, 0.99) 100%);
     border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
     cursor: pointer;
     transition: var(--transition);
   }
 
-  .menu-board-item:hover {
+  .menu-card-pro:hover {
     border-color: var(--gold);
     background: var(--bg-card-hover);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-soft);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
   }
 
-  .menu-board-thumb {
+  .menu-card-media {
     position: relative;
-    width: 92px;
-    height: 92px;
+    width: 100%;
+    aspect-ratio: 4 / 3;
     border-radius: 12px;
     overflow: hidden;
-    background: #130D0A;
-    border: 1px solid rgba(214, 168, 124, 0.2);
+    background: #17110E;
+    border: 1px solid rgba(214, 168, 124, 0.16);
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .menu-board-thumb img {
+  .menu-card-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
+    transition: transform 0.32s ease;
   }
 
-  .menu-board-body {
-    min-width: 0;
+  .menu-card-pro:hover .menu-card-media img {
+    transform: scale(1.04);
   }
 
-  .menu-board-top {
+  .menu-card-media .drink-fallback-svg {
+    width: 78px;
+    height: 78px;
+  }
+
+  .menu-card-media .best-seller-ribbon {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .menu-card-media .card-fav-btn {
+    top: 8px;
+    right: 8px;
+    bottom: auto;
+    width: 30px;
+    height: 30px;
+    background: rgba(14, 10, 8, 0.72);
+  }
+
+  .menu-card-head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 4px;
-  }
-
-  .menu-board-cat {
-    font-size: 0.66rem;
-    font-weight: 700;
-    color: var(--gold);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .menu-board-body h3 {
-    font-size: 1.18rem;
-    color: var(--text-ivory);
-    line-height: 1.2;
-    margin-bottom: 4px;
-  }
-
-  .menu-board-body p {
-    font-size: 0.78rem;
-    color: var(--text-sand);
-    line-height: 1.42;
-  }
-
-  .menu-board-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-
-  .menu-board-btns {
-    display: flex;
-    align-items: center;
     gap: 8px;
   }
 
-  .board-fav-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid var(--border-soft);
-    background: rgba(14, 10, 8, 0.72);
+  .menu-card-head h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-ivory);
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .menu-card-price {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .menu-card-desc {
+    font-size: 0.77rem;
     color: var(--text-sand);
+    line-height: 1.42;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.18em;
+  }
+
+  .menu-card-size-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .menu-card-size-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .menu-card-sizes {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 5px;
+  }
+
+  .card-size-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-soft);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-sand);
+    font-size: 0.7rem;
+    font-weight: 600;
     cursor: pointer;
     transition: var(--transition);
   }
 
-  .board-fav-btn svg {
-    width: 15px;
-    height: 15px;
+  .card-size-pill:hover {
+    border-color: var(--gold);
+    color: var(--text-ivory);
   }
 
-  .board-fav-btn.is-fav {
-    border-color: var(--terracotta-bright);
-    color: #FF835B;
-    background: rgba(201, 110, 66, 0.2);
+  .card-size-pill.active {
+    background: rgba(214, 168, 124, 0.22);
+    border-color: var(--gold);
+    color: var(--gold-bright);
+    font-weight: 700;
   }
 
-  .board-fav-btn.is-fav svg {
-    fill: currentColor;
+  .menu-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .card-qty-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-soft);
+  }
+
+  .card-qty-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 0;
+    background: transparent;
+    color: var(--text-ivory);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+  }
+
+  .card-qty-btn:hover {
+    background: rgba(214, 168, 124, 0.22);
+    color: var(--gold-bright);
+  }
+
+  .card-qty-val {
+    min-width: 14px;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-ivory);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-add-btn {
+    flex: 1;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--gold);
+    color: #120D0A;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+
+  .card-add-btn:hover {
+    background: var(--gold-bright);
+    transform: translateY(-1px);
   }
 
   .cards-grid-4 {
@@ -1563,9 +1813,10 @@
   }
 
   .section-title {
-    font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+    font-size: clamp(1.5rem, 2.5vw, 2.05rem);
     color: var(--text-ivory);
-    line-height: 1.14;
+    line-height: 1.18;
+    font-weight: 700;
   }
 
   /* Grids & Drink Cards */
@@ -2700,22 +2951,54 @@
   }
 
   .modal-header {
-    padding: 18px 22px;
+    padding: 13px 18px;
     border-bottom: 1px solid var(--border-soft);
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
 
+  .modal-header h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-ivory);
+  }
+
   .modal-body {
-    padding: 20px 22px;
+    padding: 15px 18px;
   }
 
   .modal-footer {
-    padding-top: 16px;
+    padding-top: 12px;
     display: flex;
     justify-content: flex-end;
     gap: 10px;
+  }
+
+  .modal-compact-form {
+    max-width: 580px;
+  }
+
+  .compact-stack {
+    gap: 9px;
+  }
+
+  .compact-stack .field-group {
+    gap: 4px;
+  }
+
+  .compact-stack .field-group span {
+    font-size: 0.75rem;
+  }
+
+  .compact-stack .form-input,
+  .compact-stack .form-select {
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+
+  .menu-name-id-row {
+    grid-template-columns: 1.45fr 0.75fr;
   }
 
   .checkout-two-col {
@@ -2882,10 +3165,10 @@
   .toast-error { border-left: 4px solid var(--danger); }
   .toast-info { border-left: 4px solid var(--gold); }
 
-  /* Menu Detail & Customizer Modal (Tap-to-Detail Scrollable) */
+  /* Menu Detail & Customizer Modal (Compact Single-Screen Fit) */
   .modal-detail-card {
-    max-width: 540px;
-    max-height: 88vh;
+    max-width: 490px;
+    max-height: 92vh;
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
@@ -2894,9 +3177,9 @@
 
   .detail-top-stage {
     position: relative;
-    height: 205px;
+    height: 155px;
     flex-shrink: 0;
-    background: radial-gradient(circle at center, rgba(201, 110, 66, 0.16), #0E0A08 78%);
+    background: radial-gradient(circle at center, rgba(201, 110, 66, 0.14), #0E0A08 78%);
     overflow: hidden;
   }
 
@@ -2904,7 +3187,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(14, 10, 8, 0.56) 0%, transparent 36%, rgba(14, 10, 8, 0.92) 100%);
+    background: linear-gradient(180deg, rgba(14, 10, 8, 0.42) 0%, transparent 45%, rgba(14, 10, 8, 0.72) 100%);
     pointer-events: none;
     z-index: 1;
   }
@@ -2977,41 +3260,41 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: contrast(1.08) saturate(0.86) brightness(0.88) sepia(0.14);
   }
 
   .detail-media-slot .drink-fallback-svg {
-    width: 130px;
-    height: 130px;
+    width: 105px;
+    height: 105px;
   }
 
   .detail-content-body {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding-top: 16px;
+    gap: 10px;
+    padding-top: 12px;
   }
 
   .detail-title-row {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
 
   .detail-title {
-    font-size: clamp(1.65rem, 2.8vw, 2.15rem);
-    line-height: 1.1;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.2;
     color: var(--text-ivory);
   }
 
   .detail-score-pill {
-    padding: 4px 10px;
+    padding: 3px 9px;
     border-radius: 999px;
     background: rgba(201, 110, 66, 0.16);
     border: 1px solid rgba(201, 110, 66, 0.36);
     color: #FF9C7B;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     font-weight: 700;
     white-space: nowrap;
   }
@@ -3020,17 +3303,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
 
   .stars-lg svg {
-    width: 17px;
-    height: 17px;
+    width: 15px;
+    height: 15px;
     color: var(--terracotta-bright);
   }
 
   .detail-highlight-price {
-    font-size: 1.28rem;
+    font-size: 1.12rem;
     font-weight: 700;
     color: var(--terracotta-bright);
     font-variant-numeric: tabular-nums;
@@ -3039,46 +3322,54 @@
   .detail-flavor-box {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-soft);
-    border-radius: var(--radius-md);
-    padding: 14px 16px;
+    border-radius: 12px;
+    padding: 10px 12px;
   }
 
   .detail-flavor-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 8px;
+    gap: 8px;
+    margin-bottom: 4px;
     flex-wrap: wrap;
   }
 
   .detail-cup-std {
-    padding: 3px 9px;
+    padding: 2px 8px;
     border-radius: 999px;
     background: rgba(214, 168, 124, 0.14);
     border: 1px solid rgba(214, 168, 124, 0.3);
     color: var(--gold-bright);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 600;
   }
 
   .detail-desc-text {
-    font-size: 0.87rem;
+    font-size: 0.8rem;
     color: var(--text-sand);
-    line-height: 1.55;
+    line-height: 1.45;
   }
 
   .customizer-section {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 10px;
     margin-top: 2px;
+  }
+
+  .customizer-section .field-group {
+    gap: 4px;
+  }
+
+  .customizer-section .field-group span {
+    font-size: 0.74rem;
   }
 
   .option-grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 8px;
   }
 
   .option-grid-2 {
@@ -3086,18 +3377,18 @@
   }
 
   .option-pill {
-    padding: 11px 10px;
-    min-height: 52px;
-    border-radius: 12px;
+    padding: 7px 8px;
+    min-height: 40px;
+    border-radius: 10px;
     background: var(--bg-main);
     border: 1px solid var(--border-soft);
     color: var(--text-sand);
-    font-size: 0.82rem;
+    font-size: 0.77rem;
     font-weight: 600;
     cursor: pointer;
     text-align: center;
     transition: var(--transition);
-    line-height: 1.25;
+    line-height: 1.2;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3106,10 +3397,10 @@
 
   .option-pill small {
     display: block;
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     font-weight: 500;
-    opacity: 0.8;
-    margin-top: 3px;
+    opacity: 0.82;
+    margin-top: 2px;
   }
 
   .option-pill:hover {
@@ -3179,6 +3470,12 @@
   }
 
   /* Responsive Breakpoints */
+  @media (max-width: 1080px) {
+    .menu-cards-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 960px) {
     .nav-links,
     .nav-order-cta {
@@ -3193,11 +3490,14 @@
     .about-grid,
     .showcase-grid,
     .signature-spotlight-grid,
-    .menu-board-grid,
     .ambience-grid,
     .checkout-two-col,
     .engagement-grid {
       grid-template-columns: 1fr;
+    }
+
+    .menu-cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .showcase-thumbs {
@@ -3225,6 +3525,7 @@
   @media (max-width: 600px) {
     .cards-grid-3,
     .cards-grid-4,
+    .menu-cards-grid,
     .signature-carousel,
     .parchment-grid,
     .assurance-strip,
@@ -3932,6 +4233,20 @@
     </div>
   </div>
 
+  <!-- Universal Client Simulation Mode Bar -->
+  <div id="clientPreviewBar" class="client-preview-bar hidden" role="region" aria-label="Mode Simulasi Klien">
+    <div class="container client-preview-inner">
+      <div class="client-preview-msg">
+        <span class="client-sim-pill">SIMULASI KLIEN AKTIF</span>
+        <span id="clientPreviewLabel">Sedang mencoba tampilan klien.</span>
+      </div>
+      <div class="client-preview-actions">
+        <a href="/client-setup.html" class="btn btn-outline btn-sm" id="btnBackToClientSetup">Ubah Setup</a>
+        <button type="button" class="btn btn-gold btn-sm" id="btnResetClientPreview">Reset ke Default</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Safe Preview Mode Notice (hanya muncul jika dibuka di luar Google Apps Script) -->
   <div id="previewBanner" class="preview-banner hidden" role="status">
     <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -4301,7 +4616,7 @@
 
         <div class="category-pills" id="categoryPills"></div>
 
-        <div class="menu-board-grid" id="catalogGrid">
+        <div class="menu-cards-grid" id="catalogGrid">
           <div class="skeleton-card"></div>
           <div class="skeleton-card"></div>
           <div class="skeleton-card"></div>
@@ -5418,7 +5733,7 @@
 
   <!-- MODAL TAMBAH / EDIT MENU (ADMIN) -->
   <div class="modal-overlay hidden" id="menuFormModal">
-    <div class="modal-card">
+    <div class="modal-card modal-compact-form">
       <div class="modal-header">
         <h3 id="menuModalTitle">Tambah Menu Baru</h3>
         <button type="button" class="icon-btn" id="btnCloseMenuModal" aria-label="Tutup">
@@ -5428,16 +5743,18 @@
           </svg>
         </button>
       </div>
-      <form id="menuAdminForm" class="modal-body stack-form" onsubmit="event.preventDefault();">
+      <form id="menuAdminForm" class="modal-body stack-form compact-stack" onsubmit="event.preventDefault();">
         <input type="hidden" id="mnuIsEdit" value="false">
-        <label class="field-group">
-          <span>ID Menu (Otomatis)</span>
-          <input type="text" id="mnuId" class="form-input" readonly>
-        </label>
-        <label class="field-group">
-          <span>Nama Menu *</span>
-          <input type="text" id="mnuNama" class="form-input" required>
-        </label>
+        <div class="two-col-row menu-name-id-row">
+          <label class="field-group">
+            <span>Nama Menu *</span>
+            <input type="text" id="mnuNama" class="form-input" placeholder="Contoh: Caramel Latte" required>
+          </label>
+          <label class="field-group">
+            <span>ID Menu (Otomatis)</span>
+            <input type="text" id="mnuId" class="form-input" readonly>
+          </label>
+        </div>
         <div class="two-col-row">
           <label class="field-group">
             <span>Kategori *</span>
@@ -5454,10 +5771,6 @@
             <input type="number" id="mnuHarga" class="form-input" min="1000" step="500" required>
           </label>
         </div>
-        <label class="field-group">
-          <span>Komposisi / Deskripsi *</span>
-          <textarea id="mnuKomposisi" class="form-input" rows="2" required></textarea>
-        </label>
         <div class="three-col-row">
           <label class="field-group">
             <span>Rating (1.0 - 5.0)</span>
@@ -5478,6 +5791,10 @@
             </select>
           </label>
         </div>
+        <label class="field-group">
+          <span>Komposisi / Deskripsi *</span>
+          <textarea id="mnuKomposisi" class="form-input" rows="2" placeholder="Espresso 30 ml + Susu 150 ml..." required></textarea>
+        </label>
         <input type="hidden" id="mnuGambar">
         <div class="wl-menu-upload-panel">
           <div class="wl-source-tabs" id="mnuImgSourceTabs">
@@ -5794,6 +6111,19 @@
   var DEFAULT_WALLPAPER_BASE = 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/';
   var DEFAULT_BRAND_LOGO_URL = DEFAULT_WALLPAPER_BASE + 'logo-coffee-shop.jpg';
   var CLIENT_CFG = window.LORVYN_CLIENT_CONFIG || {};
+  var isClientPreviewMode = false;
+  try {
+    var previewRaw = localStorage.getItem('lorvyn_client_preview_cfg');
+    if (previewRaw) {
+      var parsedPreview = JSON.parse(previewRaw);
+      if (parsedPreview && parsedPreview.brand) {
+        CLIENT_CFG = parsedPreview;
+        isClientPreviewMode = true;
+      }
+    }
+  } catch (e) {
+    // Abaikan jika storage tidak tersedia
+  }
   var CLIENT_BRAND = CLIENT_CFG.brand || {};
   var CLIENT_THEME = CLIENT_CFG.theme || {};
   var CLIENT_ASSETS = CLIENT_CFG.assets || {};
@@ -6204,7 +6534,33 @@
 
   function applySettingsToDom(s) {
     if (!s) return;
+    if (isClientPreviewMode) {
+      s = Object.assign({}, s, {
+        NAMA_TOKO: CLIENT_BRAND.name || s.NAMA_TOKO,
+        BRAND_SUBTITLE: CLIENT_BRAND.subtitle || s.BRAND_SUBTITLE,
+        LOGO_URL: CLIENT_BRAND.logoUrl || s.LOGO_URL,
+        WARNA_UTAMA: CLIENT_THEME.primary || s.WARNA_UTAMA,
+        WARNA_AKSEN: CLIENT_THEME.accent || s.WARNA_AKSEN,
+        WARNA_LATAR: CLIENT_THEME.background || s.WARNA_LATAR,
+        TAGLINE_HERO: CLIENT_BRAND.taglineHero || s.TAGLINE_HERO,
+        SUBJUDUL_HERO: CLIENT_BRAND.subjudulHero || s.SUBJUDUL_HERO,
+        FOTO_BG_HERO: CLIENT_ASSETS.heroBg || s.FOTO_BG_HERO,
+        FOTO_HERO: CLIENT_ASSETS.heroPhoto || s.FOTO_HERO,
+        FOTO_ABOUT: CLIENT_ASSETS.aboutPhoto || s.FOTO_ABOUT,
+        FOTO_INTERIOR: CLIENT_ASSETS.lounge1 || s.FOTO_INTERIOR,
+        FOTO_LOUNGE_2: CLIENT_ASSETS.lounge2 || s.FOTO_LOUNGE_2,
+        FOTO_LOUNGE_3: CLIENT_ASSETS.lounge3 || s.FOTO_LOUNGE_3,
+        FOTO_CTA: CLIENT_ASSETS.ctaPhoto || s.FOTO_CTA,
+        URL_VIDEO_SIGNATURE: CLIENT_ASSETS.signatureVideoUrl || s.URL_VIDEO_SIGNATURE
+      });
+    }
     state.settings = s;
+    if ($('clientPreviewBar')) {
+      $('clientPreviewBar').classList.toggle('hidden', !isClientPreviewMode);
+      if (isClientPreviewMode && $('clientPreviewLabel')) {
+        $('clientPreviewLabel').textContent = 'Menampilkan simulasi bisnis: ' + (s.NAMA_TOKO || 'Klien Baru');
+      }
+    }
     var brand = s.NAMA_TOKO || 'Roast & Brew Coffee';
     var subBrand = s.BRAND_SUBTITLE || 'ARTISAN ROASTERY & ESPRESSO BAR';
     var jamBuka = s.JAM_OPERASIONAL || 'Setiap Hari, 08:00 - 22:00 WIB';
@@ -6735,29 +7091,40 @@
 
   function renderMenuBoardRow(item) {
     var isFav = isFavoriteMenu(item.id);
-    var starIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
     var heartIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"></path></svg>';
-    var plusIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
     var bestBadge = isBestSellerMenu(item) ? '<span class="best-seller-ribbon">Best Seller</span>' : '';
 
-    return '<article class="menu-board-item" data-menu-id="' + escapeHtml(item.id) + '">' +
-      '<div class="menu-board-thumb">' +
+    var schema = getCustomizerSchemaForCategory(item.kategori, item.nama);
+    var optSmall = (schema.sizes && schema.sizes[0]) ? schema.sizes[0] : { value: 'Regular', label: 'Reguler', fee: 0 };
+    var optLarge = (schema.sizes && schema.sizes.length > 1) ? schema.sizes[schema.sizes.length - 1] : { value: 'Large', label: 'Large', fee: 5000 };
+    var basePrice = Number(item.harga) || 0;
+    var sizeTitle = (schema.sizeLabel && schema.sizeLabel.indexOf('Porsi') !== -1) ? 'Porsi' : 'Size';
+
+    return '<article class="menu-card-pro" data-menu-id="' + escapeHtml(item.id) + '" data-base-price="' + basePrice + '" data-sel-size="' + escapeHtml(optSmall.value) + '" data-sel-fee="' + (optSmall.fee || 0) + '" data-qty="1">' +
+      '<div class="menu-card-media">' +
       buildMenuMediaHtml(item) +
-      '<button type="button" class="board-fav-btn' + (isFav ? ' is-fav' : '') + '" data-action="toggle-fav" data-id="' + escapeHtml(item.id) + '" title="Simpan Favorit" aria-label="Favorit ' + escapeHtml(item.nama) + '">' + heartIcon + '</button>' +
-      '</div>' +
-      '<div class="menu-board-info">' +
-      '<div class="menu-board-top">' +
-      '<span class="board-cat-tag">' + escapeHtml(item.kategori) + '</span>' +
       bestBadge +
-      '<span class="rating-pill-sm">' + starIcon + ' ' + Number(item.rating || 4.8).toFixed(1) + '</span>' +
+      '<button type="button" class="card-fav-btn' + (isFav ? ' is-fav' : '') + '" data-action="toggle-fav" data-id="' + escapeHtml(item.id) + '" title="Simpan Favorit" aria-label="Favorit ' + escapeHtml(item.nama) + '">' + heartIcon + '</button>' +
       '</div>' +
+      '<div class="menu-card-head">' +
       '<h3>' + escapeHtml(item.nama) + '</h3>' +
-      '<p>' + escapeHtml(item.komposisi) + '</p>' +
-      '<div class="menu-board-bottom">' +
-      '<span class="drink-price">' + formatRupiah(item.harga) + '</span>' +
-      '<span class="board-tap-hint">Ketuk untuk racik</span>' +
-      '<button type="button" class="add-circle-btn" data-action="add-to-cart" data-id="' + escapeHtml(item.id) + '" title="Tambah ke Keranjang" aria-label="Tambah ' + escapeHtml(item.nama) + '">' + plusIcon + '</button>' +
+      '<span class="menu-card-price">' + formatRupiah(basePrice) + '</span>' +
       '</div>' +
+      '<p class="menu-card-desc">' + escapeHtml(item.komposisi) + '</p>' +
+      '<div class="menu-card-size-row">' +
+      '<span class="menu-card-size-label">' + escapeHtml(sizeTitle) + '</span>' +
+      '<div class="menu-card-sizes">' +
+      '<button type="button" class="card-size-pill active" data-action="card-size" data-size="' + escapeHtml(optSmall.value) + '" data-fee="' + (optSmall.fee || 0) + '">' + escapeHtml(optSmall.label) + '</button>' +
+      '<button type="button" class="card-size-pill" data-action="card-size" data-size="' + escapeHtml(optLarge.value) + '" data-fee="' + (optLarge.fee || 0) + '">' + escapeHtml(optLarge.label) + '</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="menu-card-actions">' +
+      '<div class="card-qty-pill">' +
+      '<button type="button" class="card-qty-btn" data-action="card-qty-dec" aria-label="Kurangi">-</button>' +
+      '<span class="card-qty-val">1</span>' +
+      '<button type="button" class="card-qty-btn" data-action="card-qty-inc" aria-label="Tambah">+</button>' +
+      '</div>' +
+      '<button type="button" class="card-add-btn" data-action="card-quick-add" data-id="' + escapeHtml(item.id) + '">+ Keranjang</button>' +
       '</div>' +
       '</article>';
   }
@@ -9884,6 +10251,17 @@
       $('menuSection').scrollIntoView({ behavior: 'smooth' });
     });
 
+    if ($('btnResetClientPreview')) {
+      $('btnResetClientPreview').addEventListener('click', function () {
+        try {
+          localStorage.removeItem('lorvyn_client_preview_cfg');
+        } catch (err) {
+          // Abaikan
+        }
+        window.location.href = '/';
+      });
+    }
+
     // Delegasi tombol Add to Cart, Favorit & Klik Kartu Detail Menu pada Storefront
     $('storefrontView').addEventListener('click', function (e) {
       var favBtn = e.target.closest('[data-action="toggle-fav"]');
@@ -9891,12 +10269,68 @@
         toggleFavoriteMenu(favBtn.getAttribute('data-id'));
         return;
       }
+      var sizeBtn = e.target.closest('[data-action="card-size"]');
+      if (sizeBtn) {
+        var cardEl = sizeBtn.closest('.menu-card-pro');
+        if (cardEl) {
+          var pills = cardEl.querySelectorAll('[data-action="card-size"]');
+          for (var p = 0; p < pills.length; p++) pills[p].classList.remove('active');
+          sizeBtn.classList.add('active');
+          var feeVal = Number(sizeBtn.getAttribute('data-fee')) || 0;
+          var baseP = Number(cardEl.getAttribute('data-base-price')) || 0;
+          cardEl.setAttribute('data-sel-size', sizeBtn.getAttribute('data-size') || 'Regular');
+          cardEl.setAttribute('data-sel-fee', String(feeVal));
+          var priceEl = cardEl.querySelector('.menu-card-price');
+          if (priceEl) priceEl.textContent = formatRupiah(baseP + feeVal);
+        }
+        return;
+      }
+      var qtyDecBtn = e.target.closest('[data-action="card-qty-dec"]');
+      if (qtyDecBtn) {
+        var cardDec = qtyDecBtn.closest('.menu-card-pro');
+        if (cardDec) {
+          var curDec = Math.max(1, (parseInt(cardDec.getAttribute('data-qty'), 10) || 1) - 1);
+          cardDec.setAttribute('data-qty', String(curDec));
+          var valDec = cardDec.querySelector('.card-qty-val');
+          if (valDec) valDec.textContent = String(curDec);
+        }
+        return;
+      }
+      var qtyIncBtn = e.target.closest('[data-action="card-qty-inc"]');
+      if (qtyIncBtn) {
+        var cardInc = qtyIncBtn.closest('.menu-card-pro');
+        if (cardInc) {
+          var curInc = Math.min(20, (parseInt(cardInc.getAttribute('data-qty'), 10) || 1) + 1);
+          cardInc.setAttribute('data-qty', String(curInc));
+          var valInc = cardInc.querySelector('.card-qty-val');
+          if (valInc) valInc.textContent = String(curInc);
+        }
+        return;
+      }
+      var quickAddBtn = e.target.closest('[data-action="card-quick-add"]');
+      if (quickAddBtn) {
+        var cardAdd = quickAddBtn.closest('.menu-card-pro');
+        var qId = quickAddBtn.getAttribute('data-id');
+        if (cardAdd) {
+          addToCart(qId, {
+            size: cardAdd.getAttribute('data-sel-size') || 'Regular',
+            sizeFee: Number(cardAdd.getAttribute('data-sel-fee')) || 0,
+            qty: parseInt(cardAdd.getAttribute('data-qty'), 10) || 1
+          });
+          cardAdd.setAttribute('data-qty', '1');
+          var resetVal = cardAdd.querySelector('.card-qty-val');
+          if (resetVal) resetVal.textContent = '1';
+        } else {
+          addToCart(qId, null);
+        }
+        return;
+      }
       var addBtn = e.target.closest('[data-action="add-to-cart"]');
       if (addBtn) {
         addToCart(addBtn.getAttribute('data-id'), null);
         return;
       }
-      var drinkCard = e.target.closest('.drink-card[data-menu-id], .sig-editorial-card[data-menu-id], .menu-board-item[data-menu-id]');
+      var drinkCard = e.target.closest('.drink-card[data-menu-id], .sig-editorial-card[data-menu-id], .menu-card-pro[data-menu-id]');
       if (drinkCard) {
         openMenuDetailModal(drinkCard.getAttribute('data-menu-id'));
         return;

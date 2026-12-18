@@ -25,6 +25,20 @@
     </div>
   </div>
 
+  <!-- Universal Client Simulation Mode Bar -->
+  <div id="clientPreviewBar" class="client-preview-bar hidden" role="region" aria-label="Mode Simulasi Klien">
+    <div class="container client-preview-inner">
+      <div class="client-preview-msg">
+        <span class="client-sim-pill">SIMULASI KLIEN AKTIF</span>
+        <span id="clientPreviewLabel">Sedang mencoba tampilan klien.</span>
+      </div>
+      <div class="client-preview-actions">
+        <a href="/client-setup.html" class="btn btn-outline btn-sm" id="btnBackToClientSetup">Ubah Setup</a>
+        <button type="button" class="btn btn-gold btn-sm" id="btnResetClientPreview">Reset ke Default</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Safe Preview Mode Notice (hanya muncul jika dibuka di luar Google Apps Script) -->
   <div id="previewBanner" class="preview-banner hidden" role="status">
     <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -394,7 +408,7 @@
 
         <div class="category-pills" id="categoryPills"></div>
 
-        <div class="menu-board-grid" id="catalogGrid">
+        <div class="menu-cards-grid" id="catalogGrid">
           <div class="skeleton-card"></div>
           <div class="skeleton-card"></div>
           <div class="skeleton-card"></div>
@@ -1511,7 +1525,7 @@
 
   <!-- MODAL TAMBAH / EDIT MENU (ADMIN) -->
   <div class="modal-overlay hidden" id="menuFormModal">
-    <div class="modal-card">
+    <div class="modal-card modal-compact-form">
       <div class="modal-header">
         <h3 id="menuModalTitle">Tambah Menu Baru</h3>
         <button type="button" class="icon-btn" id="btnCloseMenuModal" aria-label="Tutup">
@@ -1521,16 +1535,18 @@
           </svg>
         </button>
       </div>
-      <form id="menuAdminForm" class="modal-body stack-form" onsubmit="event.preventDefault();">
+      <form id="menuAdminForm" class="modal-body stack-form compact-stack" onsubmit="event.preventDefault();">
         <input type="hidden" id="mnuIsEdit" value="false">
-        <label class="field-group">
-          <span>ID Menu (Otomatis)</span>
-          <input type="text" id="mnuId" class="form-input" readonly>
-        </label>
-        <label class="field-group">
-          <span>Nama Menu *</span>
-          <input type="text" id="mnuNama" class="form-input" required>
-        </label>
+        <div class="two-col-row menu-name-id-row">
+          <label class="field-group">
+            <span>Nama Menu *</span>
+            <input type="text" id="mnuNama" class="form-input" placeholder="Contoh: Caramel Latte" required>
+          </label>
+          <label class="field-group">
+            <span>ID Menu (Otomatis)</span>
+            <input type="text" id="mnuId" class="form-input" readonly>
+          </label>
+        </div>
         <div class="two-col-row">
           <label class="field-group">
             <span>Kategori *</span>
@@ -1547,10 +1563,6 @@
             <input type="number" id="mnuHarga" class="form-input" min="1000" step="500" required>
           </label>
         </div>
-        <label class="field-group">
-          <span>Komposisi / Deskripsi *</span>
-          <textarea id="mnuKomposisi" class="form-input" rows="2" required></textarea>
-        </label>
         <div class="three-col-row">
           <label class="field-group">
             <span>Rating (1.0 - 5.0)</span>
@@ -1571,6 +1583,10 @@
             </select>
           </label>
         </div>
+        <label class="field-group">
+          <span>Komposisi / Deskripsi *</span>
+          <textarea id="mnuKomposisi" class="form-input" rows="2" placeholder="Espresso 30 ml + Susu 150 ml..." required></textarea>
+        </label>
         <input type="hidden" id="mnuGambar">
         <div class="wl-menu-upload-panel">
           <div class="wl-source-tabs" id="mnuImgSourceTabs">

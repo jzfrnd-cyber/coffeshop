@@ -6,20 +6,19 @@
   <title>Universal Client Setup — LORVYN Digital F&amp;B Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="/client-config.js"></script>
   <style>
     :root {
       --bg: #0E0A08;
       --surface: #17110E;
-      --surface-2: #1E1612;
       --border: rgba(214, 168, 124, 0.22);
       --gold: #D6A87C;
       --accent: #C96E42;
-      --cream: #FFF9F4;
-      --sand: #BFA898;
-      --font-serif: 'Playfair Display', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --cream: #FAF5EF;
+      --sand: #D4C6B8;
+      --muted: #A49486;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     * { box-sizing: border-box; }
     body {
@@ -27,95 +26,131 @@
       font-family: var(--font-sans);
       background: radial-gradient(circle at top right, rgba(201, 110, 66, 0.14), transparent 40%), var(--bg);
       color: var(--cream);
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
     }
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(14, 10, 8, 0.94);
+      background: rgba(14, 10, 8, 0.95);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .brand-title {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
     .brand-title strong {
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
       color: var(--gold);
     }
     .brand-title span {
+      display: block;
       font-size: 0.72rem;
-      color: var(--sand);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      color: var(--muted);
     }
     .container {
-      max-width: 1280px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 24px 20px 60px;
+    }
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 760px) {
+      .steps-strip { grid-template-columns: 1fr; }
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #140E0B;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-card strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--cream);
+      margin-bottom: 2px;
+    }
+    .step-card span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--sand);
     }
     .hero-box {
       background: linear-gradient(135deg, rgba(214, 168, 124, 0.1), rgba(201, 110, 66, 0.08));
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 24px;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
     .hero-box h1 {
-      margin: 0 0 6px;
-      font-family: var(--font-serif);
-      font-size: 1.85rem;
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      font-weight: 800;
       color: var(--cream);
     }
     .hero-box p {
       margin: 0;
       color: var(--sand);
-      max-width: 720px;
-      font-size: 0.92rem;
+      max-width: 680px;
+      font-size: 0.85rem;
     }
     .preset-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
     }
     .preset-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       text-align: left;
       color: var(--cream);
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
     .preset-btn:hover { border-color: var(--gold); transform: translateY(-2px); }
     .preset-btn.active {
       border-color: var(--gold);
-      background: linear-gradient(145deg, rgba(214, 168, 124, 0.18), rgba(201, 110, 66, 0.12));
+      background: linear-gradient(145deg, rgba(214, 168, 124, 0.2), rgba(201, 110, 66, 0.12));
     }
-    .preset-btn strong { display: block; font-size: 0.95rem; margin-bottom: 4px; color: var(--gold); }
-    .preset-btn span { font-size: 0.78rem; color: var(--sand); display: block; }
+    .preset-btn strong { display: block; font-size: 0.9rem; margin-bottom: 3px; color: var(--gold); font-weight: 700; }
+    .preset-btn span { font-size: 0.75rem; color: var(--sand); display: block; }
     .layout-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 24px;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 22px;
       align-items: start;
     }
     @media (max-width: 960px) {
@@ -124,76 +159,115 @@
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 20px;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
     }
     .panel h2 {
-      margin: 0 0 14px;
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
       color: var(--gold);
       border-bottom: 1px solid rgba(214, 168, 124, 0.14);
-      padding-bottom: 10px;
+      padding-bottom: 8px;
     }
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
     @media (max-width: 640px) {
-      .two-col { grid-template-columns: 1fr; }
+      .two-col, .three-col { grid-template-columns: 1fr; }
     }
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 5px;
+      margin-bottom: 12px;
     }
     .field label {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--sand);
       font-weight: 600;
     }
-    .field input, .field textarea, .field select {
+    .field input, .field select {
       width: 100%;
       background: #100B09;
       border: 1px solid rgba(214, 168, 124, 0.25);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       color: var(--cream);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
     }
-    .field textarea { min-height: 92px; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
-    .field input:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
-    .hint { font-size: 0.74rem; color: #9E8878; }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--gold); }
+    .hint { font-size: 0.72rem; color: var(--muted); }
+    .cat-editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cat-editor-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    @media (max-width: 640px) {
+      .cat-editor-row { grid-template-columns: 1fr 1fr; }
+    }
+    .cat-editor-row input, .cat-editor-row select {
+      width: 100%;
+      background: #100B09;
+      border: 1px solid rgba(214, 168, 124, 0.24);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.8rem;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
+      gap: 7px;
+      padding: 9px 15px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
     .btn:hover { opacity: 0.92; transform: translateY(-1px); }
     .btn-gold { background: var(--gold); color: #160F0B; }
     .btn-accent { background: var(--accent); color: var(--cream); }
     .btn-outline { background: transparent; border-color: var(--border); color: var(--cream); }
-    .actions-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .sticky-right { position: sticky; top: 82px; }
+    .btn-sm { padding: 6px 12px; font-size: 0.76rem; }
+    .btn-danger-sm {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(217, 100, 89, 0.16);
+      border: 1px solid rgba(217, 100, 89, 0.4);
+      color: #FF9F96;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .sticky-right { position: sticky; top: 76px; }
     .preview-card {
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
-      padding: 20px;
-      margin-bottom: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
       background: #0E0A08;
     }
     .preview-top {
@@ -202,27 +276,28 @@
       align-items: center;
       gap: 10px;
       border-bottom: 1px solid rgba(255,255,255,0.08);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }
     .preview-eyebrow {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       border: 1px solid currentColor;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .preview-cats {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin: 12px 0;
+      margin: 10px 0;
     }
     .preview-cat-chip {
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.72rem;
       border: 1px solid rgba(255,255,255,0.16);
@@ -230,12 +305,12 @@
     }
     .code-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
     .code-tab {
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       background: transparent;
       border: 1px solid var(--border);
       color: var(--sand);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
     }
     .code-tab.active { background: var(--gold); color: #160F0B; border-color: var(--gold); font-weight: 700; }
@@ -243,13 +318,13 @@
       background: #090605;
       border: 1px solid rgba(214, 168, 124, 0.2);
       border-radius: 12px;
-      padding: 14px;
-      max-height: 360px;
+      padding: 12px;
+      max-height: 280px;
       overflow: auto;
-      font-size: 0.76rem;
-      line-height: 1.5;
+      font-size: 0.74rem;
+      line-height: 1.45;
       color: #F4E6D8;
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -260,9 +335,9 @@
       background: #1C1410;
       border: 1px solid var(--gold);
       color: var(--cream);
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       box-shadow: 0 12px 30px rgba(0,0,0,0.45);
       opacity: 0;
       pointer-events: none;
@@ -276,144 +351,150 @@
 <body>
   <header class="topbar">
     <div class="brand-title">
-      <strong>LORVYN UNIVERSAL F&amp;B ENGINE</strong>
-      <span>Client Setup Generator &bull; White Label Builder</span>
+      <strong>LORVYN UNIVERSAL CLIENT SETUP</strong>
+      <span>Sesuaikan Web App untuk Coffee Shop, Restoran, Tea/Boba, Bakery, atau Franchise</span>
     </div>
     <div class="actions-row">
-      <a href="/" class="btn btn-outline">&larr; Kembali ke Aplikasi</a>
-      <button type="button" class="btn btn-gold" id="btnTopDownloadConfig">Unduh client-config.js</button>
+      <a href="/" class="btn btn-outline btn-sm">&larr; Kembali ke Web App</a>
+      <button type="button" class="btn btn-outline btn-sm" id="btnResetPreviewSetup">Reset ke Default</button>
+      <button type="button" class="btn btn-accent btn-sm" id="btnTopLaunchPreview">Uji Langsung di Web App &rarr;</button>
     </div>
   </header>
 
   <main class="container">
+    <section class="steps-strip">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <div>
+          <strong>Pilih Jenis Bisnis Klien</strong>
+          <span>Klik salah satu preset di bawah (Coffee Shop, Restoran, Boba, Bakery, Franchise).</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <div>
+          <strong>Klik "Uji Langsung di Web App"</strong>
+          <span>Browser langsung membuka web app dengan warna, nama toko, &amp; kategori klien pilihan Anda.</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <div>
+          <strong>Unduh `client-config.js`</strong>
+          <span>Jika sudah cocok, unduh file konfigurasi untuk dipasang ke project pembeli tanpa ubah kode inti.</span>
+        </div>
+      </div>
+    </section>
+
     <section class="hero-box">
       <div>
-        <h1>Siapkan Web App Untuk Klien Apa Saja</h1>
+        <h1>Generator &amp; Uji Coba Universal Client</h1>
         <p>
-          Pembeli tidak perlu menyentuh kode inti aplikasi (<code>index.html</code>, <code>css.html</code>, <code>js.html</code>, <code>code.gs</code>).
-          Pilih preset bisnis di bawah, sesuaikan URL Apps Script &amp; identitas toko klien, lalu unduh <code>client-config.js</code> &amp; <code>manifest.json</code>.
+          Semua teks, warna, logo, dan kategori menu otomatis berubah mengikuti preset yang Anda pilih — tanpa mengedit kode aplikasi.
         </p>
       </div>
       <div class="actions-row">
-        <button type="button" class="btn btn-accent" id="btnApplyLocalPreview">Uji di Browser Ini</button>
+        <button type="button" class="btn btn-accent" id="btnLaunchClientPreview">Simpan &amp; Uji Langsung di Web App &rarr;</button>
+        <button type="button" class="btn btn-gold" id="btnTopDownloadConfig">Unduh client-config.js</button>
       </div>
     </section>
 
     <section class="preset-grid" id="presetGrid">
       <button type="button" class="preset-btn active" data-preset="coffee">
         <strong>Coffee Shop &amp; Roastery</strong>
-        <span>Tema Dark Espresso &bull; Coffee Based, Iced, Non-Coffee, Tea, Snack</span>
+        <span>Coffee Based, Iced, Non-Coffee, Tea, Snack</span>
       </button>
       <button type="button" class="preset-btn" data-preset="restaurant">
         <strong>Restoran / Rumah Makan</strong>
-        <span>Tema Warm Bistro &bull; Makanan Utama, Paket Hemat, Lauk, Minuman</span>
+        <span>Hidangan Utama, Paket Hemat, Lauk, Minuman</span>
       </button>
       <button type="button" class="preset-btn" data-preset="tea-boba">
         <strong>Tea &amp; Boba Franchise</strong>
-        <span>Tema Matcha &amp; Cream &bull; Boba Series, Milk Tea, Fruit Tea, Topping</span>
+        <span>Brown Sugar Boba, Milk Tea, Fruit Tea, Snack</span>
       </button>
       <button type="button" class="preset-btn" data-preset="bakery">
         <strong>Bakery &amp; Artisan Pastry</strong>
-        <span>Tema Brioche Gold &bull; Croissant, Artisan Cake, Sourdough, Minuman</span>
+        <span>Croissant, Bread, Cakes, Coffee Pairing</span>
       </button>
       <button type="button" class="preset-btn" data-preset="franchise">
         <strong>Outlet Franchise Universal</strong>
-        <span>Tema Onyx Gold &bull; Best Seller, Paket Combo, Menu Utama, Add-on</span>
+        <span>Best Seller, Paket Combo, Drinks, Side Dish</span>
       </button>
     </section>
 
     <div class="layout-grid">
       <div>
         <div class="panel">
-          <h2>1. Koneksi Backend Google Apps Script Klien</h2>
-          <div class="field">
-            <label for="cfgGasUrl">URL Web App Google Apps Script (/exec)</label>
-            <input type="url" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec">
-            <span class="hint">Setiap klien memiliki Google Sheets &amp; URL /exec masing-masing agar database &amp; PIN tidak bercampur.</span>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h2>2. Identitas Brand &amp; Palet Warna</h2>
+          <h2>1. Identitas Toko &amp; Palet Warna</h2>
           <div class="two-col">
             <div class="field">
               <label for="cfgBrandName">Nama Bisnis / Toko</label>
               <input type="text" id="cfgBrandName">
             </div>
             <div class="field">
-              <label for="cfgBrandSubtitle">Sub-Brand / Lokasi</label>
+              <label for="cfgBrandSubtitle">Sub-Brand / Tagline Kecil</label>
               <input type="text" id="cfgBrandSubtitle">
             </div>
           </div>
           <div class="two-col">
             <div class="field">
-              <label for="cfgEyebrow">Hero Eyebrow Pill</label>
+              <label for="cfgEyebrow">Label Atas Hero</label>
               <input type="text" id="cfgEyebrow">
             </div>
             <div class="field">
-              <label for="cfgSealText">Teks Medallion Stamp</label>
+              <label for="cfgSealText">Teks Stempel Medali Hero</label>
               <input type="text" id="cfgSealText">
             </div>
           </div>
           <div class="field">
-            <label for="cfgTaglineHero">Judul Hero Utama</label>
+            <label for="cfgTaglineHero">Judul Besar Halaman Depan</label>
             <input type="text" id="cfgTaglineHero">
           </div>
           <div class="field">
-            <label for="cfgSubjudulHero">Deskripsi Hero</label>
+            <label for="cfgSubjudulHero">Deskripsi Singkat Halaman Depan</label>
             <input type="text" id="cfgSubjudulHero">
           </div>
-          <div class="two-col">
+          <div class="three-col">
             <div class="field">
-              <label for="cfgLogoUrl">URL Logo / Icon Brand</label>
-              <input type="text" id="cfgLogoUrl">
-            </div>
-            <div class="field">
-              <label for="cfgSigVideo">URL Video Signature (MP4 / YouTube)</label>
-              <input type="text" id="cfgSigVideo" placeholder="Kosongkan untuk Motion Product Reel otomatis">
-            </div>
-          </div>
-          <div class="two-col">
-            <div class="field">
-              <label for="cfgPrimary">Warna Utama (Primary)</label>
+              <label for="cfgPrimary">Warna Utama</label>
               <input type="color" id="cfgPrimary" value="#D6A87C">
             </div>
             <div class="field">
-              <label for="cfgAccent">Warna Aksen Tombol (Accent)</label>
+              <label for="cfgAccent">Warna Tombol Aksen</label>
               <input type="color" id="cfgAccent" value="#C96E42">
             </div>
-          </div>
-          <div class="field">
-            <label for="cfgBg">Warna Latar Belakang (Background)</label>
-            <input type="color" id="cfgBg" value="#0E0A08">
+            <div class="field">
+              <label for="cfgBg">Warna Latar Belakang</label>
+              <input type="color" id="cfgBg" value="#0E0A08">
+            </div>
           </div>
         </div>
 
         <div class="panel">
-          <h2>3. Teks Seksi &amp; Daftar Kategori Dinamis</h2>
+          <h2>2. Daftar Kategori &amp; Mode Pilihan Pembeli</h2>
+          <p class="hint" style="margin:0 0 10px;">
+            Setiap kategori otomatis mengatur pilihan ukuran &amp; racikan (contoh: <strong>Makanan</strong> menampilkan <em>Porsi &amp; Level Pedas</em>, <strong>Boba</strong> menampilkan <em>Topping Boba &amp; Es</em>).
+          </p>
+          <div id="catEditorList" class="cat-editor-list"></div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnAddCategoryRow">+ Tambah Kategori</button>
+        </div>
+
+        <div class="panel">
+          <h2>3. Koneksi Database Klien, Video &amp; Nama Aplikasi APK</h2>
+          <div class="field">
+            <label for="cfgGasUrl">URL Database Google Apps Script Klien (/exec)</label>
+            <input type="url" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec">
+            <span class="hint">Biarkan bawaan jika sekadar menguji tampilan di browser.</span>
+          </div>
           <div class="two-col">
             <div class="field">
-              <label for="cfgSigKicker">Kicker Section Signature</label>
-              <input type="text" id="cfgSigKicker">
-            </div>
-            <div class="field">
-              <label for="cfgSigTitle">Judul Section Signature</label>
+              <label for="cfgSigTitle">Judul Seksi Signature</label>
               <input type="text" id="cfgSigTitle">
             </div>
-          </div>
-          <div class="two-col">
             <div class="field">
-              <label for="cfgCatKicker">Kicker Katalog Menu</label>
-              <input type="text" id="cfgCatKicker">
-            </div>
-            <div class="field">
-              <label for="cfgCatTitle">Judul Katalog Menu</label>
+              <label for="cfgCatTitle">Judul Seksi Katalog Menu</label>
               <input type="text" id="cfgCatTitle">
             </div>
-          </div>
-          <div class="field">
-            <label for="cfgRibbonText">Teks Artisan Ribbon (Pemisah)</label>
-            <input type="text" id="cfgRibbonText">
           </div>
           <div class="two-col">
             <div class="field">
@@ -421,37 +502,28 @@
               <input type="text" id="cfgCtaTitle">
             </div>
             <div class="field">
-              <label for="cfgCtaButton">Teks Tombol Order Utama</label>
+              <label for="cfgCtaButton">Teks Tombol Order</label>
               <input type="text" id="cfgCtaButton">
             </div>
           </div>
-          <div class="field">
-            <label for="cfgCategoriesText">Daftar Kategori Menu (Format 1 baris: Nama Kategori | Label | icon | grup_customizer)</label>
-            <textarea id="cfgCategoriesText"></textarea>
-            <span class="hint">Pilihan icon: <code>coffee</code>, <code>iced</code>, <code>milk</code>, <code>tea</code>, <code>food</code>. Pilihan grup_customizer: <code>coffee</code>, <code>iced</code>, <code>noncoffee</code>, <code>tea</code>, <code>boba</code>, <code>food</code>.</span>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h2>4. Media &amp; Pengaturan Manifest PWA / APK</h2>
           <div class="two-col">
             <div class="field">
-              <label for="cfgManifestShort">Short Name Aplikasi / APK</label>
+              <label for="cfgSigVideo">URL Video Produk Signature (Opsional)</label>
+              <input type="text" id="cfgSigVideo" placeholder="Kosongkan untuk Motion Reel otomatis">
+            </div>
+            <div class="field">
+              <label for="cfgLogoUrl">URL Logo Brand</label>
+              <input type="text" id="cfgLogoUrl">
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="cfgManifestShort">Nama Singkat Aplikasi / APK</label>
               <input type="text" id="cfgManifestShort" value="Roast &amp; Brew">
             </div>
             <div class="field">
-              <label for="cfgManifestDesc">Deskripsi PWA Manifest</label>
+              <label for="cfgManifestDesc">Deskripsi APK (Manifest)</label>
               <input type="text" id="cfgManifestDesc" value="Aplikasi pemesanan digital F&amp;B &amp; kasir real-time">
-            </div>
-          </div>
-          <div class="two-col">
-            <div class="field">
-              <label for="cfgHeroPhoto">URL Foto Utama Hero</label>
-              <input type="text" id="cfgHeroPhoto">
-            </div>
-            <div class="field">
-              <label for="cfgHeroBg">URL Foto Background Hero</label>
-              <input type="text" id="cfgHeroBg">
             </div>
           </div>
         </div>
@@ -461,18 +533,18 @@
         <div class="preview-card" id="livePreviewCard">
           <div class="preview-top">
             <div>
-              <strong id="prevName" style="font-family:var(--font-serif); font-size:1.15rem;">Roast &amp; Brew Coffee</strong>
-              <div id="prevSub" style="font-size:0.7rem; letter-spacing:0.12em; opacity:0.75;">ARTISAN ROASTERY</div>
+              <strong id="prevName" style="font-size:1.05rem;">Roast &amp; Brew Coffee</strong>
+              <div id="prevSub" style="font-size:0.7rem; opacity:0.78;">ARTISAN ROASTERY</div>
             </div>
-            <span id="prevSealBadge" style="font-size:0.68rem; border:1px solid; padding:4px 9px; border-radius:999px;">SEAL</span>
+            <span id="prevSealBadge" style="font-size:0.65rem; border:1px solid; padding:3px 8px; border-radius:999px;">SEAL</span>
           </div>
           <span class="preview-eyebrow" id="prevEyebrow">FRESHLY BREWED</span>
-          <h3 id="prevHeroTitle" style="font-family:var(--font-serif); font-size:1.4rem; margin:0 0 8px;">Unlock a Superior Taste</h3>
-          <p id="prevHeroSub" style="font-size:0.82rem; opacity:0.82; margin:0 0 12px;"></p>
+          <h3 id="prevHeroTitle" style="font-size:1.25rem; margin:0 0 6px;">Unlock a Superior Taste</h3>
+          <p id="prevHeroSub" style="font-size:0.8rem; opacity:0.84; margin:0 0 10px;"></p>
           <div class="preview-cats" id="prevCats"></div>
-          <div class="actions-row" style="margin-top:14px;">
-            <span class="btn" id="prevPrimaryBtn">Pesan Sekarang</span>
-            <span style="font-size:0.75rem; opacity:0.78;" id="prevSigTitle">Racikan Andalan</span>
+          <div class="actions-row" style="margin-top:12px;">
+            <span class="btn btn-sm" id="prevPrimaryBtn">Pesan Sekarang</span>
+            <span style="font-size:0.74rem; opacity:0.8;" id="prevSigTitle">Racikan Andalan</span>
           </div>
         </div>
 
@@ -483,8 +555,8 @@
           </div>
           <pre class="code-out" id="codeOutputBox"></pre>
           <div class="actions-row">
-            <button type="button" class="btn btn-gold" id="btnDownloadActiveFile">Unduh File Ini</button>
-            <button type="button" class="btn btn-outline" id="btnCopyActiveCode">Salin Kode</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btnDownloadActiveFile">Unduh client-config.js</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnCopyActiveCode">Salin Kode</button>
           </div>
         </div>
       </div>
@@ -496,6 +568,11 @@
   <script>
     (function () {
       var existing = window.LORVYN_CLIENT_CONFIG || {};
+      try {
+        var savedSim = localStorage.getItem('lorvyn_client_preview_cfg');
+        if (savedSim) existing = JSON.parse(savedSim);
+      } catch (e) {}
+
       var PRESETS = {
         coffee: {
           nichePreset: 'coffee',
@@ -593,7 +670,7 @@
         bakery: {
           nichePreset: 'bakery',
           brand: {
-            name: 'Maison Dorée Bakery',
+            name: 'Maison Doree Bakery',
             subtitle: 'ARTISAN CROISSANT, SOURDOUGH & CAFE',
             eyebrow: 'FRESHLY BAKED EVERY MORNING',
             sealText: 'MAISON DOREE \u2022 ARTISAN BAKERY \u2022',
@@ -656,6 +733,9 @@
 
       var activePresetKey = existing.nichePreset || 'coffee';
       var activeCodeTab = 'config';
+      var currentCategories = Array.isArray(existing.categories) && existing.categories.length
+        ? existing.categories
+        : PRESETS.coffee.categories;
 
       function $(id) { return document.getElementById(id); }
 
@@ -667,24 +747,43 @@
         showToast._t = setTimeout(function () { el.classList.remove('show'); }, 3000);
       }
 
-      function categoriesToText(list) {
-        return (list || []).map(function (c) {
-          return [c.key, c.label || c.key, c.icon || 'coffee', c.group || 'coffee'].join(' | ');
-        }).join('\n');
+      function renderCategoryRows() {
+        var listEl = $('catEditorList');
+        listEl.innerHTML = currentCategories.map(function (c, idx) {
+          return '<div class="cat-editor-row" data-cat-idx="' + idx + '">' +
+            '<input type="text" class="cat-name-input" value="' + String(c.label || c.key || '').replace(/"/g, '&quot;') + '" placeholder="Nama Kategori">' +
+            '<select class="cat-icon-select">' +
+            '<option value="coffee"' + (c.icon === 'coffee' ? ' selected' : '') + '>Ikon: Kopi</option>' +
+            '<option value="iced"' + (c.icon === 'iced' ? ' selected' : '') + '>Ikon: Es / Boba</option>' +
+            '<option value="milk"' + (c.icon === 'milk' ? ' selected' : '') + '>Ikon: Susu / Cream</option>' +
+            '<option value="tea"' + (c.icon === 'tea' ? ' selected' : '') + '>Ikon: Teh / Segar</option>' +
+            '<option value="food"' + (c.icon === 'food' ? ' selected' : '') + '>Ikon: Makanan</option>' +
+            '</select>' +
+            '<select class="cat-group-select">' +
+            '<option value="coffee"' + (c.group === 'coffee' ? ' selected' : '') + '>Racikan: Kopi</option>' +
+            '<option value="iced"' + (c.group === 'iced' ? ' selected' : '') + '>Racikan: Es Signature</option>' +
+            '<option value="boba"' + (c.group === 'boba' ? ' selected' : '') + '>Racikan: Boba &amp; Topping</option>' +
+            '<option value="noncoffee"' + (c.group === 'noncoffee' ? ' selected' : '') + '>Racikan: Non-Kopi</option>' +
+            '<option value="tea"' + (c.group === 'tea' ? ' selected' : '') + '>Racikan: Teh &amp; Soda</option>' +
+            '<option value="food"' + (c.group === 'food' ? ' selected' : '') + '>Racikan: Makanan &amp; Pedas</option>' +
+            '</select>' +
+            '<button type="button" class="btn-danger-sm" data-del-cat="' + idx + '" title="Hapus Kategori">&times;</button>' +
+            '</div>';
+        }).join('');
       }
 
-      function parseCategoriesText(txt) {
-        return String(txt || '').split(/\r?\n/).map(function (line) {
-          return line.trim();
-        }).filter(Boolean).map(function (line) {
-          var parts = line.split('|').map(function (p) { return p.trim(); });
-          return {
-            key: parts[0] || 'Menu',
-            label: parts[1] || parts[0] || 'Menu',
-            icon: parts[2] || 'coffee',
-            group: parts[3] || 'coffee'
-          };
-        });
+      function readCategoriesFromEditor() {
+        var rows = $('catEditorList').querySelectorAll('.cat-editor-row');
+        var list = [];
+        for (var i = 0; i < rows.length; i++) {
+          var nameVal = rows[i].querySelector('.cat-name-input').value.trim();
+          var iconVal = rows[i].querySelector('.cat-icon-select').value;
+          var groupVal = rows[i].querySelector('.cat-group-select').value;
+          if (nameVal) {
+            list.push({ key: nameVal, label: nameVal, icon: iconVal, group: groupVal });
+          }
+        }
+        return list.length ? list : PRESETS.coffee.categories;
       }
 
       function applyDataToForm(cfg) {
@@ -705,22 +804,19 @@
         $('cfgPrimary').value = t.primary || '#D6A87C';
         $('cfgAccent').value = t.accent || '#C96E42';
         $('cfgBg').value = t.background || '#0E0A08';
-        $('cfgSigKicker').value = l.signatureKicker || p.labels.signatureKicker;
         $('cfgSigTitle').value = l.signatureTitle || p.labels.signatureTitle;
-        $('cfgCatKicker').value = l.catalogKicker || p.labels.catalogKicker;
         $('cfgCatTitle').value = l.catalogTitle || p.labels.catalogTitle;
-        $('cfgRibbonText').value = l.ribbonText || p.labels.ribbonText;
         $('cfgCtaTitle').value = l.ctaTitle || p.labels.ctaTitle;
         $('cfgCtaButton').value = l.ctaButton || p.labels.ctaButton;
-        $('cfgCategoriesText').value = categoriesToText(cfg.categories || p.categories);
         $('cfgManifestShort').value = cfg.manifestShort || p.manifestShort;
         $('cfgManifestDesc').value = cfg.manifestDesc || p.manifestDesc;
-        $('cfgHeroPhoto').value = a.heroPhoto || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg';
-        $('cfgHeroBg').value = a.heroBg || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-barista-brew.jpg';
+        currentCategories = Array.isArray(cfg.categories) && cfg.categories.length ? cfg.categories : p.categories;
+        renderCategoryRows();
       }
 
       function buildConfigObjectFromForm() {
         var baseAssets = existing.assets || {};
+        var p = PRESETS[activePresetKey] || PRESETS.coffee;
         return {
           gasApiUrl: $('cfgGasUrl').value.trim(),
           nichePreset: activePresetKey,
@@ -739,24 +835,24 @@
             background: $('cfgBg').value
           },
           labels: {
-            signatureKicker: $('cfgSigKicker').value.trim(),
-            signatureTitle: $('cfgSigTitle').value.trim(),
-            ribbonText: $('cfgRibbonText').value.trim(),
-            catalogKicker: $('cfgCatKicker').value.trim(),
-            catalogTitle: $('cfgCatTitle').value.trim(),
+            signatureKicker: p.labels.signatureKicker,
+            signatureTitle: $('cfgSigTitle').value.trim() || p.labels.signatureTitle,
+            ribbonText: p.labels.ribbonText,
+            catalogKicker: p.labels.catalogKicker,
+            catalogTitle: $('cfgCatTitle').value.trim() || p.labels.catalogTitle,
             searchPlaceholder: 'Cari menu, varian, atau bahan...',
-            ctaTitle: $('cfgCtaTitle').value.trim(),
-            ctaButton: $('cfgCtaButton').value.trim()
+            ctaTitle: $('cfgCtaTitle').value.trim() || p.labels.ctaTitle,
+            ctaButton: $('cfgCtaButton').value.trim() || 'Pesan Sekarang'
           },
-          categories: parseCategoriesText($('cfgCategoriesText').value),
+          categories: readCategoriesFromEditor(),
           assets: {
-            heroBg: $('cfgHeroBg').value.trim(),
-            heroPhoto: $('cfgHeroPhoto').value.trim(),
+            heroBg: baseAssets.heroBg || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-barista-brew.jpg',
+            heroPhoto: baseAssets.heroPhoto || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg',
             aboutPhoto: baseAssets.aboutPhoto || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg',
             lounge1: baseAssets.lounge1 || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-dark-amber.jpg',
             lounge2: baseAssets.lounge2 || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-bar-counter.jpg',
             lounge3: baseAssets.lounge3 || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/lounge-velvet-sofa.jpg',
-            ctaPhoto: $('cfgHeroPhoto').value.trim(),
+            ctaPhoto: baseAssets.ctaPhoto || 'https://lorvyn-coffeshop.vercel.app/assets/wallpaper/hero-latte-croissant.jpg',
             signatureVideoUrl: $('cfgSigVideo').value.trim()
           }
         };
@@ -771,7 +867,7 @@
       }
 
       function buildManifestJsonText(cfg) {
-        var manifestObj = {
+        return JSON.stringify({
           id: '/?source=pwa',
           name: cfg.brand.name + ' — Digital Order & Menu',
           short_name: $('cfgManifestShort').value.trim() || cfg.brand.name.slice(0, 12),
@@ -792,8 +888,7 @@
             { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
             { src: '/icons/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
           ]
-        };
-        return JSON.stringify(manifestObj, null, 2) + '\n';
+        }, null, 2) + '\n';
       }
 
       function renderLivePreviewAndCode() {
@@ -812,16 +907,27 @@
         $('prevHeroSub').textContent = cfg.brand.subjudulHero;
         $('prevPrimaryBtn').textContent = cfg.labels.ctaButton || 'Pesan Sekarang';
         $('prevPrimaryBtn').style.background = cfg.theme.accent;
-        $('prevPrimaryBtn').style.color = '#FFF9F4';
+        $('prevPrimaryBtn').style.color = '#FAF5EF';
         $('prevSigTitle').textContent = cfg.labels.signatureTitle;
 
         $('prevCats').innerHTML = cfg.categories.map(function (c) {
-          return '<span class="preview-cat-chip" style="border-color:' + cfg.theme.primary + '44;">' + c.label + '</span>';
+          return '<span class="preview-cat-chip" style="border-color:' + cfg.theme.primary + '55;">' + c.label + '</span>';
         }).join('');
 
         $('codeOutputBox').textContent = activeCodeTab === 'config'
           ? buildClientConfigJsText(cfg)
           : buildManifestJsonText(cfg);
+      }
+
+      function launchLiveClientPreview() {
+        var cfg = buildConfigObjectFromForm();
+        try {
+          localStorage.setItem('lorvyn_client_preview_cfg', JSON.stringify(cfg));
+          if (cfg.gasApiUrl && cfg.gasApiUrl.indexOf('https://script.google.com/') === 0) {
+            localStorage.setItem('rb_gas_api_url', cfg.gasApiUrl);
+          }
+        } catch (e) {}
+        window.location.href = '/?clientPreview=1';
       }
 
       function downloadTextFile(filename, content, mime) {
@@ -855,8 +961,31 @@
             assets: existing.assets
           });
           renderLivePreviewAndCode();
-          showToast('Preset "' + p.brand.name + '" dimuat!');
+          showToast('Preset "' + p.brand.name + '" dimuat! Klik "Uji Langsung di Web App" untuk melihat hasilnya.');
         });
+      });
+
+      $('catEditorList').addEventListener('input', renderLivePreviewAndCode);
+      $('catEditorList').addEventListener('change', renderLivePreviewAndCode);
+      $('catEditorList').addEventListener('click', function (e) {
+        var delBtn = e.target.closest('[data-del-cat]');
+        if (!delBtn) return;
+        currentCategories = readCategoriesFromEditor();
+        var idx = parseInt(delBtn.getAttribute('data-del-cat'), 10);
+        if (currentCategories.length > 1) {
+          currentCategories.splice(idx, 1);
+          renderCategoryRows();
+          renderLivePreviewAndCode();
+        } else {
+          showToast('Minimal harus ada 1 kategori menu.');
+        }
+      });
+
+      $('btnAddCategoryRow').addEventListener('click', function () {
+        currentCategories = readCategoriesFromEditor();
+        currentCategories.push({ key: 'Menu Baru', label: 'Menu Baru', icon: 'coffee', group: 'coffee' });
+        renderCategoryRows();
+        renderLivePreviewAndCode();
       });
 
       document.querySelectorAll('.code-tab').forEach(function (tab) {
@@ -869,8 +998,21 @@
         });
       });
 
-      document.querySelectorAll('input, textarea').forEach(function (el) {
+      document.querySelectorAll('input').forEach(function (el) {
         el.addEventListener('input', renderLivePreviewAndCode);
+      });
+
+      $('btnLaunchClientPreview').addEventListener('click', launchLiveClientPreview);
+      $('btnTopLaunchPreview').addEventListener('click', launchLiveClientPreview);
+      $('btnResetPreviewSetup').addEventListener('click', function () {
+        try { localStorage.removeItem('lorvyn_client_preview_cfg'); } catch (e) {}
+        activePresetKey = 'coffee';
+        document.querySelectorAll('[data-preset]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-preset') === 'coffee');
+        });
+        applyDataToForm(window.LORVYN_CLIENT_CONFIG || PRESETS.coffee);
+        renderLivePreviewAndCode();
+        showToast('Simulasi direset ke default Roast & Brew Coffee.');
       });
 
       $('btnTopDownloadConfig').addEventListener('click', function () {
@@ -892,14 +1034,10 @@
           });
         }
       });
-      $('btnApplyLocalPreview').addEventListener('click', function () {
-        var url = $('cfgGasUrl').value.trim();
-        if (url && url.indexOf('https://script.google.com/') === 0) {
-          try { localStorage.setItem('rb_gas_api_url', url); } catch (e) {}
-        }
-        showToast('URL GAS disimpan lokal. Unduh & pasang client-config.js di folder pwa/ untuk mengubah brand permanen.');
-      });
 
+      document.querySelectorAll('[data-preset]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-preset') === activePresetKey);
+      });
       applyDataToForm(existing);
       renderLivePreviewAndCode();
     })();
