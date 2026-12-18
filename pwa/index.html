@@ -4761,52 +4761,140 @@
     scroll-snap-align: start;
   }
 
-  /* 2. 100% Uncropped Studio Framing for Menu Cards & Detail Modal */
+  /* 2. Full Edge-to-Edge Studio Photos (Zero Kotak/Pillarbox Gelap, Dekat & Utuh) */
   .menu-card-media {
-    background: radial-gradient(circle at 50% 44%, #2B2018 0%, #150F0B 72%, #0D0906 100%) !important;
-    padding: 8px !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: #140E0B !important;
+    padding: 0 !important;
+    border: 0 !important;
+    aspect-ratio: 1 / 1.04 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    display: block;
   }
 
   .menu-card-media img {
     width: 100% !important;
     height: 100% !important;
-    object-fit: contain !important;
-    object-position: center center !important;
-    border-radius: 10px;
-    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.48)) brightness(1.03) contrast(1.04) !important;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    object-fit: cover !important;
+    object-position: center 42% !important;
+    border-radius: 0 !important;
+    filter: brightness(1.03) contrast(1.04) !important;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .menu-card-pro:hover .menu-card-media img,
   .menu-card:hover .menu-card-media img {
-    transform: scale(1.04) translateY(-2px);
+    transform: scale(1.05);
   }
 
   .detail-top-stage {
-    height: 230px !important;
-    background: radial-gradient(circle at 50% 52%, #2F2219 0%, #16100C 66%, #0D0907 100%) !important;
+    position: relative;
+    height: 260px !important;
+    background: #140E0B !important;
     border-bottom: 1px solid rgba(214, 168, 124, 0.16);
+    overflow: hidden;
+  }
+
+  .detail-top-stage::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 54px;
+    background: linear-gradient(180deg, transparent 0%, rgba(18, 13, 10, 0.92) 100%);
+    pointer-events: none;
+    z-index: 1;
   }
 
   .detail-media-slot {
     width: 100%;
     height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px 20px 10px;
+    padding: 0 !important;
+    display: block;
   }
 
   .detail-media-slot img {
     width: 100% !important;
     height: 100% !important;
-    max-height: 204px;
-    object-fit: contain !important;
-    object-position: center center !important;
-    border-radius: 12px;
-    filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.58)) brightness(1.04) !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center 42% !important;
+    border-radius: 0 !important;
+    filter: brightness(1.04) contrast(1.04) !important;
+  }
+
+  /* Spacious & Readable Pop-up Typography */
+  .detail-content-body {
+    padding: 16px 22px 20px !important;
+    gap: 12px !important;
+  }
+
+  .detail-title {
+    font-size: 1.5rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .detail-highlight-price {
+    font-size: 1.32rem !important;
+  }
+
+  .detail-subtab-btn {
+    padding: 10px 14px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .customizer-section {
+    gap: 12px !important;
+  }
+
+  .customizer-section .field-group > span {
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .option-pill {
+    padding: 10px 8px !important;
+    font-size: 0.85rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .option-pill small {
+    font-size: 0.74rem !important;
+    margin-top: 2px;
+    display: block;
+    opacity: 0.86;
+  }
+
+  /* Equal Height Cozy Lounge & Story Reel (Anti-Terpotong) */
+  .ambience-grid {
+    align-items: stretch !important;
+  }
+
+  .ambience-card,
+  .video-reel-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+  }
+
+  .ambience-photo,
+  .video-reel-stage {
+    height: 340px !important;
+    flex-shrink: 0;
+  }
+
+  .ambience-caption {
+    flex: 1 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .video-reel-bar {
+    flex: 1 !important;
+    align-items: center !important;
   }
 
   /* 3. Pop-up Detail Menu: Header Compact & Segmented Sub-Menu Toggle */
@@ -5013,14 +5101,14 @@
   .sig-glace-hero-slot {
     position: relative;
     width: 100%;
-    max-width: 340px;
-    height: 320px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    max-width: 300px;
+    aspect-ratio: 3 / 4;
+    height: auto;
+    display: block;
     border-radius: 22px;
-    padding: 14px;
-    background: radial-gradient(circle at 50% 56%, rgba(214, 168, 124, 0.14) 0%, rgba(16, 11, 8, 0.38) 70%, transparent 100%);
+    padding: 0;
+    background: #140E0B;
+    box-shadow: 0 26px 52px rgba(0, 0, 0, 0.62);
     overflow: hidden;
   }
 
@@ -5028,11 +5116,10 @@
   .sig-glace-hero-slot video {
     width: 100%;
     height: 100%;
-    object-fit: contain !important;
-    object-position: center center !important;
-    border-radius: 16px;
-    filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.65));
-    animation: sigGlaceFloat 7s ease-in-out infinite alternate;
+    object-fit: cover !important;
+    object-position: center 42% !important;
+    border-radius: 22px;
+    animation: sigGlaceFloat 7.5s ease-in-out infinite alternate;
     will-change: transform;
   }
 
@@ -5107,11 +5194,230 @@
 
   .sig-thumb-btn img {
     width: 100%;
-    height: 62px;
-    object-fit: contain;
-    border-radius: 8px;
+    height: 66px;
+    object-fit: cover;
+    object-position: center 40%;
+    border-radius: 9px;
     background: #120C09;
-    padding: 3px;
+    padding: 0;
+  }
+
+  /* Native-Style Mobile Bottom Navigation Bar */
+  .mobile-bottom-nav {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      padding-bottom: 76px !important;
+    }
+
+    /* Upper Header Mobile Anti-Terpotong: Bersih & Proporsional */
+    .navbar-inner {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      gap: 6px !important;
+    }
+
+    .brand-link {
+      min-width: 0;
+      flex: 1;
+      gap: 8px !important;
+    }
+
+    .brand-text {
+      font-size: 0.94rem !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.56rem !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-crest-emblem {
+      width: 38px !important;
+      height: 38px !important;
+    }
+
+    #btnQuickOrder,
+    #btnNavSearch,
+    #btnOpenCart,
+    #btnOpenAdmin {
+      display: none !important;
+    }
+
+    .nav-actions {
+      gap: 5px !important;
+      flex-shrink: 0;
+    }
+
+    .locale-pill {
+      padding: 5px 8px !important;
+      font-size: 0.72rem !important;
+    }
+
+    .mobile-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 960;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: center;
+      background: rgba(16, 11, 8, 0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(214, 168, 124, 0.24);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .mob-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: transparent;
+      border: 0;
+      color: var(--text-sand);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 4px 2px;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.16s ease;
+    }
+
+    .mob-nav-item:active {
+      transform: scale(0.92);
+    }
+
+    .mob-nav-item svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .mob-nav-item.active {
+      color: var(--gold-bright);
+    }
+
+    .mob-nav-icon-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .mob-nav-badge {
+      position: absolute;
+      top: -5px;
+      right: -9px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: #FFF8F0;
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-cart-bar {
+      bottom: 68px !important;
+    }
+
+    .active-order-bar {
+      bottom: 70px !important;
+    }
+
+    .category-pills {
+      position: sticky;
+      top: 62px;
+      z-index: 25;
+      background: rgba(14, 10, 8, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 8px 4px;
+      margin: 0 -4px 12px;
+      border-bottom: 1px solid rgba(214, 168, 124, 0.14);
+    }
+
+    .menu-card-pro {
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+      padding: 9px !important;
+      gap: 7px !important;
+    }
+
+    .menu-card-pro .menu-card-media {
+      aspect-ratio: 1 / 1 !important;
+      border-radius: 12px !important;
+    }
+
+    .menu-card-pro .menu-card-head {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 2px !important;
+    }
+
+    .menu-card-pro .menu-card-head h3 {
+      font-size: 0.88rem !important;
+      line-height: 1.22 !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .menu-card-pro .menu-card-price {
+      font-size: 0.88rem !important;
+    }
+
+    .menu-card-pro .menu-card-desc {
+      font-size: 0.72rem !important;
+      line-height: 1.38 !important;
+      min-height: 2.7em;
+    }
+
+    .menu-card-pro .menu-card-size-label {
+      display: none !important;
+    }
+
+    .menu-card-pro .menu-card-sizes {
+      width: 100%;
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px !important;
+    }
+
+    .menu-card-pro .card-size-pill {
+      padding: 5px 4px !important;
+      font-size: 0.7rem !important;
+      text-align: center;
+    }
+
+    .menu-card-pro .menu-card-actions {
+      margin-top: auto;
+      flex-direction: column !important;
+      gap: 6px !important;
+    }
+
+    .menu-card-pro .card-qty-pill {
+      width: 100%;
+      justify-content: space-between !important;
+    }
+
+    .menu-card-pro .card-add-btn {
+      width: 100% !important;
+      padding: 8px 6px !important;
+      font-size: 0.76rem !important;
+    }
   }
 
   .sig-thumb-label {
@@ -7393,6 +7699,33 @@
     <button type="button" class="btn btn-gold btn-sm" id="btnMobileCartCheckout">Checkout</button>
   </div>
 
+  <!-- NATIVE-STYLE MOBILE BOTTOM NAVIGATION BAR -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Navigasi Cepat Mobile">
+    <button type="button" class="mob-nav-item active" data-mob-nav="heroSection">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
+      <span data-i18n="navHome">Beranda</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-mob-nav="popularSection">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      <span data-i18n="navPop">Populer</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-mob-nav="menuSection">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path></svg>
+      <span data-i18n="navMenu">Menu</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-mob-nav="cart">
+      <span class="mob-nav-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span class="mob-nav-badge hidden" id="mobileNavCartBadge">0</span>
+      </span>
+      <span data-i18n="mobNavCart">Keranjang</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-mob-nav="admin">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      <span>Admin</span>
+    </button>
+  </nav>
+
   <!-- CUSTOM TOAST CONTAINER -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
@@ -7609,6 +7942,7 @@
       navLounge: 'Lounge',
       navAbout: 'Tentang',
       navReviews: 'Ulasan',
+      mobNavCart: 'Keranjang',
       quickOrder: 'Pesan Sekarang',
       heroExplore: 'Jelajahi Menu',
       heroStory: 'Kisah Kami',
@@ -7664,6 +7998,7 @@
       navLounge: 'Lounge',
       navAbout: 'About',
       navReviews: 'Reviews',
+      mobNavCart: 'Cart',
       quickOrder: 'Order Now',
       heroExplore: 'Explore Menu',
       heroStory: 'Our Story',
@@ -7757,7 +8092,6 @@
     ['Air', 'Water'],
     ['Gula Aren', 'Palm Sugar'],
     ['Gula', 'Sugar'],
-    ['Es', 'Ice'],
     ['Kentang', 'Potato'],
     ['Saus', 'Sauce'],
     ['Tersedia', 'Available'],
@@ -7772,6 +8106,103 @@
     ['Tunai', 'Cash']
   ];
 
+  var FULL_UI_EN_MAP = [
+    // Testimoni bawaan
+    ['Barista profesional dan biji kopi berkualitas premium. Roast & Brew tidak pernah mengecewakan.', 'Professional baristas and premium quality coffee beans. Roast & Brew never disappoints.'],
+    ['Setiap kunjungan selalu memuaskan. Pemesanan dari meja sangat cepat dan baristanya ramah.', 'Every visit is always satisfying. Table ordering is super fast and the baristas are friendly.'],
+    ['Kopi terbaik yang pernah saya coba! Rasa caramel cappuccino-nya seimbang dan suasananya sangat nyaman.', 'The best coffee I have ever tried! The caramel cappuccino is perfectly balanced and the ambiance is so cozy.'],
+    // 4 Assurances
+    ['Pesanan siap antar cepat', 'Fast order & delivery service'],
+    ['Pembayaran Praktis', 'Seamless Payments'],
+    ['QRIS, Tunai & Transfer Bank', 'QRIS, Cash, Online Pay & Bank Transfer'],
+    ['Racikan Fleksibel', 'Flexible Customization'],
+    ['Atur ukuran, gula & add-on', 'Customize size, sugar & add-ons'],
+    ['Layanan Ramah', 'Warm Hospitality'],
+    ['Barista siap bantu setiap hari', 'Baristas ready to serve every day'],
+    // Cozy Lounge & Story Reel
+    ['Bagikan & Link Promo', 'Share & Promo Link'],
+    ['Sudut lampu amber gantung hangat & bar La Marzocco untuk bekerja santai, meeting privat, dan menikmati seduhan.', 'Warm hanging amber lamps & La Marzocco bar for relaxed work, private meetings, and artisan brews.'],
+    ['Nikmati aroma ekstraksi espresso segar, etalase croissant hangat, dan interaksi langsung di meja bar modern.', 'Enjoy fresh espresso aroma, warm croissant display, and direct interaction at our modern bar counter.'],
+    ['Sofa kulit hangat di bawah pencahayaan lembut untuk fokus berkarya sambil ditemani kopi spesialti.', 'Warm leather sofas under soft lighting to stay focused while enjoying specialty coffee.'],
+    ['Ekstraksi 30 ml espresso arabika kaya crema keemasan', '30 ml Arabica espresso extraction rich in golden crema'],
+    ['Perpaduan micro-foam lembut dengan croissant panggang harian', 'Silky micro-foam paired with freshly baked daily croissants'],
+    ['Racikan 20 menu rekomendasi café siap saji tanpa antre', '20 curated café signature items ready without queuing'],
+    ['Pencahayaan lembut untuk momen santai maupun bekerja produktif', 'Soft ambient lighting for relaxing moments or productive work'],
+    ['Pesan langsung dari HP, bayar instan & lacak status racikan', 'Order directly from your phone, pay instantly & track live status'],
+    ['Jeda', 'Pause'],
+    ['Putar', 'Play'],
+    // Footer
+    ['Tautan Cepat', 'Quick Links'],
+    ['Beranda', 'Home'],
+    ['Katalog Menu', 'Menu Catalog'],
+    ['Tentang Kami', 'About Us'],
+    ['Ulasan Pelanggan', 'Customer Reviews'],
+    ['Kategori Menu', 'Menu Categories'],
+    ['Dapatkan info racikan musiman dan promo spesial langsung ke email Anda.', 'Get seasonal brews and exclusive promos delivered straight to your inbox.'],
+    ['Masukkan email Anda...', 'Enter your email...'],
+    ['Jam Buka:', 'Open Hours:'],
+    ['Setiap Hari', 'Open Daily'],
+    // Admin Topbar, KPI, Tabs, Analytics, QRIS, Promos, Reports & Settings
+    ['Notifikasi Suara: Aktif', 'Sound Alert: ON'],
+    ['Notifikasi Suara: Mati', 'Sound Alert: OFF'],
+    ['transaksi hari ini', 'orders today'],
+    ['Menunggu / Diproses / Siap', 'Pending / Brewing / Ready'],
+    ['cup/item terjual', 'cups/items sold'],
+    ['Subscriber aktif', 'Active subscribers'],
+    ['Semua Status', 'All Status'],
+    ['Semua Kategori', 'All Categories'],
+    ['Cari ID order, nama, meja, alamat...', 'Search order ID, name, table, address...'],
+    ['Cari nama/kode menu...', 'Search menu name/code...'],
+    ['30 Hari Terakhir', 'Last 30 Days'],
+    ['7 Hari Terakhir', 'Last 7 Days'],
+    ['Hari Ini', 'Today'],
+    ['Semua Waktu', 'All Time'],
+    ['Segarkan Grafik', 'Refresh Charts'],
+    ['Grafik Tren Omzet Harian', 'Daily Revenue Trend Chart'],
+    ['Menu Terlaris Pilihan Konsumen', 'Top Selling Customer Favorites'],
+    ['Distribusi Jenis Layanan', 'Order Service Breakdown'],
+    ['Distribusi Metode Pembayaran', 'Payment Method Breakdown'],
+    ['item terjual', 'items sold'],
+    ['terjual', 'sold'],
+    ['Konfigurasi Kode QRIS Merchant Toko', 'Store Merchant QRIS Configuration'],
+    ['Generator Kode QRIS Tagihan Kasir', 'Cashier Bill QRIS Generator'],
+    ['Masukkan', 'Enter'],
+    ['agar sistem otomatis menyisipkan nominal pesanan pelanggan, atau unggah foto gambar QRIS Merchant toko Anda.', 'so the system automatically embeds the exact order amount, or upload your store Merchant QRIS image.'],
+    ['Buat kode QRIS siap scan untuk diberikan langsung kepada pelanggan di meja atau dikirim ke WhatsApp.', 'Generate a scannable QRIS code to show at the table or send via WhatsApp.'],
+    ['Nominal Tagihan (Rp)', 'Bill Amount (IDR)'],
+    ['Catatan / Meja (Opsional)', 'Note / Table (Optional)'],
+    ['Buat & Pratinjau Kode QRIS', 'Generate & Preview QRIS Code'],
+    ['Unggah Foto QRIS', 'Upload QRIS Photo'],
+    ['Hapus Foto', 'Remove Photo'],
+    ['Simpan Konfigurasi QRIS Toko', 'Save Store QRIS Settings'],
+    ['Foto QRIS tersimpan', 'Saved QRIS photo'],
+    ['Tagihan', 'Bill'],
+    ['Buat Kampanye & Link Promosi', 'Create Promo Campaign & Link'],
+    ['Daftar Link Promosi Aktif', 'Active Promo Links'],
+    ['Generator Deep-Link Menu Spesifik', 'Specific Menu Deep-Link Generator'],
+    ['Studio Video Promosi Sosmed', 'Social Media Promo Video Studio'],
+    ['Simpan & Buat Link Promosi', 'Save & Create Promo Link'],
+    ['Salin Link Menu', 'Copy Menu Link'],
+    ['Putar Pratinjau', 'Play Preview'],
+    ['Render & Unduh Video', 'Render & Download Video'],
+    ['Salin Caption & Link Promosi', 'Copy Caption & Promo Link'],
+    ['Laporan Penjualan & Export CSV', 'Sales Report & CSV Export'],
+    ['Tampilkan Laporan', 'Show Report'],
+    ['Export CSV', 'Export CSV'],
+    ['Pengaturan Identitas & Toko (White Label)', 'Store Identity & White-Label Settings'],
+    ['Simpan Pengaturan', 'Save Settings'],
+    ['Moderasi Ulasan Pelanggan', 'Customer Review Moderation'],
+    ['Daftar Newsletter Subscriber', 'Newsletter Subscribers List'],
+    ['Alamat:', 'Address:'],
+    ['Catatan:', 'Note:'],
+    ['Verifikasi Bayar', 'Payment Verification'],
+    ['Menunggu', 'Pending'],
+    ['Diproses', 'Brewing'],
+    ['Siap', 'Ready'],
+    ['Selesai', 'Completed'],
+    ['Batal', 'Cancelled']
+  ];
+
   function trDynamicText(rawText) {
     var txt = String(rawText || '');
     if (state.lang !== 'en' || !txt) return txt;
@@ -7782,7 +8213,50 @@
         out = out.split(pair[0]).join(pair[1]);
       }
     }
+    out = out.replace(/\bEs\b/g, 'Ice');
     return out;
+  }
+
+  function translateTextWithMap(rawText) {
+    var out = String(rawText || '');
+    for (var i = 0; i < FULL_UI_EN_MAP.length; i++) {
+      var pair = FULL_UI_EN_MAP[i];
+      if (out.indexOf(pair[0]) !== -1) {
+        out = out.split(pair[0]).join(pair[1]);
+      }
+    }
+    return out;
+  }
+
+  function translateDomTreeByMode(rootEl, isEn) {
+    if (!rootEl) return;
+    var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentNode) continue;
+      var tag = node.parentNode.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+      var val = node.nodeValue;
+      if (!val || !val.trim()) continue;
+      if (node._rbOrigId === undefined) {
+        node._rbOrigId = val;
+      }
+      if (isEn) {
+        var nextVal = translateTextWithMap(node._rbOrigId);
+        if (nextVal !== val) node.nodeValue = nextVal;
+      } else if (node.nodeValue !== node._rbOrigId) {
+        node.nodeValue = node._rbOrigId;
+      }
+    }
+    var inputs = rootEl.querySelectorAll('input[placeholder], textarea[placeholder]');
+    for (var j = 0; j < inputs.length; j++) {
+      var inp = inputs[j];
+      if (!inp.getAttribute('data-orig-ph')) {
+        inp.setAttribute('data-orig-ph', inp.placeholder || '');
+      }
+      var origPh = inp.getAttribute('data-orig-ph');
+      inp.placeholder = isEn ? translateTextWithMap(origPh) : origPh;
+    }
   }
 
   function splitMenuDescAndComp(rawText) {
@@ -8015,11 +8489,17 @@
     }
     renderShowcaseSection();
     renderCart();
+    translateDomTreeByMode(document.querySelector('.assurance-strip'), isEn);
+    translateDomTreeByMode($('ambienceSection'), isEn);
+    translateDomTreeByMode($('reviewsSection'), isEn);
+    translateDomTreeByMode(document.querySelector('.site-footer'), isEn);
+    translateDomTreeByMode($('adminView'), isEn);
     if (!$('adminView').classList.contains('hidden')) {
       renderAdminMetrics();
       renderAdminOrders();
       renderAdminMenus();
       if (state.activeAdminTab === 'analytics') renderAdminAnalyticsCharts();
+      translateDomTreeByMode($('adminView'), isEn);
     }
   }
 
@@ -9315,51 +9795,54 @@
     }
 
     if (group === 'tea') {
+      var isEnT = state.lang === 'en';
       return {
         cupStd: 'Cup 12–16 oz (350–473 ml)',
-        sizeLabel: 'Ukuran Cup',
+        sizeLabel: isEnT ? 'Cup Size' : 'Ukuran Cup',
         sizes: [
-          { value: 'Regular', label: 'Regular', sub: '12 oz • +Rp 0', fee: 0 },
-          { value: 'Large 16 oz', label: 'Large', sub: '16 oz • +Rp 4.000', fee: 4000 }
+          { value: 'Regular', label: 'Regular', sub: '12 oz \u2022 +' + formatRupiah(0), fee: 0 },
+          { value: 'Large 16 oz', label: 'Large', sub: '16 oz \u2022 +' + formatRupiah(4000), fee: 4000 }
         ],
-        sugarLabel: 'Level Gula & Es',
+        sugarLabel: isEnT ? 'Sugar & Ice Level' : 'Level Gula & Es',
         sugars: [
           { value: 'Normal', label: 'Normal' },
           { value: 'Less Sugar', label: 'Less Sugar' },
-          { value: 'Tanpa Es', label: 'Less / Tanpa Es' }
+          { value: 'Tanpa Es', label: isEnT ? 'Less / No Ice' : 'Less / Tanpa Es' }
         ],
-        addonLabel: 'Tambahan Segar',
+        addonLabel: isEnT ? 'Fresh Add-Ons' : 'Tambahan Segar',
         addons: [
-          { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
-          { value: 'Extra Buah', label: 'Extra Buah', sub: '+Rp 3.000', fee: 3000 },
-          { value: 'Mint & Lime', label: 'Mint & Lime', sub: '+Rp 3.000', fee: 3000 }
+          { value: 'Standar', label: isEnT ? 'Standard' : 'Standar', sub: '+' + formatRupiah(0), fee: 0 },
+          { value: 'Extra Buah', label: isEnT ? 'Extra Fruit' : 'Extra Buah', sub: '+' + formatRupiah(3000), fee: 3000 },
+          { value: 'Mint & Lime', label: 'Mint & Lime', sub: '+' + formatRupiah(3000), fee: 3000 }
         ]
       };
     }
 
     if (group === 'noncoffee') {
+      var isEnN = state.lang === 'en';
       return {
         cupStd: 'Cup 16 oz / 473 ml',
-        sizeLabel: 'Ukuran Cup',
+        sizeLabel: isEnN ? 'Cup Size' : 'Ukuran Cup',
         sizes: [
-          { value: 'Regular', label: 'Regular', sub: '12 oz • +Rp 0', fee: 0 },
-          { value: 'Large 16 oz', label: 'Large', sub: '16 oz • +Rp 4.000', fee: 4000 }
+          { value: 'Regular', label: 'Regular', sub: '12 oz \u2022 +' + formatRupiah(0), fee: 0 },
+          { value: 'Large 16 oz', label: 'Large', sub: '16 oz \u2022 +' + formatRupiah(4000), fee: 4000 }
         ],
-        sugarLabel: 'Level Gula',
+        sugarLabel: isEnN ? 'Sugar Level' : 'Level Gula',
         sugars: [
           { value: 'Normal', label: 'Normal' },
           { value: 'Less Sugar', label: 'Less Sugar' },
           { value: 'No Sugar', label: 'No Sugar' }
         ],
-        addonLabel: 'Tambahan Creamy',
+        addonLabel: isEnN ? 'Creamy Add-Ons' : 'Tambahan Creamy',
         addons: [
-          { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
-          { value: 'Oat Milk', label: 'Oat Milk', sub: '+Rp 6.000', fee: 6000 },
-          { value: 'Salted Cream', label: 'Salted Cream', sub: '+Rp 5.000', fee: 5000 }
+          { value: 'Standar', label: isEnN ? 'Standard' : 'Standar', sub: '+' + formatRupiah(0), fee: 0 },
+          { value: 'Oat Milk', label: 'Oat Milk', sub: '+' + formatRupiah(6000), fee: 6000 },
+          { value: 'Salted Cream', label: 'Salted Cream', sub: '+' + formatRupiah(5000), fee: 5000 }
         ]
       };
     }
 
+    var isEnC = state.lang === 'en';
     var coffeeCup = 'Hot Cup 8 oz / 240 ml';
     if (group === 'iced' || kat === 'Signature Iced' || kat === 'Iced Coffee' || nm.indexOf('iced') !== -1 || nm.indexOf('cold') !== -1) {
       coffeeCup = 'Iced Cup 12–16 oz';
@@ -9369,23 +9852,23 @@
 
     return {
       cupStd: coffeeCup,
-      sizeLabel: 'Ukuran Cup',
+      sizeLabel: isEnC ? 'Cup Size' : 'Ukuran Cup',
       sizes: [
-        { value: 'Regular', label: 'Regular', sub: '8–12 oz • +Rp 0', fee: 0 },
-        { value: 'Medium', label: 'Medium', sub: '12 oz • +Rp 3.000', fee: 3000 },
-        { value: 'Large', label: 'Large', sub: '16 oz • +Rp 5.000', fee: 5000 }
+        { value: 'Regular', label: 'Regular', sub: '8–12 oz \u2022 +' + formatRupiah(0), fee: 0 },
+        { value: 'Medium', label: 'Medium', sub: '12 oz \u2022 +' + formatRupiah(3000), fee: 3000 },
+        { value: 'Large', label: 'Large', sub: '16 oz \u2022 +' + formatRupiah(5000), fee: 5000 }
       ],
-      sugarLabel: 'Level Gula',
+      sugarLabel: isEnC ? 'Sugar Level' : 'Level Gula',
       sugars: [
         { value: 'Normal', label: 'Normal' },
         { value: 'Less Sugar', label: 'Less Sugar' },
         { value: 'No Sugar', label: 'No Sugar' }
       ],
-      addonLabel: 'Tambahan Racikan',
+      addonLabel: isEnC ? 'Extra Add-Ons' : 'Tambahan Racikan',
       addons: [
-        { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
-        { value: 'Extra Espresso', label: '+Espresso Shot', sub: '+Rp 5.000', fee: 5000 },
-        { value: 'Oat Milk', label: 'Oat Milk', sub: '+Rp 6.000', fee: 6000 }
+        { value: 'Standar', label: isEnC ? 'Standard' : 'Standar', sub: '+' + formatRupiah(0), fee: 0 },
+        { value: 'Extra Espresso', label: '+Espresso Shot', sub: '+' + formatRupiah(5000), fee: 5000 },
+        { value: 'Oat Milk', label: 'Oat Milk', sub: '+' + formatRupiah(6000), fee: 6000 }
       ]
     };
   }
@@ -9717,6 +10200,10 @@
       totalCount += state.cart[i].qty;
     }
     $('cartBadge').textContent = String(totalCount);
+    if ($('mobileNavCartBadge')) {
+      $('mobileNavCartBadge').textContent = String(totalCount);
+      $('mobileNavCartBadge').classList.toggle('hidden', totalCount === 0);
+    }
 
     var container = $('cartItemsContainer');
     var total = getCartTotal();
@@ -10682,6 +11169,10 @@
       $('adminCustomGasUrlInput').value = getGasHttpEndpoint() || '';
     }
     if (state.adminAuthenticated) startAdminOrdersPolling();
+    renderAdminMetrics();
+    if (state.lang === 'en') {
+      translateDomTreeByMode($('adminView'), true);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -10698,10 +11189,10 @@
     var m = state.adminMetrics;
     if (!m) return;
     $('metricOmzet').textContent = formatRupiah(m.omzetHariIni);
-    $('metricOrderToday').textContent = (m.pesananHariIni || 0) + ' transaksi hari ini';
+    $('metricOrderToday').textContent = (m.pesananHariIni || 0) + (state.lang === 'en' ? ' orders today' : ' transaksi hari ini');
     $('metricActiveOrders').textContent = String(m.pesananAktif || 0);
     $('metricTopMenu').textContent = m.topMenu || '-';
-    $('metricTopQty').textContent = (m.topMenuQty || 0) + ' cup/item terjual';
+    $('metricTopQty').textContent = (m.topMenuQty || 0) + (state.lang === 'en' ? ' cups/items sold' : ' cup/item terjual');
     $('metricSubscribers').textContent = String(m.totalSubscriber || 0);
   }
 
@@ -13121,6 +13612,37 @@
           renderSignatureVideoSlot();
         }
       }, true);
+    }
+
+    if ($('mobileBottomNav')) {
+      $('mobileBottomNav').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-mob-nav]');
+        if (!btn) return;
+        var target = btn.getAttribute('data-mob-nav');
+        var allBtns = $('mobileBottomNav').querySelectorAll('.mob-nav-item');
+        for (var mi = 0; mi < allBtns.length; mi++) {
+          allBtns[mi].classList.toggle('active', allBtns[mi] === btn);
+        }
+        if (target === 'cart') {
+          openCartDrawer();
+          return;
+        }
+        if (target === 'admin') {
+          if (state.adminAuthenticated) {
+            showAdminView();
+          } else {
+            openAdminPinFlow();
+          }
+          return;
+        }
+        if (!$('adminView').classList.contains('hidden')) {
+          showStorefrontView(true);
+        }
+        var sec = $(target);
+        if (sec) {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
     }
 
     $('btnConfirmCancel').addEventListener('click', closeConfirm);

@@ -211,6 +211,7 @@
       navLounge: 'Lounge',
       navAbout: 'Tentang',
       navReviews: 'Ulasan',
+      mobNavCart: 'Keranjang',
       quickOrder: 'Pesan Sekarang',
       heroExplore: 'Jelajahi Menu',
       heroStory: 'Kisah Kami',
@@ -266,6 +267,7 @@
       navLounge: 'Lounge',
       navAbout: 'About',
       navReviews: 'Reviews',
+      mobNavCart: 'Cart',
       quickOrder: 'Order Now',
       heroExplore: 'Explore Menu',
       heroStory: 'Our Story',
@@ -359,7 +361,6 @@
     ['Air', 'Water'],
     ['Gula Aren', 'Palm Sugar'],
     ['Gula', 'Sugar'],
-    ['Es', 'Ice'],
     ['Kentang', 'Potato'],
     ['Saus', 'Sauce'],
     ['Tersedia', 'Available'],
@@ -374,6 +375,103 @@
     ['Tunai', 'Cash']
   ];
 
+  var FULL_UI_EN_MAP = [
+    // Testimoni bawaan
+    ['Barista profesional dan biji kopi berkualitas premium. Roast & Brew tidak pernah mengecewakan.', 'Professional baristas and premium quality coffee beans. Roast & Brew never disappoints.'],
+    ['Setiap kunjungan selalu memuaskan. Pemesanan dari meja sangat cepat dan baristanya ramah.', 'Every visit is always satisfying. Table ordering is super fast and the baristas are friendly.'],
+    ['Kopi terbaik yang pernah saya coba! Rasa caramel cappuccino-nya seimbang dan suasananya sangat nyaman.', 'The best coffee I have ever tried! The caramel cappuccino is perfectly balanced and the ambiance is so cozy.'],
+    // 4 Assurances
+    ['Pesanan siap antar cepat', 'Fast order & delivery service'],
+    ['Pembayaran Praktis', 'Seamless Payments'],
+    ['QRIS, Tunai & Transfer Bank', 'QRIS, Cash, Online Pay & Bank Transfer'],
+    ['Racikan Fleksibel', 'Flexible Customization'],
+    ['Atur ukuran, gula & add-on', 'Customize size, sugar & add-ons'],
+    ['Layanan Ramah', 'Warm Hospitality'],
+    ['Barista siap bantu setiap hari', 'Baristas ready to serve every day'],
+    // Cozy Lounge & Story Reel
+    ['Bagikan & Link Promo', 'Share & Promo Link'],
+    ['Sudut lampu amber gantung hangat & bar La Marzocco untuk bekerja santai, meeting privat, dan menikmati seduhan.', 'Warm hanging amber lamps & La Marzocco bar for relaxed work, private meetings, and artisan brews.'],
+    ['Nikmati aroma ekstraksi espresso segar, etalase croissant hangat, dan interaksi langsung di meja bar modern.', 'Enjoy fresh espresso aroma, warm croissant display, and direct interaction at our modern bar counter.'],
+    ['Sofa kulit hangat di bawah pencahayaan lembut untuk fokus berkarya sambil ditemani kopi spesialti.', 'Warm leather sofas under soft lighting to stay focused while enjoying specialty coffee.'],
+    ['Ekstraksi 30 ml espresso arabika kaya crema keemasan', '30 ml Arabica espresso extraction rich in golden crema'],
+    ['Perpaduan micro-foam lembut dengan croissant panggang harian', 'Silky micro-foam paired with freshly baked daily croissants'],
+    ['Racikan 20 menu rekomendasi café siap saji tanpa antre', '20 curated café signature items ready without queuing'],
+    ['Pencahayaan lembut untuk momen santai maupun bekerja produktif', 'Soft ambient lighting for relaxing moments or productive work'],
+    ['Pesan langsung dari HP, bayar instan & lacak status racikan', 'Order directly from your phone, pay instantly & track live status'],
+    ['Jeda', 'Pause'],
+    ['Putar', 'Play'],
+    // Footer
+    ['Tautan Cepat', 'Quick Links'],
+    ['Beranda', 'Home'],
+    ['Katalog Menu', 'Menu Catalog'],
+    ['Tentang Kami', 'About Us'],
+    ['Ulasan Pelanggan', 'Customer Reviews'],
+    ['Kategori Menu', 'Menu Categories'],
+    ['Dapatkan info racikan musiman dan promo spesial langsung ke email Anda.', 'Get seasonal brews and exclusive promos delivered straight to your inbox.'],
+    ['Masukkan email Anda...', 'Enter your email...'],
+    ['Jam Buka:', 'Open Hours:'],
+    ['Setiap Hari', 'Open Daily'],
+    // Admin Topbar, KPI, Tabs, Analytics, QRIS, Promos, Reports & Settings
+    ['Notifikasi Suara: Aktif', 'Sound Alert: ON'],
+    ['Notifikasi Suara: Mati', 'Sound Alert: OFF'],
+    ['transaksi hari ini', 'orders today'],
+    ['Menunggu / Diproses / Siap', 'Pending / Brewing / Ready'],
+    ['cup/item terjual', 'cups/items sold'],
+    ['Subscriber aktif', 'Active subscribers'],
+    ['Semua Status', 'All Status'],
+    ['Semua Kategori', 'All Categories'],
+    ['Cari ID order, nama, meja, alamat...', 'Search order ID, name, table, address...'],
+    ['Cari nama/kode menu...', 'Search menu name/code...'],
+    ['30 Hari Terakhir', 'Last 30 Days'],
+    ['7 Hari Terakhir', 'Last 7 Days'],
+    ['Hari Ini', 'Today'],
+    ['Semua Waktu', 'All Time'],
+    ['Segarkan Grafik', 'Refresh Charts'],
+    ['Grafik Tren Omzet Harian', 'Daily Revenue Trend Chart'],
+    ['Menu Terlaris Pilihan Konsumen', 'Top Selling Customer Favorites'],
+    ['Distribusi Jenis Layanan', 'Order Service Breakdown'],
+    ['Distribusi Metode Pembayaran', 'Payment Method Breakdown'],
+    ['item terjual', 'items sold'],
+    ['terjual', 'sold'],
+    ['Konfigurasi Kode QRIS Merchant Toko', 'Store Merchant QRIS Configuration'],
+    ['Generator Kode QRIS Tagihan Kasir', 'Cashier Bill QRIS Generator'],
+    ['Masukkan', 'Enter'],
+    ['agar sistem otomatis menyisipkan nominal pesanan pelanggan, atau unggah foto gambar QRIS Merchant toko Anda.', 'so the system automatically embeds the exact order amount, or upload your store Merchant QRIS image.'],
+    ['Buat kode QRIS siap scan untuk diberikan langsung kepada pelanggan di meja atau dikirim ke WhatsApp.', 'Generate a scannable QRIS code to show at the table or send via WhatsApp.'],
+    ['Nominal Tagihan (Rp)', 'Bill Amount (IDR)'],
+    ['Catatan / Meja (Opsional)', 'Note / Table (Optional)'],
+    ['Buat & Pratinjau Kode QRIS', 'Generate & Preview QRIS Code'],
+    ['Unggah Foto QRIS', 'Upload QRIS Photo'],
+    ['Hapus Foto', 'Remove Photo'],
+    ['Simpan Konfigurasi QRIS Toko', 'Save Store QRIS Settings'],
+    ['Foto QRIS tersimpan', 'Saved QRIS photo'],
+    ['Tagihan', 'Bill'],
+    ['Buat Kampanye & Link Promosi', 'Create Promo Campaign & Link'],
+    ['Daftar Link Promosi Aktif', 'Active Promo Links'],
+    ['Generator Deep-Link Menu Spesifik', 'Specific Menu Deep-Link Generator'],
+    ['Studio Video Promosi Sosmed', 'Social Media Promo Video Studio'],
+    ['Simpan & Buat Link Promosi', 'Save & Create Promo Link'],
+    ['Salin Link Menu', 'Copy Menu Link'],
+    ['Putar Pratinjau', 'Play Preview'],
+    ['Render & Unduh Video', 'Render & Download Video'],
+    ['Salin Caption & Link Promosi', 'Copy Caption & Promo Link'],
+    ['Laporan Penjualan & Export CSV', 'Sales Report & CSV Export'],
+    ['Tampilkan Laporan', 'Show Report'],
+    ['Export CSV', 'Export CSV'],
+    ['Pengaturan Identitas & Toko (White Label)', 'Store Identity & White-Label Settings'],
+    ['Simpan Pengaturan', 'Save Settings'],
+    ['Moderasi Ulasan Pelanggan', 'Customer Review Moderation'],
+    ['Daftar Newsletter Subscriber', 'Newsletter Subscribers List'],
+    ['Alamat:', 'Address:'],
+    ['Catatan:', 'Note:'],
+    ['Verifikasi Bayar', 'Payment Verification'],
+    ['Menunggu', 'Pending'],
+    ['Diproses', 'Brewing'],
+    ['Siap', 'Ready'],
+    ['Selesai', 'Completed'],
+    ['Batal', 'Cancelled']
+  ];
+
   function trDynamicText(rawText) {
     var txt = String(rawText || '');
     if (state.lang !== 'en' || !txt) return txt;
@@ -384,7 +482,50 @@
         out = out.split(pair[0]).join(pair[1]);
       }
     }
+    out = out.replace(/\bEs\b/g, 'Ice');
     return out;
+  }
+
+  function translateTextWithMap(rawText) {
+    var out = String(rawText || '');
+    for (var i = 0; i < FULL_UI_EN_MAP.length; i++) {
+      var pair = FULL_UI_EN_MAP[i];
+      if (out.indexOf(pair[0]) !== -1) {
+        out = out.split(pair[0]).join(pair[1]);
+      }
+    }
+    return out;
+  }
+
+  function translateDomTreeByMode(rootEl, isEn) {
+    if (!rootEl) return;
+    var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentNode) continue;
+      var tag = node.parentNode.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+      var val = node.nodeValue;
+      if (!val || !val.trim()) continue;
+      if (node._rbOrigId === undefined) {
+        node._rbOrigId = val;
+      }
+      if (isEn) {
+        var nextVal = translateTextWithMap(node._rbOrigId);
+        if (nextVal !== val) node.nodeValue = nextVal;
+      } else if (node.nodeValue !== node._rbOrigId) {
+        node.nodeValue = node._rbOrigId;
+      }
+    }
+    var inputs = rootEl.querySelectorAll('input[placeholder], textarea[placeholder]');
+    for (var j = 0; j < inputs.length; j++) {
+      var inp = inputs[j];
+      if (!inp.getAttribute('data-orig-ph')) {
+        inp.setAttribute('data-orig-ph', inp.placeholder || '');
+      }
+      var origPh = inp.getAttribute('data-orig-ph');
+      inp.placeholder = isEn ? translateTextWithMap(origPh) : origPh;
+    }
   }
 
   function splitMenuDescAndComp(rawText) {
@@ -617,11 +758,17 @@
     }
     renderShowcaseSection();
     renderCart();
+    translateDomTreeByMode(document.querySelector('.assurance-strip'), isEn);
+    translateDomTreeByMode($('ambienceSection'), isEn);
+    translateDomTreeByMode($('reviewsSection'), isEn);
+    translateDomTreeByMode(document.querySelector('.site-footer'), isEn);
+    translateDomTreeByMode($('adminView'), isEn);
     if (!$('adminView').classList.contains('hidden')) {
       renderAdminMetrics();
       renderAdminOrders();
       renderAdminMenus();
       if (state.activeAdminTab === 'analytics') renderAdminAnalyticsCharts();
+      translateDomTreeByMode($('adminView'), isEn);
     }
   }
 
@@ -1917,51 +2064,54 @@
     }
 
     if (group === 'tea') {
+      var isEnT = state.lang === 'en';
       return {
         cupStd: 'Cup 12–16 oz (350–473 ml)',
-        sizeLabel: 'Ukuran Cup',
+        sizeLabel: isEnT ? 'Cup Size' : 'Ukuran Cup',
         sizes: [
-          { value: 'Regular', label: 'Regular', sub: '12 oz • +Rp 0', fee: 0 },
-          { value: 'Large 16 oz', label: 'Large', sub: '16 oz • +Rp 4.000', fee: 4000 }
+          { value: 'Regular', label: 'Regular', sub: '12 oz \u2022 +' + formatRupiah(0), fee: 0 },
+          { value: 'Large 16 oz', label: 'Large', sub: '16 oz \u2022 +' + formatRupiah(4000), fee: 4000 }
         ],
-        sugarLabel: 'Level Gula & Es',
+        sugarLabel: isEnT ? 'Sugar & Ice Level' : 'Level Gula & Es',
         sugars: [
           { value: 'Normal', label: 'Normal' },
           { value: 'Less Sugar', label: 'Less Sugar' },
-          { value: 'Tanpa Es', label: 'Less / Tanpa Es' }
+          { value: 'Tanpa Es', label: isEnT ? 'Less / No Ice' : 'Less / Tanpa Es' }
         ],
-        addonLabel: 'Tambahan Segar',
+        addonLabel: isEnT ? 'Fresh Add-Ons' : 'Tambahan Segar',
         addons: [
-          { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
-          { value: 'Extra Buah', label: 'Extra Buah', sub: '+Rp 3.000', fee: 3000 },
-          { value: 'Mint & Lime', label: 'Mint & Lime', sub: '+Rp 3.000', fee: 3000 }
+          { value: 'Standar', label: isEnT ? 'Standard' : 'Standar', sub: '+' + formatRupiah(0), fee: 0 },
+          { value: 'Extra Buah', label: isEnT ? 'Extra Fruit' : 'Extra Buah', sub: '+' + formatRupiah(3000), fee: 3000 },
+          { value: 'Mint & Lime', label: 'Mint & Lime', sub: '+' + formatRupiah(3000), fee: 3000 }
         ]
       };
     }
 
     if (group === 'noncoffee') {
+      var isEnN = state.lang === 'en';
       return {
         cupStd: 'Cup 16 oz / 473 ml',
-        sizeLabel: 'Ukuran Cup',
+        sizeLabel: isEnN ? 'Cup Size' : 'Ukuran Cup',
         sizes: [
-          { value: 'Regular', label: 'Regular', sub: '12 oz • +Rp 0', fee: 0 },
-          { value: 'Large 16 oz', label: 'Large', sub: '16 oz • +Rp 4.000', fee: 4000 }
+          { value: 'Regular', label: 'Regular', sub: '12 oz \u2022 +' + formatRupiah(0), fee: 0 },
+          { value: 'Large 16 oz', label: 'Large', sub: '16 oz \u2022 +' + formatRupiah(4000), fee: 4000 }
         ],
-        sugarLabel: 'Level Gula',
+        sugarLabel: isEnN ? 'Sugar Level' : 'Level Gula',
         sugars: [
           { value: 'Normal', label: 'Normal' },
           { value: 'Less Sugar', label: 'Less Sugar' },
           { value: 'No Sugar', label: 'No Sugar' }
         ],
-        addonLabel: 'Tambahan Creamy',
+        addonLabel: isEnN ? 'Creamy Add-Ons' : 'Tambahan Creamy',
         addons: [
-          { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
-          { value: 'Oat Milk', label: 'Oat Milk', sub: '+Rp 6.000', fee: 6000 },
-          { value: 'Salted Cream', label: 'Salted Cream', sub: '+Rp 5.000', fee: 5000 }
+          { value: 'Standar', label: isEnN ? 'Standard' : 'Standar', sub: '+' + formatRupiah(0), fee: 0 },
+          { value: 'Oat Milk', label: 'Oat Milk', sub: '+' + formatRupiah(6000), fee: 6000 },
+          { value: 'Salted Cream', label: 'Salted Cream', sub: '+' + formatRupiah(5000), fee: 5000 }
         ]
       };
     }
 
+    var isEnC = state.lang === 'en';
     var coffeeCup = 'Hot Cup 8 oz / 240 ml';
     if (group === 'iced' || kat === 'Signature Iced' || kat === 'Iced Coffee' || nm.indexOf('iced') !== -1 || nm.indexOf('cold') !== -1) {
       coffeeCup = 'Iced Cup 12–16 oz';
@@ -1971,23 +2121,23 @@
 
     return {
       cupStd: coffeeCup,
-      sizeLabel: 'Ukuran Cup',
+      sizeLabel: isEnC ? 'Cup Size' : 'Ukuran Cup',
       sizes: [
-        { value: 'Regular', label: 'Regular', sub: '8–12 oz • +Rp 0', fee: 0 },
-        { value: 'Medium', label: 'Medium', sub: '12 oz • +Rp 3.000', fee: 3000 },
-        { value: 'Large', label: 'Large', sub: '16 oz • +Rp 5.000', fee: 5000 }
+        { value: 'Regular', label: 'Regular', sub: '8–12 oz \u2022 +' + formatRupiah(0), fee: 0 },
+        { value: 'Medium', label: 'Medium', sub: '12 oz \u2022 +' + formatRupiah(3000), fee: 3000 },
+        { value: 'Large', label: 'Large', sub: '16 oz \u2022 +' + formatRupiah(5000), fee: 5000 }
       ],
-      sugarLabel: 'Level Gula',
+      sugarLabel: isEnC ? 'Sugar Level' : 'Level Gula',
       sugars: [
         { value: 'Normal', label: 'Normal' },
         { value: 'Less Sugar', label: 'Less Sugar' },
         { value: 'No Sugar', label: 'No Sugar' }
       ],
-      addonLabel: 'Tambahan Racikan',
+      addonLabel: isEnC ? 'Extra Add-Ons' : 'Tambahan Racikan',
       addons: [
-        { value: 'Standar', label: 'Standar', sub: '+Rp 0', fee: 0 },
-        { value: 'Extra Espresso', label: '+Espresso Shot', sub: '+Rp 5.000', fee: 5000 },
-        { value: 'Oat Milk', label: 'Oat Milk', sub: '+Rp 6.000', fee: 6000 }
+        { value: 'Standar', label: isEnC ? 'Standard' : 'Standar', sub: '+' + formatRupiah(0), fee: 0 },
+        { value: 'Extra Espresso', label: '+Espresso Shot', sub: '+' + formatRupiah(5000), fee: 5000 },
+        { value: 'Oat Milk', label: 'Oat Milk', sub: '+' + formatRupiah(6000), fee: 6000 }
       ]
     };
   }
@@ -2319,6 +2469,10 @@
       totalCount += state.cart[i].qty;
     }
     $('cartBadge').textContent = String(totalCount);
+    if ($('mobileNavCartBadge')) {
+      $('mobileNavCartBadge').textContent = String(totalCount);
+      $('mobileNavCartBadge').classList.toggle('hidden', totalCount === 0);
+    }
 
     var container = $('cartItemsContainer');
     var total = getCartTotal();
@@ -3284,6 +3438,10 @@
       $('adminCustomGasUrlInput').value = getGasHttpEndpoint() || '';
     }
     if (state.adminAuthenticated) startAdminOrdersPolling();
+    renderAdminMetrics();
+    if (state.lang === 'en') {
+      translateDomTreeByMode($('adminView'), true);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -3300,10 +3458,10 @@
     var m = state.adminMetrics;
     if (!m) return;
     $('metricOmzet').textContent = formatRupiah(m.omzetHariIni);
-    $('metricOrderToday').textContent = (m.pesananHariIni || 0) + ' transaksi hari ini';
+    $('metricOrderToday').textContent = (m.pesananHariIni || 0) + (state.lang === 'en' ? ' orders today' : ' transaksi hari ini');
     $('metricActiveOrders').textContent = String(m.pesananAktif || 0);
     $('metricTopMenu').textContent = m.topMenu || '-';
-    $('metricTopQty').textContent = (m.topMenuQty || 0) + ' cup/item terjual';
+    $('metricTopQty').textContent = (m.topMenuQty || 0) + (state.lang === 'en' ? ' cups/items sold' : ' cup/item terjual');
     $('metricSubscribers').textContent = String(m.totalSubscriber || 0);
   }
 
@@ -5723,6 +5881,37 @@
           renderSignatureVideoSlot();
         }
       }, true);
+    }
+
+    if ($('mobileBottomNav')) {
+      $('mobileBottomNav').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-mob-nav]');
+        if (!btn) return;
+        var target = btn.getAttribute('data-mob-nav');
+        var allBtns = $('mobileBottomNav').querySelectorAll('.mob-nav-item');
+        for (var mi = 0; mi < allBtns.length; mi++) {
+          allBtns[mi].classList.toggle('active', allBtns[mi] === btn);
+        }
+        if (target === 'cart') {
+          openCartDrawer();
+          return;
+        }
+        if (target === 'admin') {
+          if (state.adminAuthenticated) {
+            showAdminView();
+          } else {
+            openAdminPinFlow();
+          }
+          return;
+        }
+        if (!$('adminView').classList.contains('hidden')) {
+          showStorefrontView(true);
+        }
+        var sec = $(target);
+        if (sec) {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
     }
 
     $('btnConfirmCancel').addEventListener('click', closeConfirm);
