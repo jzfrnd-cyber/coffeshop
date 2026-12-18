@@ -81,6 +81,12 @@
       </nav>
 
       <div class="nav-actions">
+        <div class="locale-pill-group" aria-label="Bahasa dan Mata Uang">
+          <button type="button" class="locale-btn" id="btnToggleLang" title="Ganti Bahasa Indonesia / English">ID</button>
+          <span class="locale-sep" aria-hidden="true">|</span>
+          <button type="button" class="locale-btn" id="btnToggleCurrency" title="Ganti Mata Uang Rupiah (IDR) / Dollar (USD)">Rp</button>
+        </div>
+
         <button type="button" class="icon-btn" id="btnFocusSearch" title="Cari Menu" aria-label="Cari Menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="11" cy="11" r="7"></circle>
@@ -126,6 +132,10 @@
       <a href="#aboutSection" class="mobile-drawer-link">Tentang Kami</a>
       <a href="#reviewsSection" class="mobile-drawer-link">Ulasan Pelanggan</a>
       <a href="#contactSection" class="mobile-drawer-link">Kontak &amp; Newsletter</a>
+      <div class="two-col-row" style="margin-top:4px;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnMobileLang">Bahasa: ID</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnMobileCurrency">Mata Uang: IDR (Rp)</button>
+      </div>
       <button type="button" class="btn btn-outline btn-full" id="btnMobileAdmin">Masuk Dashboard Kasir / Admin</button>
     </div>
   </header>
@@ -773,7 +783,6 @@
         </div>
         <div class="admin-top-actions">
           <button type="button" class="btn btn-outline btn-sm" id="btnToggleAdminSound" title="Bunyi notifikasi saat pesanan baru masuk">Notifikasi Suara: Aktif</button>
-          <a href="/client-setup.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="btnOpenClientSetupTool">Setup Client Baru</a>
           <button type="button" class="btn btn-outline btn-sm" id="btnAdminRefresh">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <polyline points="23 4 23 10 17 10"></polyline>
@@ -825,6 +834,7 @@
       <!-- Admin Navigation Tabs -->
       <div class="admin-tabs" id="adminTabs">
         <button type="button" class="tab-btn active" data-tab="orders">Antrean Pesanan <span id="adminOrdersBadge" class="admin-tab-badge hidden">0</span></button>
+        <button type="button" class="tab-btn" data-tab="analytics">Grafik &amp; Analitik</button>
         <button type="button" class="tab-btn" data-tab="qris">QRIS &amp; Pembayaran</button>
         <button type="button" class="tab-btn" data-tab="menus">Kelola Menu</button>
         <button type="button" class="tab-btn" data-tab="promos">Link &amp; Promo</button>
@@ -835,22 +845,34 @@
       <!-- TAB 1: ORDERS -->
       <div class="tab-panel" id="tabOrders">
         <div class="panel-toolbar">
-          <div class="search-box">
-            <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="search" id="orderSearchInput" placeholder="Cari ID order, nama, meja..." autocomplete="off">
+          <div class="admin-menu-filters">
+            <div class="search-box">
+              <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="orderSearchInput" placeholder="Cari ID order, nama, meja, alamat..." autocomplete="off">
+            </div>
+            <select id="orderStatusFilter" class="form-select">
+              <option value="Semua">Semua Status</option>
+              <option value="Verifikasi Bayar">Verifikasi Bayar</option>
+              <option value="Menunggu">Menunggu</option>
+              <option value="Diproses">Diproses</option>
+              <option value="Siap">Siap</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Batal">Batal</option>
+            </select>
           </div>
-          <select id="orderStatusFilter" class="form-select">
-            <option value="Semua">Semua Status</option>
-            <option value="Verifikasi Bayar">Verifikasi Bayar</option>
-            <option value="Menunggu">Menunggu</option>
-            <option value="Diproses">Diproses</option>
-            <option value="Siap">Siap</option>
-            <option value="Selesai">Selesai</option>
-            <option value="Batal">Batal</option>
-          </select>
+          <div class="orders-live-controls">
+            <span class="live-sync-pill" id="ordersLiveSyncText"><span class="pulse-dot"></span><span>Auto-Cek 10 dtk</span></span>
+            <button type="button" class="btn btn-gold btn-sm" id="btnRefreshOrdersLive">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              <span>Refresh Pesanan</span>
+            </button>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -871,6 +893,51 @@
 
         <div class="load-more-wrap">
           <button type="button" class="btn btn-outline btn-sm hidden" id="btnLoadMoreOrders">Muat Pesanan Lainnya</button>
+        </div>
+      </div>
+
+      <!-- TAB 1A: GRAFIK & ANALITIK OMZET + MENU TERLARIS -->
+      <div class="tab-panel hidden" id="tabAnalytics">
+        <div class="panel-toolbar">
+          <div class="admin-menu-filters">
+            <select id="analyticsRangeSelect" class="form-select">
+              <option value="7">7 Hari Terakhir</option>
+              <option value="14">14 Hari Terakhir</option>
+              <option value="30" selected>30 Hari Terakhir</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" id="btnRefreshAnalytics">Segarkan Grafik</button>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="admin-card">
+            <div class="analytics-card-head">
+              <h3>Grafik Tren Omzet Harian</h3>
+              <strong id="analyticsTotalRevVal" class="text-gold">Rp 0</strong>
+            </div>
+            <div class="analytics-canvas-wrap">
+              <canvas id="revenueChartCanvas" height="230"></canvas>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="analytics-card-head">
+              <h3>Menu Terlaris Pilihan Konsumen</h3>
+              <span class="muted-note" id="analyticsTotalQtyVal">0 item terjual</span>
+            </div>
+            <div id="topMenusChartList" class="bar-chart-list"></div>
+          </div>
+        </div>
+
+        <div class="analytics-grid mt-lg">
+          <div class="admin-card">
+            <h3>Distribusi Layanan (Dine-In / Takeaway / Delivery)</h3>
+            <div id="serviceDistList" class="bar-chart-list"></div>
+          </div>
+          <div class="admin-card">
+            <h3>Distribusi Metode Pembayaran</h3>
+            <div id="paymentDistList" class="bar-chart-list"></div>
+          </div>
         </div>
       </div>
 
@@ -1250,10 +1317,30 @@
                   <input type="url" id="setSosmedYt" class="form-input" placeholder="https://youtube.com/...">
                 </label>
               </div>
+              <div class="two-col-row">
+                <label class="field-group">
+                  <span>Kurs 1 USD ke Rupiah (Rp)</span>
+                  <input type="number" id="setKursUsd" class="form-input" min="1000" step="100" value="16000" placeholder="16000">
+                </label>
+                <label class="field-group">
+                  <span>Label Pembayaran Global / Online</span>
+                  <input type="text" id="setGlobalPayLabel" class="form-input" placeholder="Online Pay (Mayar / Lynk.id / Wise)">
+                </label>
+              </div>
               <label class="field-group">
-                <span>PIN Admin Baru (kosongkan jika tidak diubah)</span>
-                <input type="password" id="setNewPin" class="form-input" minlength="6" placeholder="Minimal 6 karakter unik">
+                <span>Link Pembayaran Online / Global (Mayar.id / Lynk.id / Wise / Stripe / PayPal)</span>
+                <input type="url" id="setGlobalPayLink" class="form-input" placeholder="https://mayar.id/... atau https://lynk.id/... (opsional)">
               </label>
+              <div class="two-col-row">
+                <label class="field-group">
+                  <span>User ID Admin Baru (kosongkan jika tetap)</span>
+                  <input type="text" id="setNewUserId" class="form-input" minlength="3" placeholder="Default: admin">
+                </label>
+                <label class="field-group">
+                  <span>Password / PIN Admin Baru (opsional)</span>
+                  <input type="password" id="setNewPin" class="form-input" minlength="6" placeholder="Minimal 6 karakter unik">
+                </label>
+              </div>
               <button type="submit" class="btn btn-gold" id="btnSaveSettings">Simpan Pengaturan</button>
             </form>
           </div>
@@ -1451,11 +1538,12 @@
 
           <div class="stack-form">
             <div class="field-group">
-              <span>Metode Pembayaran *</span>
-              <div class="segment-group" id="paymentSegment">
+              <span data-i18n="checkoutPayLabel">Metode Pembayaran *</span>
+              <div class="segment-group segment-group-4" id="paymentSegment">
                 <button type="button" class="segment-btn active" data-payment="QRIS">QRIS</button>
                 <button type="button" class="segment-btn" data-payment="Tunai">Tunai</button>
                 <button type="button" class="segment-btn" data-payment="Transfer">Transfer</button>
+                <button type="button" class="segment-btn" data-payment="Online Pay">Online Pay</button>
               </div>
             </div>
 
@@ -1788,14 +1876,18 @@
         </button>
       </div>
       <form id="pinForm" class="modal-body stack-form" onsubmit="event.preventDefault();">
-        <p class="muted-note" id="pinPromptNote">Masukkan PIN Admin pribadi toko Anda (minimal 6 karakter, dapat diubah di Pengaturan).</p>
+        <p class="muted-note" id="pinPromptNote">Masukkan User ID dan Password / PIN Admin toko Anda (default User ID: admin).</p>
         <label class="field-group">
-          <span id="pinInputLabel">PIN Keamanan</span>
-          <input type="password" id="adminPinInput" class="form-input" placeholder="Masukkan PIN..." autocomplete="off" required>
+          <span id="userIdInputLabel">User ID Admin</span>
+          <input type="text" id="adminUserIdInput" class="form-input" placeholder="Contoh: admin" value="admin" autocomplete="username" required>
+        </label>
+        <label class="field-group">
+          <span id="pinInputLabel">Password / PIN Keamanan</span>
+          <input type="password" id="adminPinInput" class="form-input" placeholder="Masukkan Password / PIN..." autocomplete="current-password" required>
         </label>
         <label class="field-group hidden" id="pinConfirmGroup">
-          <span>Ulangi PIN Baru</span>
-          <input type="password" id="adminPinConfirmInput" class="form-input" placeholder="Ulangi PIN minimal 6 karakter..." autocomplete="off">
+          <span>Ulangi Password / PIN Baru</span>
+          <input type="password" id="adminPinConfirmInput" class="form-input" placeholder="Ulangi Password / PIN minimal 6 karakter..." autocomplete="new-password">
         </label>
         <div class="modal-footer">
           <button type="submit" class="btn btn-gold btn-full" id="btnVerifyPin">Masuk Dashboard</button>

@@ -1,1 +1,1 @@
-<!-- Revisi UI/UX, penyeragaman font, kartu menu modern seragam, pop-up bebas scroll & Uji Universal Client 1-klik telah diterapkan dan disinkronkan ke prd.md -->
+<!-- Revisi Global Edition (ID/EN + USD + Online Pay), Tab Grafik & Analitik, Login User ID + PIN, Notif Produk Habis, Marking Delivery, Live Refresh 10 dtk, Backup Master & Katalog Jualan telah diterapkan dan disinkronkan ke prd.md -->

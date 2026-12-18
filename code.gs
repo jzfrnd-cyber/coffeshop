@@ -395,6 +395,9 @@ function getSettingsMap_() {
     ALAMAT_TOKO: 'Jl. Senopati Artisan No. 88, Jakarta Selatan',
     NO_WHATSAPP: '0812-8800-9911',
     INFO_TRANSFER: 'BCA 8820-1145-99 a/n Roast & Brew Coffee',
+    KURS_USD: '16000',
+    GLOBAL_PAY_LABEL: 'Online Pay (Mayar / Lynk.id / Wise)',
+    GLOBAL_PAY_LINK: '',
     QRIS_PAYLOAD: '',
     QRIS_IMAGE_URL: '',
     TAHUN_BERDIRI: '2016',
@@ -465,7 +468,7 @@ function getInitialStorefrontData(initialPromoCode) {
   ensureInitializedLight_();
   var settings = getSettingsMap_();
   var popularResult = getMenus({ category: 'Semua', popularOnly: true, page: 1, limit: 12, includeUnavailable: false });
-  var menuResult = getMenus({ category: 'Semua', query: '', page: 1, limit: 20, includeUnavailable: false });
+  var menuResult = getMenus({ category: 'Semua', query: '', page: 1, limit: 20, includeUnavailable: true });
   var reviewResult = getReviews({ page: 1, limit: 6, includeHidden: false });
   var activePromo = null;
 
@@ -583,7 +586,7 @@ function createOrder(payload) {
   if (jenisLayanan === 'Takeaway' && !detailLokasi) {
     detailLokasi = 'Ambil di Kasir';
   }
-  if (['QRIS', 'Tunai', 'Transfer'].indexOf(metodeBayar) === -1) {
+  if (['QRIS', 'Tunai', 'Transfer', 'Online Pay'].indexOf(metodeBayar) === -1) {
     throw new Error('Metode pembayaran tidak valid.');
   }
 
@@ -1005,12 +1008,23 @@ function isAdminPinConfigured_() {
   return Boolean(legacy && legacy !== '1234');
 }
 
-function storeHashedAdminPin_(newPin) {
+function getAdminUserId_() {
+  var props = PropertiesService.getScriptProperties();
+  var uid = String(props.getProperty('ADMIN_USER_ID') || '').trim();
+  return uid || 'admin';
+}
+
+function storeHashedAdminPin_(newPin, newUserId) {
   var props = PropertiesService.getScriptProperties();
   var salt = Utilities.getUuid();
   var hash = hashPinWithSalt_(newPin, salt);
   props.setProperty('ADMIN_PIN_SALT', salt);
   props.setProperty('ADMIN_PIN_HASH', hash);
+  if (newUserId && String(newUserId).trim().length >= 3) {
+    props.setProperty('ADMIN_USER_ID', sanitizeText_(newUserId, 40).toLowerCase());
+  } else if (!props.getProperty('ADMIN_USER_ID')) {
+    props.setProperty('ADMIN_USER_ID', 'admin');
+  }
   props.deleteProperty('ADMIN_PIN');
 }
 
@@ -1026,34 +1040,38 @@ function getAdminSecurityStatus() {
   };
 }
 
-function setupInitialAdminPin(newPinInput) {
+function setupInitialAdminPin(newPinInput, newUserIdInput) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     if (isAdminPinConfigured_()) {
-      return { success: false, message: 'PIN Admin sudah pernah diatur. Silakan login menggunakan PIN aktif.' };
+      return { success: false, message: 'Akun Admin sudah pernah diatur. Silakan login menggunakan User ID & Password/PIN aktif.' };
+    }
+    var uid = sanitizeText_(newUserIdInput || 'admin', 40).toLowerCase();
+    if (uid.length < 3) {
+      return { success: false, message: 'User ID Admin minimal 3 karakter.' };
     }
     var newPin = String(newPinInput || '').trim();
     if (newPin.length < 6) {
-      return { success: false, message: 'PIN Admin minimal 6 karakter.' };
+      return { success: false, message: 'Password / PIN Admin minimal 6 karakter.' };
     }
     if (isWeakPin_(newPin)) {
-      return { success: false, message: 'PIN terlalu mudah ditebak (hindari 123456, 000000, atau karakter berulang).' };
+      return { success: false, message: 'Password / PIN terlalu mudah ditebak (hindari 123456, 000000, atau karakter berulang).' };
     }
-    storeHashedAdminPin_(newPin);
-    return { success: true, message: 'PIN Admin berhasil dibuat dan dienkripsi!' };
+    storeHashedAdminPin_(newPin, uid);
+    return { success: true, adminUserId: uid, message: 'Akun Admin (' + uid + ') berhasil diaktifkan!' };
   } finally {
     lock.releaseLock();
   }
 }
 
 /**
- * Verifikasi PIN Admin menggunakan ScriptProperties (SHA-256 + Rate Limit, TANPA fallback 1234)
+ * Verifikasi User ID & Password/PIN Admin menggunakan ScriptProperties (SHA-256 + Rate Limit, TANPA fallback 1234)
  */
-function verifyAdminPin(pinInput) {
+function verifyAdminPin(pinInput, userIdInput) {
   var pin = String(pinInput || '').trim();
   if (!pin) {
-    return { valid: false, message: 'PIN wajib diisi.' };
+    return { valid: false, message: 'Password / PIN wajib diisi.' };
   }
 
   var cache = CacheService.getScriptCache();
@@ -1065,7 +1083,17 @@ function verifyAdminPin(pinInput) {
   }
 
   if (!isAdminPinConfigured_()) {
-    return { valid: false, needsSetup: true, message: 'PIN Admin belum dibuat. Silakan buat PIN awal minimal 6 karakter.' };
+    return { valid: false, needsSetup: true, message: 'Akun Admin belum dibuat. Silakan buat User ID & Password/PIN awal.' };
+  }
+
+  var expectedUserId = getAdminUserId_().toLowerCase();
+  if (userIdInput !== undefined && userIdInput !== null && String(userIdInput).trim() !== '') {
+    var reqUserId = String(userIdInput).trim().toLowerCase();
+    if (reqUserId !== expectedUserId) {
+      var uFails = Number(cache.get('ADMIN_PIN_FAIL_COUNT') || 0) + 1;
+      cache.put('ADMIN_PIN_FAIL_COUNT', String(uFails), 600);
+      return { valid: false, message: 'User ID atau Password/PIN tidak sesuai. Sisa percobaan: ' + Math.max(0, 5 - uFails) + 'x.' };
+    }
   }
 
   var props = PropertiesService.getScriptProperties();
@@ -1079,7 +1107,7 @@ function verifyAdminPin(pinInput) {
     var legacyPin = props.getProperty('ADMIN_PIN');
     if (legacyPin && legacyPin !== '1234' && pin === legacyPin) {
       matched = true;
-      storeHashedAdminPin_(pin);
+      storeHashedAdminPin_(pin, expectedUserId);
     }
   }
 
@@ -1090,14 +1118,14 @@ function verifyAdminPin(pinInput) {
       var untilMs = nowMs + 300000;
       cache.put('ADMIN_PIN_LOCK_UNTIL', String(untilMs), 300);
       cache.remove('ADMIN_PIN_FAIL_COUNT');
-      return { valid: false, lockedSeconds: 300, message: 'PIN salah 5 kali. Login dikunci sementara selama 5 menit.' };
+      return { valid: false, lockedSeconds: 300, message: 'Login salah 5 kali. Akses dikunci sementara selama 5 menit.' };
     }
-    return { valid: false, message: 'PIN Admin tidak sesuai. Sisa percobaan: ' + (5 - fails) + 'x.' };
+    return { valid: false, message: 'User ID atau Password/PIN tidak sesuai. Sisa percobaan: ' + (5 - fails) + 'x.' };
   }
 
   cache.remove('ADMIN_PIN_FAIL_COUNT');
   cache.remove('ADMIN_PIN_LOCK_UNTIL');
-  return { valid: true };
+  return { valid: true, adminUserId: expectedUserId };
 }
 
 function assertAdminPin_(pinInput) {
@@ -1174,19 +1202,20 @@ function buildAdminOverviewPayload_(ss) {
 /**
  * Login & Muat Dashboard Admin dalam 1 kali panggilan API (lebih cepat 50%)
  */
-function loginAdminAndLoadOverview(pinInput) {
-  var check = verifyAdminPin(pinInput);
+function loginAdminAndLoadOverview(pinInput, userIdInput) {
+  var check = verifyAdminPin(pinInput, userIdInput);
   if (!check.valid) {
     return {
       success: false,
       valid: false,
       needsSetup: Boolean(check.needsSetup),
       lockedSeconds: check.lockedSeconds || 0,
-      message: check.message || 'PIN Admin tidak sesuai.'
+      message: check.message || 'User ID atau Password/PIN tidak sesuai.'
     };
   }
   var payload = buildAdminOverviewPayload_(SpreadsheetApp.getActiveSpreadsheet());
   payload.valid = true;
+  payload.adminUserId = check.adminUserId || getAdminUserId_();
   return payload;
 }
 
@@ -1520,7 +1549,7 @@ function toggleReviewVisibility(pinInput, reviewId, nextStatus) {
 /**
  * Simpan Pengaturan Toko & Opsional Ganti PIN Admin (Admin)
  */
-function saveStoreSettings(pinInput, settingsPayload, newPin) {
+function saveStoreSettings(pinInput, settingsPayload, newPin, newUserId) {
   assertAdminPin_(pinInput);
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -1536,7 +1565,8 @@ function saveStoreSettings(pinInput, settingsPayload, newPin) {
     var allowedKeys = [
       'NAMA_TOKO', 'BRAND_SUBTITLE', 'LOGO_URL', 'WARNA_UTAMA', 'WARNA_AKSEN', 'WARNA_LATAR',
       'JAM_OPERASIONAL', 'TAGLINE_HERO', 'SUBJUDUL_HERO', 'ALAMAT_TOKO', 'NO_WHATSAPP',
-      'INFO_TRANSFER', 'QRIS_PAYLOAD', 'QRIS_IMAGE_URL', 'TAHUN_BERDIRI', 'STAT_PENGALAMAN',
+      'INFO_TRANSFER', 'KURS_USD', 'GLOBAL_PAY_LABEL', 'GLOBAL_PAY_LINK',
+      'QRIS_PAYLOAD', 'QRIS_IMAGE_URL', 'TAHUN_BERDIRI', 'STAT_PENGALAMAN',
       'STAT_VARIETAS', 'STAT_PELANGGAN', 'STAT_RATING', 'FOTO_BG_HERO', 'FOTO_HERO',
       'FOTO_ABOUT', 'FOTO_INTERIOR', 'FOTO_LOUNGE_2', 'FOTO_LOUNGE_3', 'FOTO_CTA',
       'URL_VIDEO_SIGNATURE', 'URL_VIDEO_PROMO', 'URL_WEBAPP', 'SOSMED_IG', 'SOSMED_TIKTOK', 'SOSMED_FB', 'SOSMED_YT'
@@ -1569,15 +1599,20 @@ function saveStoreSettings(pinInput, settingsPayload, newPin) {
       }
     });
 
+    var trimmedUser = sanitizeText_(newUserId || '', 40).toLowerCase();
+    if (trimmedUser && trimmedUser.length >= 3) {
+      PropertiesService.getScriptProperties().setProperty('ADMIN_USER_ID', trimmedUser);
+    }
+
     if (newPin && String(newPin).trim().length > 0) {
       var trimmedNewPin = String(newPin).trim();
       if (trimmedNewPin.length < 6) {
-        throw new Error('PIN Admin baru minimal 6 karakter.');
+        throw new Error('Password / PIN Admin baru minimal 6 karakter.');
       }
       if (isWeakPin_(trimmedNewPin)) {
-        throw new Error('PIN Admin baru terlalu lemah. Gunakan minimal 6 karakter unik.');
+        throw new Error('Password / PIN Admin baru terlalu lemah. Gunakan minimal 6 karakter unik.');
       }
-      storeHashedAdminPin_(trimmedNewPin);
+      storeHashedAdminPin_(trimmedNewPin, trimmedUser || getAdminUserId_());
     }
 
     SpreadsheetApp.flush();

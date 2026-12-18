@@ -4212,6 +4212,242 @@
     padding: 4px;
   }
 
+  /* Language & Currency Switcher Pills */
+  .locale-pill-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-soft);
+  }
+
+  .locale-btn {
+    border: 0;
+    background: transparent;
+    color: var(--gold-bright);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .locale-btn:hover {
+    background: rgba(214, 168, 124, 0.18);
+  }
+
+  .locale-sep {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+  }
+
+  /* Sold Out Menu Card State */
+  .menu-card-pro.is-soldout {
+    opacity: 0.72;
+    border-color: rgba(217, 100, 89, 0.36);
+  }
+
+  .menu-card-pro.is-soldout .menu-card-media img {
+    filter: grayscale(0.75) brightness(0.68);
+  }
+
+  .soldout-ribbon {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: rgba(14, 10, 8, 0.56);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .soldout-ribbon span {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(217, 100, 89, 0.92);
+    color: #FFF9F4;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .card-add-btn.is-disabled {
+    background: rgba(217, 100, 89, 0.2);
+    color: #F4938A;
+    border: 1px solid rgba(217, 100, 89, 0.4);
+  }
+
+  /* Service Marking Badges (Delivery vs Dine-In vs Takeaway) */
+  .service-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  .service-badge-delivery {
+    background: rgba(201, 110, 66, 0.22);
+    border: 1px solid rgba(222, 131, 84, 0.6);
+    color: #FFB088;
+  }
+
+  .service-badge-dinein {
+    background: rgba(214, 168, 124, 0.16);
+    border: 1px solid rgba(214, 168, 124, 0.42);
+    color: var(--gold-bright);
+  }
+
+  .service-badge-takeaway {
+    background: rgba(78, 159, 110, 0.18);
+    border: 1px solid rgba(78, 159, 110, 0.42);
+    color: #8DE0AE;
+  }
+
+  .delivery-address-line {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.78em;
+    color: #FFD7C2;
+    font-weight: 600;
+  }
+
+  /* Live Orders Toolbar & Highlight */
+  .orders-live-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .live-sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(78, 159, 110, 0.14);
+    border: 1px solid rgba(78, 159, 110, 0.35);
+    color: #8DE0AE;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+
+  .row-new-order td {
+    background: rgba(214, 168, 124, 0.14) !important;
+    animation: pulseNewRow 2.2s ease-out;
+  }
+
+  @keyframes pulseNewRow {
+    0% { background: rgba(201, 110, 66, 0.34); }
+    100% { background: rgba(214, 168, 124, 0.08); }
+  }
+
+  /* Checkout 4-column payment segment */
+  .segment-group-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @media (max-width: 600px) {
+    .segment-group-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .locale-pill-group {
+      display: none;
+    }
+  }
+
+  /* Admin Analytics Charts */
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  @media (max-width: 900px) {
+    .analytics-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .analytics-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .analytics-card-head h3 {
+    margin: 0;
+  }
+
+  .analytics-canvas-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .analytics-canvas-wrap canvas {
+    width: 100%;
+    display: block;
+  }
+
+  .bar-chart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .bar-chart-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .bar-chart-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+
+  .bar-chart-meta strong {
+    color: var(--text-ivory);
+    font-weight: 600;
+  }
+
+  .bar-chart-meta span {
+    color: var(--gold-bright);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--terracotta) 0%, var(--gold) 100%);
+    transition: width 0.4s ease;
+  }
+
   /* Print Rules for Receipt */
   @media print {
     body * {
@@ -4304,6 +4540,12 @@
       </nav>
 
       <div class="nav-actions">
+        <div class="locale-pill-group" aria-label="Bahasa dan Mata Uang">
+          <button type="button" class="locale-btn" id="btnToggleLang" title="Ganti Bahasa Indonesia / English">ID</button>
+          <span class="locale-sep" aria-hidden="true">|</span>
+          <button type="button" class="locale-btn" id="btnToggleCurrency" title="Ganti Mata Uang Rupiah (IDR) / Dollar (USD)">Rp</button>
+        </div>
+
         <button type="button" class="icon-btn" id="btnFocusSearch" title="Cari Menu" aria-label="Cari Menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="11" cy="11" r="7"></circle>
@@ -4349,6 +4591,10 @@
       <a href="#aboutSection" class="mobile-drawer-link">Tentang Kami</a>
       <a href="#reviewsSection" class="mobile-drawer-link">Ulasan Pelanggan</a>
       <a href="#contactSection" class="mobile-drawer-link">Kontak &amp; Newsletter</a>
+      <div class="two-col-row" style="margin-top:4px;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnMobileLang">Bahasa: ID</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnMobileCurrency">Mata Uang: IDR (Rp)</button>
+      </div>
       <button type="button" class="btn btn-outline btn-full" id="btnMobileAdmin">Masuk Dashboard Kasir / Admin</button>
     </div>
   </header>
@@ -4996,7 +5242,6 @@
         </div>
         <div class="admin-top-actions">
           <button type="button" class="btn btn-outline btn-sm" id="btnToggleAdminSound" title="Bunyi notifikasi saat pesanan baru masuk">Notifikasi Suara: Aktif</button>
-          <a href="/client-setup.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="btnOpenClientSetupTool">Setup Client Baru</a>
           <button type="button" class="btn btn-outline btn-sm" id="btnAdminRefresh">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <polyline points="23 4 23 10 17 10"></polyline>
@@ -5048,6 +5293,7 @@
       <!-- Admin Navigation Tabs -->
       <div class="admin-tabs" id="adminTabs">
         <button type="button" class="tab-btn active" data-tab="orders">Antrean Pesanan <span id="adminOrdersBadge" class="admin-tab-badge hidden">0</span></button>
+        <button type="button" class="tab-btn" data-tab="analytics">Grafik &amp; Analitik</button>
         <button type="button" class="tab-btn" data-tab="qris">QRIS &amp; Pembayaran</button>
         <button type="button" class="tab-btn" data-tab="menus">Kelola Menu</button>
         <button type="button" class="tab-btn" data-tab="promos">Link &amp; Promo</button>
@@ -5058,22 +5304,34 @@
       <!-- TAB 1: ORDERS -->
       <div class="tab-panel" id="tabOrders">
         <div class="panel-toolbar">
-          <div class="search-box">
-            <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="search" id="orderSearchInput" placeholder="Cari ID order, nama, meja..." autocomplete="off">
+          <div class="admin-menu-filters">
+            <div class="search-box">
+              <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="orderSearchInput" placeholder="Cari ID order, nama, meja, alamat..." autocomplete="off">
+            </div>
+            <select id="orderStatusFilter" class="form-select">
+              <option value="Semua">Semua Status</option>
+              <option value="Verifikasi Bayar">Verifikasi Bayar</option>
+              <option value="Menunggu">Menunggu</option>
+              <option value="Diproses">Diproses</option>
+              <option value="Siap">Siap</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Batal">Batal</option>
+            </select>
           </div>
-          <select id="orderStatusFilter" class="form-select">
-            <option value="Semua">Semua Status</option>
-            <option value="Verifikasi Bayar">Verifikasi Bayar</option>
-            <option value="Menunggu">Menunggu</option>
-            <option value="Diproses">Diproses</option>
-            <option value="Siap">Siap</option>
-            <option value="Selesai">Selesai</option>
-            <option value="Batal">Batal</option>
-          </select>
+          <div class="orders-live-controls">
+            <span class="live-sync-pill" id="ordersLiveSyncText"><span class="pulse-dot"></span><span>Auto-Cek 10 dtk</span></span>
+            <button type="button" class="btn btn-gold btn-sm" id="btnRefreshOrdersLive">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              <span>Refresh Pesanan</span>
+            </button>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -5094,6 +5352,51 @@
 
         <div class="load-more-wrap">
           <button type="button" class="btn btn-outline btn-sm hidden" id="btnLoadMoreOrders">Muat Pesanan Lainnya</button>
+        </div>
+      </div>
+
+      <!-- TAB 1A: GRAFIK & ANALITIK OMZET + MENU TERLARIS -->
+      <div class="tab-panel hidden" id="tabAnalytics">
+        <div class="panel-toolbar">
+          <div class="admin-menu-filters">
+            <select id="analyticsRangeSelect" class="form-select">
+              <option value="7">7 Hari Terakhir</option>
+              <option value="14">14 Hari Terakhir</option>
+              <option value="30" selected>30 Hari Terakhir</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" id="btnRefreshAnalytics">Segarkan Grafik</button>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="admin-card">
+            <div class="analytics-card-head">
+              <h3>Grafik Tren Omzet Harian</h3>
+              <strong id="analyticsTotalRevVal" class="text-gold">Rp 0</strong>
+            </div>
+            <div class="analytics-canvas-wrap">
+              <canvas id="revenueChartCanvas" height="230"></canvas>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="analytics-card-head">
+              <h3>Menu Terlaris Pilihan Konsumen</h3>
+              <span class="muted-note" id="analyticsTotalQtyVal">0 item terjual</span>
+            </div>
+            <div id="topMenusChartList" class="bar-chart-list"></div>
+          </div>
+        </div>
+
+        <div class="analytics-grid mt-lg">
+          <div class="admin-card">
+            <h3>Distribusi Layanan (Dine-In / Takeaway / Delivery)</h3>
+            <div id="serviceDistList" class="bar-chart-list"></div>
+          </div>
+          <div class="admin-card">
+            <h3>Distribusi Metode Pembayaran</h3>
+            <div id="paymentDistList" class="bar-chart-list"></div>
+          </div>
         </div>
       </div>
 
@@ -5473,10 +5776,30 @@
                   <input type="url" id="setSosmedYt" class="form-input" placeholder="https://youtube.com/...">
                 </label>
               </div>
+              <div class="two-col-row">
+                <label class="field-group">
+                  <span>Kurs 1 USD ke Rupiah (Rp)</span>
+                  <input type="number" id="setKursUsd" class="form-input" min="1000" step="100" value="16000" placeholder="16000">
+                </label>
+                <label class="field-group">
+                  <span>Label Pembayaran Global / Online</span>
+                  <input type="text" id="setGlobalPayLabel" class="form-input" placeholder="Online Pay (Mayar / Lynk.id / Wise)">
+                </label>
+              </div>
               <label class="field-group">
-                <span>PIN Admin Baru (kosongkan jika tidak diubah)</span>
-                <input type="password" id="setNewPin" class="form-input" minlength="6" placeholder="Minimal 6 karakter unik">
+                <span>Link Pembayaran Online / Global (Mayar.id / Lynk.id / Wise / Stripe / PayPal)</span>
+                <input type="url" id="setGlobalPayLink" class="form-input" placeholder="https://mayar.id/... atau https://lynk.id/... (opsional)">
               </label>
+              <div class="two-col-row">
+                <label class="field-group">
+                  <span>User ID Admin Baru (kosongkan jika tetap)</span>
+                  <input type="text" id="setNewUserId" class="form-input" minlength="3" placeholder="Default: admin">
+                </label>
+                <label class="field-group">
+                  <span>Password / PIN Admin Baru (opsional)</span>
+                  <input type="password" id="setNewPin" class="form-input" minlength="6" placeholder="Minimal 6 karakter unik">
+                </label>
+              </div>
               <button type="submit" class="btn btn-gold" id="btnSaveSettings">Simpan Pengaturan</button>
             </form>
           </div>
@@ -5674,11 +5997,12 @@
 
           <div class="stack-form">
             <div class="field-group">
-              <span>Metode Pembayaran *</span>
-              <div class="segment-group" id="paymentSegment">
+              <span data-i18n="checkoutPayLabel">Metode Pembayaran *</span>
+              <div class="segment-group segment-group-4" id="paymentSegment">
                 <button type="button" class="segment-btn active" data-payment="QRIS">QRIS</button>
                 <button type="button" class="segment-btn" data-payment="Tunai">Tunai</button>
                 <button type="button" class="segment-btn" data-payment="Transfer">Transfer</button>
+                <button type="button" class="segment-btn" data-payment="Online Pay">Online Pay</button>
               </div>
             </div>
 
@@ -6011,14 +6335,18 @@
         </button>
       </div>
       <form id="pinForm" class="modal-body stack-form" onsubmit="event.preventDefault();">
-        <p class="muted-note" id="pinPromptNote">Masukkan PIN Admin pribadi toko Anda (minimal 6 karakter, dapat diubah di Pengaturan).</p>
+        <p class="muted-note" id="pinPromptNote">Masukkan User ID dan Password / PIN Admin toko Anda (default User ID: admin).</p>
         <label class="field-group">
-          <span id="pinInputLabel">PIN Keamanan</span>
-          <input type="password" id="adminPinInput" class="form-input" placeholder="Masukkan PIN..." autocomplete="off" required>
+          <span id="userIdInputLabel">User ID Admin</span>
+          <input type="text" id="adminUserIdInput" class="form-input" placeholder="Contoh: admin" value="admin" autocomplete="username" required>
+        </label>
+        <label class="field-group">
+          <span id="pinInputLabel">Password / PIN Keamanan</span>
+          <input type="password" id="adminPinInput" class="form-input" placeholder="Masukkan Password / PIN..." autocomplete="current-password" required>
         </label>
         <label class="field-group hidden" id="pinConfirmGroup">
-          <span>Ulangi PIN Baru</span>
-          <input type="password" id="adminPinConfirmInput" class="form-input" placeholder="Ulangi PIN minimal 6 karakter..." autocomplete="off">
+          <span>Ulangi Password / PIN Baru</span>
+          <input type="password" id="adminPinConfirmInput" class="form-input" placeholder="Ulangi Password / PIN minimal 6 karakter..." autocomplete="new-password">
         </label>
         <div class="modal-footer">
           <button type="submit" class="btn btn-gold btn-full" id="btnVerifyPin">Masuk Dashboard</button>
@@ -6165,6 +6493,9 @@
       ALAMAT_TOKO: 'Jl. Senopati Artisan No. 88, Jakarta Selatan',
       NO_WHATSAPP: '0812-8800-9911',
       INFO_TRANSFER: 'BCA 8820-1145-99 a/n Roast & Brew Coffee',
+      KURS_USD: '16000',
+      GLOBAL_PAY_LABEL: 'Online Pay (Mayar / Lynk.id / Wise)',
+      GLOBAL_PAY_LINK: '',
       QRIS_PAYLOAD: '',
       QRIS_IMAGE_URL: '',
       TAHUN_BERDIRI: '2016',
@@ -6223,7 +6554,12 @@
     checkoutService: 'Dine-In',
     checkoutPayment: 'QRIS',
     adminPin: '',
+    adminUserId: 'admin',
     adminAuthenticated: false,
+    lang: 'id',
+    currency: 'IDR',
+    newOrderHighlightIds: {},
+    analyticsOrders: [],
     pinSetupMode: false,
     backendPinConfigured: null,
     backendApiVersion: '',
@@ -6299,9 +6635,127 @@
       .replace(/'/g, '&#39;');
   }
 
+  function getUsdExchangeRate() {
+    var rate = Number((state.settings && state.settings.KURS_USD) || 16000);
+    return (rate && rate >= 1000) ? rate : 16000;
+  }
+
   function formatRupiah(num) {
-    var val = Math.round(Number(num) || 0);
-    return 'Rp ' + val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    var val = Number(num) || 0;
+    if (state.currency === 'USD') {
+      var usd = val / getUsdExchangeRate();
+      return '$' + usd.toFixed(2);
+    }
+    var rounded = Math.round(val);
+    return 'Rp ' + rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  var I18N = {
+    id: {
+      navHome: 'Beranda',
+      navPop: 'Populer',
+      navMenu: 'Menu',
+      navLounge: 'Lounge',
+      navAbout: 'Tentang',
+      navReviews: 'Ulasan',
+      quickOrder: 'Pesan Sekarang',
+      addCart: '+ Keranjang',
+      soldOut: 'Stok Habis',
+      soldOutBadge: 'HABIS',
+      soldOutToast: 'Maaf, {name} sedang habis saat ini. Silakan pilih menu lain.',
+      cartRemovedSoldOut: 'Item "{name}" dihapus dari keranjang karena stok sedang habis.',
+      searchPh: 'Cari menu, varian, atau bahan...',
+      allMenu: 'Semua Menu',
+      favMenu: 'Favorit',
+      sizeLbl: 'Size',
+      porsiLbl: 'Porsi',
+      checkoutPayLabel: 'Metode Pembayaran *',
+      stage4Ready: '4. Siap',
+      stage4Delivery: '4. Diantar',
+      deliveryBadge: 'DELIVERY \u2022 ANTAR KE RUMAH',
+      dineInBadge: 'DINE-IN \u2022 MEJA',
+      takeawayBadge: 'TAKEAWAY \u2022 AMBIL SENDIRI'
+    },
+    en: {
+      navHome: 'Home',
+      navPop: 'Popular',
+      navMenu: 'Menu',
+      navLounge: 'Lounge',
+      navAbout: 'About',
+      navReviews: 'Reviews',
+      quickOrder: 'Order Now',
+      addCart: '+ Add to Cart',
+      soldOut: 'Sold Out',
+      soldOutBadge: 'SOLD OUT',
+      soldOutToast: 'Sorry, {name} is currently sold out. Please choose another item.',
+      cartRemovedSoldOut: 'Item "{name}" was removed from your cart because it is sold out.',
+      searchPh: 'Search menu, flavor, or ingredients...',
+      allMenu: 'All Menu',
+      favMenu: 'Favorites',
+      sizeLbl: 'Size',
+      porsiLbl: 'Portion',
+      checkoutPayLabel: 'Payment Method *',
+      stage4Ready: '4. Ready',
+      stage4Delivery: '4. On Delivery',
+      deliveryBadge: 'DELIVERY \u2022 HOME DROP-OFF',
+      dineInBadge: 'DINE-IN \u2022 TABLE',
+      takeawayBadge: 'TAKEAWAY \u2022 SELF PICKUP'
+    }
+  };
+
+  function tr(key, vars) {
+    var dict = I18N[state.lang] || I18N.id;
+    var text = dict[key] || I18N.id[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        text = text.replace('{' + k + '}', vars[k]);
+      });
+    }
+    return text;
+  }
+
+  function applyLocaleToUi() {
+    var isEn = state.lang === 'en';
+    if ($('btnToggleLang')) $('btnToggleLang').textContent = isEn ? 'EN' : 'ID';
+    if ($('btnToggleCurrency')) $('btnToggleCurrency').textContent = state.currency === 'USD' ? '$' : 'Rp';
+    if ($('btnMobileLang')) $('btnMobileLang').textContent = isEn ? 'Language: EN' : 'Bahasa: ID';
+    if ($('btnMobileCurrency')) $('btnMobileCurrency').textContent = state.currency === 'USD' ? 'Currency: USD ($)' : 'Mata Uang: IDR (Rp)';
+
+    var navMap = {
+      heroSection: tr('navHome'),
+      popularSection: tr('navPop'),
+      menuSection: tr('navMenu'),
+      ambienceSection: tr('navLounge'),
+      aboutSection: tr('navAbout'),
+      reviewsSection: tr('navReviews')
+    };
+    var navEls = document.querySelectorAll('.nav-link[data-nav]');
+    for (var i = 0; i < navEls.length; i++) {
+      var target = navEls[i].getAttribute('data-nav');
+      if (navMap[target]) navEls[i].textContent = navMap[target];
+    }
+    if ($('btnQuickOrder')) $('btnQuickOrder').textContent = tr('quickOrder');
+    if ($('menuSearchInput')) $('menuSearchInput').placeholder = tr('searchPh');
+    var i18nNodes = document.querySelectorAll('[data-i18n]');
+    for (var j = 0; j < i18nNodes.length; j++) {
+      var k = i18nNodes[j].getAttribute('data-i18n');
+      if (k) i18nNodes[j].textContent = tr(k);
+    }
+
+    renderPopularMenus();
+    if (state.catalogCategory === '__FAVORIT__') {
+      renderFavoriteCatalog();
+    } else {
+      renderCatalogMenus();
+    }
+    renderShowcaseSection();
+    renderCart();
+    if (!$('adminView').classList.contains('hidden')) {
+      renderAdminMetrics();
+      renderAdminOrders();
+      renderAdminMenus();
+      if (state.activeAdminTab === 'analytics') renderAdminAnalyticsCharts();
+    }
   }
 
   function setBtnLoading(btn, isLoading, loadingText) {
@@ -7106,18 +7560,21 @@
 
   function renderMenuBoardRow(item) {
     var isFav = isFavoriteMenu(item.id);
+    var isSoldOut = String(item.status || 'Tersedia') !== 'Tersedia';
     var heartIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"></path></svg>';
-    var bestBadge = isBestSellerMenu(item) ? '<span class="best-seller-ribbon">Best Seller</span>' : '';
+    var bestBadge = (!isSoldOut && isBestSellerMenu(item)) ? '<span class="best-seller-ribbon">Best Seller</span>' : '';
+    var soldOutOverlay = isSoldOut ? '<div class="soldout-ribbon"><span>' + escapeHtml(tr('soldOutBadge')) + '</span></div>' : '';
 
     var schema = getCustomizerSchemaForCategory(item.kategori, item.nama);
     var optSmall = (schema.sizes && schema.sizes[0]) ? schema.sizes[0] : { value: 'Regular', label: 'Reguler', fee: 0 };
     var optLarge = (schema.sizes && schema.sizes.length > 1) ? schema.sizes[schema.sizes.length - 1] : { value: 'Large', label: 'Large', fee: 5000 };
     var basePrice = Number(item.harga) || 0;
-    var sizeTitle = (schema.sizeLabel && schema.sizeLabel.indexOf('Porsi') !== -1) ? 'Porsi' : 'Size';
+    var sizeTitle = (schema.sizeLabel && schema.sizeLabel.indexOf('Porsi') !== -1) ? tr('porsiLbl') : tr('sizeLbl');
 
-    return '<article class="menu-card-pro" data-menu-id="' + escapeHtml(item.id) + '" data-base-price="' + basePrice + '" data-sel-size="' + escapeHtml(optSmall.value) + '" data-sel-fee="' + (optSmall.fee || 0) + '" data-qty="1">' +
+    return '<article class="menu-card-pro' + (isSoldOut ? ' is-soldout' : '') + '" data-menu-id="' + escapeHtml(item.id) + '" data-soldout="' + (isSoldOut ? '1' : '0') + '" data-base-price="' + basePrice + '" data-sel-size="' + escapeHtml(optSmall.value) + '" data-sel-fee="' + (optSmall.fee || 0) + '" data-qty="1">' +
       '<div class="menu-card-media">' +
       buildMenuMediaHtml(item) +
+      soldOutOverlay +
       bestBadge +
       '<button type="button" class="card-fav-btn' + (isFav ? ' is-fav' : '') + '" data-action="toggle-fav" data-id="' + escapeHtml(item.id) + '" title="Simpan Favorit" aria-label="Favorit ' + escapeHtml(item.nama) + '">' + heartIcon + '</button>' +
       '</div>' +
@@ -7139,7 +7596,7 @@
       '<span class="card-qty-val">1</span>' +
       '<button type="button" class="card-qty-btn" data-action="card-qty-inc" aria-label="Tambah">+</button>' +
       '</div>' +
-      '<button type="button" class="card-add-btn" data-action="card-quick-add" data-id="' + escapeHtml(item.id) + '">+ Keranjang</button>' +
+      '<button type="button" class="card-add-btn' + (isSoldOut ? ' is-disabled' : '') + '" data-action="card-quick-add" data-id="' + escapeHtml(item.id) + '">' + escapeHtml(isSoldOut ? tr('soldOut') : tr('addCart')) + '</button>' +
       '</div>' +
       '</article>';
   }
@@ -7629,6 +8086,9 @@
       var m = map[c.id];
       if (!m || m.status === 'Habis') {
         changed = true;
+        if (m && m.status === 'Habis') {
+          showToast(tr('cartRemovedSoldOut', { name: c.nama }), 'error');
+        }
         continue;
       }
       var sFee = sizeFees[c.size] || 0;
@@ -7658,6 +8118,10 @@
   function addToCart(menuId, options) {
     var menu = findMenuById(menuId);
     if (!menu) return;
+    if (String(menu.status || 'Tersedia') !== 'Tersedia') {
+      showToast(tr('soldOutToast', { name: menu.nama }), 'error');
+      return;
+    }
     options = options || {};
 
     var schema = getCustomizerSchemaForCategory(menu.kategori, menu.nama);
@@ -7766,6 +8230,10 @@
   function openMenuDetailModal(menuId) {
     var menu = findMenuById(menuId);
     if (!menu) return;
+    if (String(menu.status || 'Tersedia') !== 'Tersedia') {
+      showToast(tr('soldOutToast', { name: menu.nama }), 'error');
+      return;
+    }
     var schema = getCustomizerSchemaForCategory(menu.kategori, menu.nama);
     state.detailModal = {
       menu: menu,
@@ -8117,8 +8585,27 @@
     } else if (state.checkoutPayment === 'Tunai') {
       box.innerHTML = '<div><strong>Bayar Tunai di Kasir / Kurir</strong><p class="muted-note">Siapkan pembayaran tunai sebesar <strong class="text-gold">' + totalStr + '</strong> saat pesanan diterima atau di kasir.</p></div>';
       if (submitBtn) submitBtn.textContent = 'Konfirmasi & Kirim ke Barista';
+    } else if (state.checkoutPayment === 'Online Pay') {
+      var globalLabel = (state.settings && state.settings.GLOBAL_PAY_LABEL) || 'Online Pay (Mayar / Lynk.id / Wise)';
+      var globalLink = String((state.settings && state.settings.GLOBAL_PAY_LINK) || '').trim();
+      var payHref = globalLink;
+      if (payHref && payHref.toLowerCase().indexOf('paypal.me/') !== -1) {
+        var usdAmt = (finalAmt / getUsdExchangeRate()).toFixed(2);
+        payHref = payHref.replace(/\/+$/, '') + '/' + usdAmt + 'USD';
+      }
+      if (payHref) {
+        box.innerHTML = '<div class="qris-real-box">' +
+          '<strong>' + escapeHtml(globalLabel) + ' (' + totalStr + ')</strong>' +
+          '<p class="muted-note">Klik tombol di bawah untuk membayar secara online (mendukung Mayar.id, Lynk.id, kartu internasional, e-wallet, maupun Wise sesuai link toko), lalu tekan Konfirmasi.</p>' +
+          '<a href="' + escapeHtml(payHref) + '" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">Buka Link Pembayaran (' + totalStr + ') &rarr;</a>' +
+          '</div>';
+      } else {
+        box.innerHTML = '<div><strong>' + escapeHtml(globalLabel) + '</strong>' +
+          '<p class="muted-note">Pemilik toko dapat mengisi <strong>Link Pembayaran Online (Mayar.id / Lynk.id / Wise / Stripe)</strong> di Dashboard Admin -&gt; Pengaturan. Sementara Anda dapat menggunakan <strong>QRIS</strong>, <strong>Transfer</strong>, atau <strong>Tunai</strong>.</p></div>';
+      }
+      if (submitBtn) submitBtn.textContent = 'Saya Sudah Bayar Online & Kirim';
     } else {
-      box.innerHTML = '<div><strong>Transfer Bank Resmi Toko</strong><p class="muted-note">Transfer tepat <strong class="text-gold">' + totalStr + '</strong> ke <strong>' + escapeHtml(state.settings.INFO_TRANSFER || 'BCA 8820-1145-99') + '</strong>, lalu tekan konfirmasi di bawah.</p></div>';
+      box.innerHTML = '<div><strong>Transfer Bank / Wise Resmi Toko</strong><p class="muted-note">Transfer tepat <strong class="text-gold">' + totalStr + '</strong> ke <strong>' + escapeHtml(state.settings.INFO_TRANSFER || 'BCA 8820-1145-99') + '</strong>, lalu tekan konfirmasi di bawah.</p></div>';
       if (submitBtn) submitBtn.textContent = 'Saya Sudah Transfer & Kirim Pesanan';
     }
   }
@@ -8221,16 +8708,18 @@
     if (st === 'Diproses') stepLevel = 3;
     if (st === 'Siap' || st === 'Selesai') stepLevel = 4;
 
+    var isDeliveryOrder = String(order.jenisLayanan || '') === 'Delivery';
     var badgeText = 'Transaksi Berjalan \u2022 ' + st;
     if (st === 'Verifikasi Bayar') badgeText = 'Konfirmasi Bayar Terkirim \u2022 Menunggu Kasir';
     if (st === 'Diproses') badgeText = 'Pembayaran Lunas \u2022 Barista Sedang Meracik';
-    if (st === 'Siap') badgeText = 'Pesanan Siap Diambil / Diantar';
+    if (st === 'Siap') badgeText = isDeliveryOrder ? 'Pesanan Sedang Diantar ke Alamat Anda' : 'Pesanan Siap Diambil di Kasir / Meja';
     if (st === 'Selesai') badgeText = 'Transaksi Selesai';
     if (st === 'Batal') badgeText = 'Pesanan Dibatalkan';
 
-    var needPayConfirmBtn = !isAdminView && (order.metodeBayar === 'QRIS' || order.metodeBayar === 'Transfer') &&
+    var needPayConfirmBtn = !isAdminView && (order.metodeBayar === 'QRIS' || order.metodeBayar === 'Transfer' || order.metodeBayar === 'Online Pay') &&
       paySt === 'Menunggu Bayar' && st !== 'Batal' && st !== 'Selesai';
     var adminQuickAccept = isAdminView && (st === 'Menunggu' || st === 'Verifikasi Bayar');
+    var stage4Label = isDeliveryOrder ? tr('stage4Delivery') : tr('stage4Ready');
 
     slot.innerHTML =
       '<div class="live-tracker-head">' +
@@ -8241,7 +8730,7 @@
       '<div class="tracker-step ' + (stepLevel >= 1 ? (stepLevel === 1 ? 'active' : 'done') : '') + '">1. Masuk</div>' +
       '<div class="tracker-step ' + (stepLevel >= 2 ? (stepLevel === 2 ? 'active' : 'done') : '') + '">2. Bayar</div>' +
       '<div class="tracker-step ' + (stepLevel >= 3 ? (stepLevel === 3 ? 'active' : 'done') : '') + '">3. Diracik</div>' +
-      '<div class="tracker-step ' + (stepLevel >= 4 ? 'active' : '') + '">4. Siap</div>' +
+      '<div class="tracker-step ' + (stepLevel >= 4 ? 'active' : '') + '">' + escapeHtml(stage4Label) + '</div>' +
       '</div>' +
       '<div class="live-tracker-actions">' +
       '<span class="muted-note">' + (isAdminView ? 'Sinkron real-time dengan Google Sheets.' : 'Status otomatis diperbarui setiap 10 detik.') + '</span>' +
@@ -8563,40 +9052,74 @@
     }
   }
 
+  function updateOrdersSyncLabel() {
+    var el = $('ordersLiveSyncText');
+    if (!el) return;
+    var now = new Date();
+    var hh = ('0' + now.getHours()).slice(-2);
+    var mm = ('0' + now.getMinutes()).slice(-2);
+    var ss = ('0' + now.getSeconds()).slice(-2);
+    el.innerHTML = '<span class="pulse-dot"></span><span>Live &bull; ' + hh + ':' + mm + ':' + ss + '</span>';
+  }
+
+  function pollAdminOrdersNow(isManual) {
+    if (!hasGasBridge() || !state.adminAuthenticated || !state.adminPin) return;
+    var btn = isManual ? $('btnRefreshOrdersLive') : null;
+    if (btn) setBtnLoading(btn, true, 'Memeriksa...');
+    runGas('getOrders', [{
+      pin: state.adminPin,
+      query: state.adminOrderQuery,
+      status: state.adminOrderStatus,
+      page: 1,
+      limit: PAGE_LIMIT_ORDER
+    }], function (res) {
+      if (btn) setBtnLoading(btn, false);
+      if (!res || !Array.isArray(res.items)) return;
+      var items = res.items;
+      var newlyArrived = [];
+      for (var i = 0; i < items.length; i++) {
+        if (!state.adminKnownOrderIds[items[i].id]) {
+          state.adminKnownOrderIds[items[i].id] = true;
+          state.newOrderHighlightIds[items[i].id] = true;
+          newlyArrived.push(items[i]);
+        }
+      }
+      state.adminOrders = items;
+      state.adminOrdersHasMore = Boolean(res.hasMore);
+      state.adminOrdersPage = 1;
+      renderAdminOrders();
+      updateAdminOrdersBadge(items);
+      updateOrdersSyncLabel();
+
+      var activeCnt = 0;
+      for (var a = 0; a < items.length; a++) {
+        var stA = items[a].statusPesanan;
+        if (stA === 'Menunggu' || stA === 'Verifikasi Bayar' || stA === 'Diproses' || stA === 'Siap') activeCnt += 1;
+      }
+      if ($('metricActiveOrders')) $('metricActiveOrders').textContent = String(activeCnt);
+
+      if (newlyArrived.length > 0) {
+        playKasirDingSound();
+        var firstNew = newlyArrived[0];
+        var srvTag = firstNew.jenisLayanan === 'Delivery' ? ' [DELIVERY ANTAR RUMAH]' : (' [' + firstNew.jenisLayanan + ']');
+        showToast('Pesanan BARU masuk: ' + firstNew.id + ' - ' + firstNew.namaPelanggan + srvTag, 'success');
+      } else if (isManual) {
+        showToast('Antrean pesanan sudah terbaru (' + items.length + ' pesanan tampil).', 'info');
+      }
+    }, function (err) {
+      if (btn) setBtnLoading(btn, false);
+      if (isManual) showToast(err.message, 'error');
+    });
+  }
+
   function startAdminOrdersPolling() {
     clearInterval(state.adminOrdersPollTimer);
     if (!hasGasBridge() || !state.adminAuthenticated || !state.adminPin) return;
+    updateOrdersSyncLabel();
     state.adminOrdersPollTimer = setInterval(function () {
       if (!state.adminAuthenticated || !state.adminPin || $('adminView').classList.contains('hidden')) return;
-      runGas('getOrders', [{
-        pin: state.adminPin,
-        query: state.adminOrderQuery,
-        status: state.adminOrderStatus,
-        page: 1,
-        limit: PAGE_LIMIT_ORDER
-      }], function (res) {
-        if (!res || !Array.isArray(res.items)) return;
-        var items = res.items;
-        var newlyArrived = [];
-        for (var i = 0; i < items.length; i++) {
-          if (!state.adminKnownOrderIds[items[i].id]) {
-            state.adminKnownOrderIds[items[i].id] = true;
-            newlyArrived.push(items[i]);
-          }
-        }
-        state.adminOrders = items;
-        state.adminOrdersHasMore = Boolean(res.hasMore);
-        state.adminOrdersPage = 1;
-        renderAdminOrders();
-        updateAdminOrdersBadge(items);
-        if (newlyArrived.length > 0) {
-          playKasirDingSound();
-          showToast('Pesanan baru masuk: ' + newlyArrived[0].id + ' (' + newlyArrived[0].namaPelanggan + ')', 'success');
-        }
-      }, function () {
-        // Polling latar belakang
-      });
-    }, 20000);
+      pollAdminOrdersNow(false);
+    }, 10000);
   }
 
   function applyAdminOverviewPayload(res) {
@@ -8671,9 +9194,14 @@
   }
 
   function verifyPinAndEnter() {
+    var userId = $('adminUserIdInput') ? $('adminUserIdInput').value.trim().toLowerCase() : 'admin';
     var pin = $('adminPinInput').value.trim();
+    if (!userId || userId.length < 3) {
+      showToast('Masukkan User ID Admin (minimal 3 karakter, default: admin).', 'error');
+      return;
+    }
     if (!pin) {
-      showToast('Masukkan PIN terlebih dahulu.', 'error');
+      showToast('Masukkan Password / PIN terlebih dahulu.', 'error');
       return;
     }
 
@@ -8681,27 +9209,28 @@
     if (state.pinSetupMode) {
       var confirmPin = $('adminPinConfirmInput').value.trim();
       if (pin.length < 6) {
-        showToast('PIN Admin baru minimal 6 karakter.', 'error');
+        showToast('Password / PIN Admin baru minimal 6 karakter.', 'error');
         return;
       }
       if (pin !== confirmPin) {
-        showToast('Konfirmasi PIN tidak cocok.', 'error');
+        showToast('Konfirmasi Password / PIN tidak cocok.', 'error');
         return;
       }
-      setBtnLoading(btn, true, 'Mengaktifkan PIN...');
-      runGas('setupInitialAdminPin', [pin], function (res) {
+      setBtnLoading(btn, true, 'Mengaktifkan Akun...');
+      runGas('setupInitialAdminPin', [pin, userId], function (res) {
         setBtnLoading(btn, false);
         if (res && res.success) {
           state.adminPin = pin;
+          state.adminUserId = userId;
           state.adminAuthenticated = true;
           state.backendPinConfigured = true;
           state.pinSetupMode = false;
           $('pinModal').classList.add('hidden');
-          showToast(res.message || 'PIN Admin aktif!', 'success');
+          showToast(res.message || 'Akun Admin aktif!', 'success');
           showAdminView();
           loadAdminOverview(false);
         } else {
-          showToast((res && res.message) || 'Gagal membuat PIN.', 'error');
+          showToast((res && res.message) || 'Gagal membuat akun Admin.', 'error');
         }
       }, function (err) {
         setBtnLoading(btn, false);
@@ -8711,10 +9240,11 @@
     }
 
     setBtnLoading(btn, true, 'Memverifikasi...');
-    runGas('loginAdminAndLoadOverview', [pin], function (res) {
+    runGas('loginAdminAndLoadOverview', [pin, userId], function (res) {
       setBtnLoading(btn, false);
       if (res && (res.valid || (res.success && res.metrics))) {
         state.adminPin = pin;
+        state.adminUserId = res.adminUserId || userId;
         state.adminAuthenticated = true;
         state.backendPinConfigured = true;
         $('pinModal').classList.add('hidden');
@@ -8727,25 +9257,26 @@
       } else if (res && res.needsSetup) {
         state.backendPinConfigured = false;
         configurePinModalMode(true, 0, true);
-        showToast(res.message || 'Silakan buat PIN Admin awal.', 'info');
+        showToast(res.message || 'Silakan buat User ID & Password/PIN Admin awal.', 'info');
       } else {
-        showToast((res && res.message) || 'PIN salah.', 'error');
+        showToast((res && res.message) || 'User ID atau Password/PIN salah.', 'error');
       }
     }, function (err) {
       if (err && err.message && err.message.indexOf('Endpoint API tidak dikenal') !== -1) {
-        runGas('verifyAdminPin', [pin], function (res2) {
+        runGas('verifyAdminPin', [pin, userId], function (res2) {
           setBtnLoading(btn, false);
           if (res2 && res2.valid) {
             state.adminPin = pin;
+            state.adminUserId = userId;
             state.adminAuthenticated = true;
             $('pinModal').classList.add('hidden');
             showAdminView();
             loadAdminOverview(false);
           } else if (res2 && res2.needsSetup) {
             configurePinModalMode(true, 0, true);
-            showToast(res2.message || 'Silakan buat PIN Admin awal.', 'info');
+            showToast(res2.message || 'Silakan buat User ID & Password/PIN awal.', 'info');
           } else {
-            showToast((res2 && res2.message) || 'PIN salah.', 'error');
+            showToast((res2 && res2.message) || 'User ID atau Password/PIN salah.', 'error');
           }
         }, function (err2) {
           setBtnLoading(btn, false);
@@ -8814,10 +9345,18 @@
 
       var canQuickAccept = o.statusPesanan === 'Menunggu' || o.statusPesanan === 'Verifikasi Bayar';
       var payLabel = o.statusBayar || (o.metodeBayar === 'Tunai' ? 'Bayar di Kasir' : 'Menunggu Bayar');
+      var isDeliv = o.jenisLayanan === 'Delivery';
+      var isTake = o.jenisLayanan === 'Takeaway';
+      var serviceBadgeHtml = isDeliv
+        ? '<span class="service-badge service-badge-delivery">&#128757; ' + escapeHtml(tr('deliveryBadge')) + '</span><span class="delivery-address-line">Alamat: ' + escapeHtml(o.detailLokasi) + '</span>'
+        : (isTake
+          ? '<span class="service-badge service-badge-takeaway">' + escapeHtml(tr('takeawayBadge')) + '</span>'
+          : '<span class="service-badge service-badge-dinein">' + escapeHtml(tr('dineInBadge')) + ' &bull; ' + escapeHtml(o.detailLokasi) + '</span>');
+      var rowClass = state.newOrderHighlightIds[o.id] ? ' class="row-new-order"' : '';
 
-      html += '<tr>' +
+      html += '<tr' + rowClass + '>' +
         '<td><strong>' + escapeHtml(o.id) + '</strong><span class="cell-sub">' + escapeHtml(o.tanggal) + '</span></td>' +
-        '<td><strong>' + escapeHtml(o.namaPelanggan) + '</strong><span class="cell-sub">' + escapeHtml(o.noHp) + ' &bull; ' + escapeHtml(o.jenisLayanan) + ' (' + escapeHtml(o.detailLokasi) + ')</span></td>' +
+        '<td><strong>' + escapeHtml(o.namaPelanggan) + '</strong><span class="cell-sub">' + escapeHtml(o.noHp) + '</span>' + serviceBadgeHtml + '</td>' +
         '<td>' + escapeHtml(o.ringkasanItem) + (o.catatan ? '<span class="cell-sub">Catatan: ' + escapeHtml(o.catatan) + '</span>' : '') + '</td>' +
         '<td><strong>' + formatRupiah(o.totalHarga) + '</strong><span class="cell-sub">' + escapeHtml(o.metodeBayar) + ' &bull; ' + escapeHtml(payLabel) + '</span></td>' +
         '<td><span class="status-pill status-' + escapeHtml(o.statusPesanan) + '">' + escapeHtml(o.statusPesanan) + '</span></td>' +
@@ -8931,6 +9470,10 @@
     $('setNoWa').value = s.NO_WHATSAPP || '';
     $('setJamOperasional').value = s.JAM_OPERASIONAL || 'Setiap Hari, 08:00 - 22:00 WIB';
     $('setInfoTransfer').value = s.INFO_TRANSFER || '';
+    if ($('setKursUsd')) $('setKursUsd').value = s.KURS_USD || '16000';
+    if ($('setGlobalPayLabel')) $('setGlobalPayLabel').value = s.GLOBAL_PAY_LABEL || 'Online Pay (Mayar / Lynk.id / Wise)';
+    if ($('setGlobalPayLink')) $('setGlobalPayLink').value = s.GLOBAL_PAY_LINK || '';
+    if ($('setNewUserId')) $('setNewUserId').value = '';
     if ($('setQrisPayload')) $('setQrisPayload').value = s.QRIS_PAYLOAD || '';
     if ($('setQrisImageUrl')) $('setQrisImageUrl').value = s.QRIS_IMAGE_URL || '';
     if ($('setQrisImgPreview')) {
@@ -9469,6 +10012,9 @@
       ALAMAT_TOKO: $('setAlamatToko').value.trim(),
       NO_WHATSAPP: $('setNoWa').value.trim(),
       INFO_TRANSFER: $('setInfoTransfer').value.trim(),
+      KURS_USD: $('setKursUsd') ? $('setKursUsd').value.trim() : '16000',
+      GLOBAL_PAY_LABEL: $('setGlobalPayLabel') ? $('setGlobalPayLabel').value.trim() : 'Online Pay (Mayar / Lynk.id / Wise)',
+      GLOBAL_PAY_LINK: $('setGlobalPayLink') ? $('setGlobalPayLink').value.trim() : '',
       QRIS_PAYLOAD: $('setQrisPayload') ? $('setQrisPayload').value.trim() : '',
       QRIS_IMAGE_URL: $('setQrisImageUrl') ? $('setQrisImageUrl').value.trim() : '',
       STAT_PENGALAMAN: $('setStatPengalaman').value.trim(),
@@ -9490,18 +10036,24 @@
       SOSMED_FB: $('setSosmedFb').value.trim(),
       SOSMED_YT: $('setSosmedYt').value.trim()
     };
+    var newUserId = $('setNewUserId') ? $('setNewUserId').value.trim().toLowerCase() : '';
+    if (newUserId && newUserId.length < 3) {
+      showToast('User ID Admin baru minimal 3 karakter.', 'error');
+      return;
+    }
     var newPin = $('setNewPin').value.trim();
     if (newPin && newPin.length < 6) {
-      showToast('PIN Admin baru minimal 6 karakter.', 'error');
+      showToast('Password / PIN Admin baru minimal 6 karakter.', 'error');
       return;
     }
 
     var btn = $('btnSaveSettings');
     setBtnLoading(btn, true, 'Menyimpan...');
 
-    runGas('saveStoreSettings', [state.adminPin, payload, newPin], function (res) {
+    runGas('saveStoreSettings', [state.adminPin, payload, newPin, newUserId], function (res) {
       setBtnLoading(btn, false);
       if (newPin) state.adminPin = newPin;
+      if (newUserId) state.adminUserId = newUserId;
       if (res && res.settings) {
         applySettingsToDom(res.settings);
         populateSettingsForm(res.settings);
@@ -9661,6 +10213,200 @@
       });
   }
 
+  function loadAdminAnalytics(forceRefresh) {
+    var days = parseInt(($('analyticsRangeSelect') && $('analyticsRangeSelect').value) || '30', 10) || 30;
+    var end = new Date();
+    var start = new Date();
+    start.setDate(end.getDate() - (days - 1));
+    function fmtYmd(d) {
+      return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    }
+    var btn = $('btnRefreshAnalytics');
+    if (forceRefresh && btn) setBtnLoading(btn, true, 'Memuat...');
+    runGas('getReportData', [state.adminPin, fmtYmd(start), fmtYmd(end)], function (res) {
+      if (btn) setBtnLoading(btn, false);
+      if (res && res.success && Array.isArray(res.orders)) {
+        state.analyticsOrders = res.orders;
+        renderAdminAnalyticsCharts();
+      }
+    }, function () {
+      if (btn) setBtnLoading(btn, false);
+      state.analyticsOrders = state.adminOrders || [];
+      renderAdminAnalyticsCharts();
+    });
+  }
+
+  function renderAdminAnalyticsCharts() {
+    var orders = (state.analyticsOrders && state.analyticsOrders.length) ? state.analyticsOrders : (state.adminOrders || []);
+    var validOrders = orders.filter(function (o) { return o.statusPesanan !== 'Batal'; });
+
+    var dayMap = {};
+    var menuMap = {};
+    var srvMap = { 'Dine-In': 0, Takeaway: 0, Delivery: 0 };
+    var payMap = {};
+    var totalRev = 0;
+    var totalQty = 0;
+
+    for (var i = 0; i < validOrders.length; i++) {
+      var o = validOrders[i];
+      var dayKey = String(o.tanggal || '').slice(0, 10) || 'Lainnya';
+      var amt = Number(o.totalHarga) || 0;
+      dayMap[dayKey] = (dayMap[dayKey] || 0) + amt;
+      totalRev += amt;
+
+      var srv = o.jenisLayanan || 'Dine-In';
+      srvMap[srv] = (srvMap[srv] || 0) + 1;
+      var pm = o.metodeBayar || 'Tunai';
+      payMap[pm] = (payMap[pm] || 0) + amt;
+
+      var items = Array.isArray(o.items) ? o.items : [];
+      if (items.length) {
+        for (var j = 0; j < items.length; j++) {
+          var it = items[j];
+          var nm = String(it.nama || 'Menu').split(' [')[0];
+          var q = parseInt(it.qty, 10) || 1;
+          var sub = Number(it.subtotal || (it.harga * q)) || 0;
+          if (!menuMap[nm]) menuMap[nm] = { qty: 0, rev: 0 };
+          menuMap[nm].qty += q;
+          menuMap[nm].rev += sub;
+          totalQty += q;
+        }
+      } else if (o.ringkasanItem) {
+        var parts = String(o.ringkasanItem).split(',');
+        for (var p = 0; p < parts.length; p++) {
+          var cleanNm = parts[p].replace(/\[[^\]]*\]/g, '').replace(/\(x\d+\)/gi, '').trim();
+          if (cleanNm) {
+            if (!menuMap[cleanNm]) menuMap[cleanNm] = { qty: 0, rev: 0 };
+            menuMap[cleanNm].qty += 1;
+            menuMap[cleanNm].rev += Math.round(amt / parts.length);
+            totalQty += 1;
+          }
+        }
+      }
+    }
+
+    if ($('analyticsTotalRevVal')) $('analyticsTotalRevVal').textContent = formatRupiah(totalRev);
+    if ($('analyticsTotalQtyVal')) $('analyticsTotalQtyVal').textContent = totalQty + ' item terjual';
+
+    // 1. Canvas Bar Chart Tren Omzet Harian
+    var canvas = $('revenueChartCanvas');
+    if (canvas && canvas.getContext) {
+      var dpr = window.devicePixelRatio || 1;
+      var cssW = Math.max(320, (canvas.parentElement ? canvas.parentElement.clientWidth : 460));
+      var cssH = 230;
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      canvas.style.height = cssH + 'px';
+      var ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      var dayKeys = Object.keys(dayMap).sort().slice(-10);
+      if (!dayKeys.length) {
+        ctx.fillStyle = '#A49486';
+        ctx.font = '600 13px Plus Jakarta Sans, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Belum ada data transaksi pada rentang ini.', cssW / 2, cssH / 2);
+      } else {
+        var maxRev = 1;
+        for (var k = 0; k < dayKeys.length; k++) {
+          if (dayMap[dayKeys[k]] > maxRev) maxRev = dayMap[dayKeys[k]];
+        }
+        var padL = 16;
+        var padR = 16;
+        var padT = 26;
+        var padB = 34;
+        var chartW = cssW - padL - padR;
+        var chartH = cssH - padT - padB;
+        var stepW = chartW / dayKeys.length;
+        var barW = Math.min(40, Math.max(14, stepW * 0.54));
+
+        // Grid lines
+        ctx.strokeStyle = 'rgba(214,168,124,0.14)';
+        ctx.lineWidth = 1;
+        for (var g = 0; g <= 3; g++) {
+          var gy = padT + (chartH / 3) * g;
+          ctx.beginPath();
+          ctx.moveTo(padL, gy);
+          ctx.lineTo(cssW - padR, gy);
+          ctx.stroke();
+        }
+
+        for (var b = 0; b < dayKeys.length; b++) {
+          var val = dayMap[dayKeys[b]] || 0;
+          var bh = Math.max(4, (val / maxRev) * chartH);
+          var bx = padL + b * stepW + (stepW - barW) / 2;
+          var by = padT + chartH - bh;
+          var grad = ctx.createLinearGradient(0, by, 0, padT + chartH);
+          grad.addColorStop(0, '#E5BA90');
+          grad.addColorStop(1, '#C96E42');
+          ctx.fillStyle = grad;
+          ctx.fillRect(bx, by, barW, bh);
+
+          ctx.fillStyle = '#FAF5EF';
+          ctx.font = '700 10px Plus Jakarta Sans, sans-serif';
+          ctx.textAlign = 'center';
+          var shortVal = state.currency === 'USD'
+            ? ('$' + (val / getUsdExchangeRate()).toFixed(1))
+            : (val >= 1000 ? (Math.round(val / 1000) + 'k') : String(val));
+          ctx.fillText(shortVal, bx + barW / 2, by - 6);
+
+          ctx.fillStyle = '#D4C6B8';
+          ctx.font = '600 10px Plus Jakarta Sans, sans-serif';
+          ctx.fillText(dayKeys[b].slice(5), bx + barW / 2, cssH - 12);
+        }
+      }
+    }
+
+    // 2. Top Menu Terlaris
+    var topList = $('topMenusChartList');
+    if (topList) {
+      var sortedMenus = Object.keys(menuMap).map(function (name) {
+        return { name: name, qty: menuMap[name].qty, rev: menuMap[name].rev };
+      }).sort(function (a, b) { return b.qty - a.qty; }).slice(0, 8);
+
+      if (!sortedMenus.length) {
+        topList.innerHTML = '<div class="muted-note">Belum ada data penjualan menu.</div>';
+      } else {
+        var maxQty = Math.max(1, sortedMenus[0].qty);
+        topList.innerHTML = sortedMenus.map(function (m, idx) {
+          var pct = Math.max(8, Math.round((m.qty / maxQty) * 100));
+          return '<div class="bar-chart-row">' +
+            '<div class="bar-chart-meta">' +
+            '<strong>' + (idx + 1) + '. ' + escapeHtml(m.name) + '</strong>' +
+            '<span>' + m.qty + ' terjual &bull; ' + formatRupiah(m.rev) + '</span>' +
+            '</div>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div>' +
+            '</div>';
+        }).join('');
+      }
+    }
+
+    // 3. Distribusi Layanan & Pembayaran
+    function renderDist(elId, objMap, isMoney) {
+      var el = $(elId);
+      if (!el) return;
+      var keys = Object.keys(objMap);
+      var sum = 0;
+      for (var s = 0; s < keys.length; s++) sum += objMap[keys[s]];
+      if (!sum) {
+        el.innerHTML = '<div class="muted-note">Belum ada transaksi.</div>';
+        return;
+      }
+      el.innerHTML = keys.map(function (k) {
+        var v = objMap[k] || 0;
+        var pct = Math.round((v / sum) * 100);
+        var labelVal = isMoney ? (formatRupiah(v) + ' (' + pct + '%)') : (v + ' order (' + pct + '%)');
+        return '<div class="bar-chart-row">' +
+          '<div class="bar-chart-meta"><strong>' + escapeHtml(k) + '</strong><span>' + labelVal + '</span></div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + Math.max(4, pct) + '%;"></div></div>' +
+          '</div>';
+      }).join('');
+    }
+    renderDist('serviceDistList', srvMap, false);
+    renderDist('paymentDistList', payMap, true);
+  }
+
   function switchAdminTab(tabName) {
     state.activeAdminTab = tabName;
     var tabBtns = $('adminTabs').querySelectorAll('.tab-btn');
@@ -9668,12 +10414,16 @@
       tabBtns[i].classList.toggle('active', tabBtns[i].getAttribute('data-tab') === tabName);
     }
     $('tabOrders').classList.toggle('hidden', tabName !== 'orders');
+    if ($('tabAnalytics')) $('tabAnalytics').classList.toggle('hidden', tabName !== 'analytics');
     if ($('tabQris')) $('tabQris').classList.toggle('hidden', tabName !== 'qris');
     $('tabMenus').classList.toggle('hidden', tabName !== 'menus');
     $('tabPromos').classList.toggle('hidden', tabName !== 'promos');
     $('tabReports').classList.toggle('hidden', tabName !== 'reports');
     $('tabEngagement').classList.toggle('hidden', tabName !== 'engagement');
 
+    if (tabName === 'analytics') {
+      loadAdminAnalytics(false);
+    }
     if (tabName === 'qris') {
       renderAdminQrisPreview();
     }
@@ -10914,6 +11664,43 @@
       });
     }
 
+    function handleToggleLang() {
+      state.lang = state.lang === 'id' ? 'en' : 'id';
+      if (state.lang === 'en') state.currency = 'USD';
+      if (state.lang === 'id') state.currency = 'IDR';
+      try {
+        localStorage.setItem('rb_lang', state.lang);
+        localStorage.setItem('rb_currency', state.currency);
+      } catch (err) {}
+      applyLocaleToUi();
+      showToast(state.lang === 'en' ? 'Switched to English (USD $)' : 'Bahasa diubah ke Indonesia (IDR Rp)', 'info');
+    }
+    function handleToggleCurrency() {
+      state.currency = state.currency === 'IDR' ? 'USD' : 'IDR';
+      try { localStorage.setItem('rb_currency', state.currency); } catch (err) {}
+      applyLocaleToUi();
+      showToast(state.currency === 'USD' ? ('Prices converted to USD ($1 = Rp ' + getUsdExchangeRate() + ')') : 'Harga ditampilkan dalam Rupiah (Rp)', 'info');
+    }
+    if ($('btnToggleLang')) $('btnToggleLang').addEventListener('click', handleToggleLang);
+    if ($('btnToggleCurrency')) $('btnToggleCurrency').addEventListener('click', handleToggleCurrency);
+    if ($('btnMobileLang')) $('btnMobileLang').addEventListener('click', handleToggleLang);
+    if ($('btnMobileCurrency')) $('btnMobileCurrency').addEventListener('click', handleToggleCurrency);
+    if ($('btnRefreshOrdersLive')) {
+      $('btnRefreshOrdersLive').addEventListener('click', function () {
+        pollAdminOrdersNow(true);
+      });
+    }
+    if ($('btnRefreshAnalytics')) {
+      $('btnRefreshAnalytics').addEventListener('click', function () {
+        loadAdminAnalytics(true);
+      });
+    }
+    if ($('analyticsRangeSelect')) {
+      $('analyticsRangeSelect').addEventListener('change', function () {
+        loadAdminAnalytics(true);
+      });
+    }
+
     $('btnConfirmCancel').addEventListener('click', closeConfirm);
     $('btnConfirmOk').addEventListener('click', function () {
       var cb = pendingConfirmCallback;
@@ -10941,10 +11728,17 @@
         // Service worker optional di mode non-PWA
       });
     }
+    try {
+      var savedLang = localStorage.getItem('rb_lang');
+      var savedCur = localStorage.getItem('rb_currency');
+      if (savedLang === 'en' || savedLang === 'id') state.lang = savedLang;
+      if (savedCur === 'USD' || savedCur === 'IDR') state.currency = savedCur;
+    } catch (e) {}
     renderDynamicCategoriesUi();
     loadFavoritesFromStorage();
     loadActiveOrderFromStorage();
     initEvents();
+    applyLocaleToUi();
     renderCart();
     window.addEventListener('load', function () { loadInitialStorefront(false); });
     if (state.activeOrder) startOrderStatusPolling();
